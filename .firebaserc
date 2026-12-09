@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "konju-c33df"
+  },
+  "targets": {
+    "konju-c33df": {
+      "hosting": {
+        "toei-pass-navi": [
+          "toei-pass-navi"
+        ]
+      }
+    }
+  }
+}

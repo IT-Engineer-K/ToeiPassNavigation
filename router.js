@@ -5,8 +5,7 @@
 /**
  * 事業者と乗車距離(km)から支払運賃を計算する（余計な「おトク額」比較は出さない）
  */
-function calculateOperatorFare(operatorId, km, options) {
-  const op = OPERATORS[operatorId];
+function calculateOperatorFareFromObj(op, operatorId, km, options) {
   if (!op) return 0;
 
   if (op.isFreeWithToeiPass && options.useToeiFreePass) {
@@ -25,10 +24,18 @@ function calculateOperatorFare(operatorId, km, options) {
   }
   if (op.fareTable && op.fareTable.length > 0) {
     const key = options.fareType === "ticket" ? "ticket" : "ic";
-    const row = op.fareTable.find(r => km <= r.maxKm) || op.fareTable[op.fareTable.length - 1];
-    return row[key];
+    const table = op.fareTable;
+    const len = table.length;
+    for (let i = 0; i < len; i++) {
+      if (km <= table[i].maxKm) return table[i][key];
+    }
+    return table[len - 1][key];
   }
   return 0;
+}
+
+function calculateOperatorFare(operatorId, km, options) {
+  return calculateOperatorFareFromObj(OPERATORS[operatorId], operatorId, km, options);
 }
 
 /**
@@ -225,23 +232,151 @@ class MinHeap {
   }
 }
 
+function buildCompiledGraph(includeToeiBus = true) {
+  const stationCount = STATIONS.length;
+  const stationIdToIdx = new Map();
+  const stationIds = new Array(stationCount);
+  for (let i = 0; i < stationCount; i++) {
+    const id = STATIONS[i].id;
+    stationIdToIdx.set(id, i);
+    stationIds[i] = id;
+  }
+
+  const opKeys = Object.keys(OPERATORS);
+  const opIdToIdx = new Map();
+  const opObjs = new Array(opKeys.length);
+  const opIsBus = new Uint8Array(opKeys.length);
+  for (let i = 0; i < opKeys.length; i++) {
+    const id = opKeys[i];
+    opIdToIdx.set(id, i);
+    opObjs[i] = OPERATORS[id];
+    opIsBus[i] = (id === "TOEI_BUS" || id === "KEIO_BUS") ? 1 : 0;
+  }
+
+  const lineKeys = Object.keys(LINES);
+  const lineIdToIdx = new Map();
+  const lineIds = new Array(lineKeys.length);
+  for (let i = 0; i < lineKeys.length; i++) {
+    lineIdToIdx.set(lineKeys[i], i);
+    lineIds[i] = lineKeys[i];
+  }
+
+  const adj = Array.from({ length: stationCount }, () => []);
+  for (const edge of EDGES) {
+    const lineObj = LINES[edge.line];
+    if (!lineObj) continue;
+    if (!includeToeiBus && lineObj.operator === "TOEI_BUS") {
+      continue;
+    }
+    const fromIdx = stationIdToIdx.get(edge.from);
+    const toIdx = stationIdToIdx.get(edge.to);
+    const lineIdx = lineIdToIdx.get(edge.line);
+    const opIdx = opIdToIdx.get(lineObj.operator);
+    if (
+      fromIdx === undefined ||
+      toIdx === undefined ||
+      lineIdx === undefined ||
+      opIdx === undefined
+    ) {
+      continue;
+    }
+    const isBus = opIsBus[opIdx] === 1;
+    adj[fromIdx].push({
+      toIdx,
+      toId: edge.to,
+      lineIdx,
+      lineId: edge.line,
+      opIdx,
+      isBus,
+      minutes: edge.minutes,
+      km: edge.km
+    });
+    adj[toIdx].push({
+      toIdx: fromIdx,
+      toId: edge.from,
+      lineIdx,
+      lineId: edge.line,
+      opIdx,
+      isBus,
+      minutes: edge.minutes,
+      km: edge.km
+    });
+  }
+
+  return {
+    stationIdToIdx,
+    stationIds,
+    opKeys,
+    opObjs,
+    lineCount: lineKeys.length,
+    adj
+  };
+}
+
+function computeModeScore(mode, totalFare, totalMinutes, transferCount) {
+  if (mode === "cheapest") {
+    return totalFare * 1000 + totalMinutes * 10 + transferCount * 20;
+  }
+  if (mode === "fastest") {
+    return totalMinutes * 1000 + totalFare * 2 + transferCount * 40;
+  }
+  if (mode === "easiest") {
+    return transferCount * 15000 + totalMinutes * 80 + totalFare * 5;
+  }
+  if (mode === "balanced") {
+    return totalFare + totalMinutes * 10 + transferCount * 45;
+  }
+  return 0;
+}
+
+function reconstructSteps(node) {
+  const steps = [];
+  let cursor = node;
+  while (cursor !== null) {
+    if (cursor.step !== null) {
+      steps.push(cursor.step);
+    }
+    cursor = cursor.parent;
+  }
+  steps.reverse();
+  return steps;
+}
+
 /**
- * モード別のダイクストラ探索
+ * モード別の増分ダイクストラ探索（ステップ数上限撤廃・多駅グラフ対応）
  * - "cheapest" (安): 支払額最小
  * - "fastest" (早): 所要時間最短
  * - "easiest" (楽): 乗換回数最小・バリアフリー優先
  * - "balanced": 時間と料金のバランス
  */
-function findBestRouteByMode(fromId, toId, options, mode, adj) {
+function round1(x) {
+  return Math.round((x + Number.EPSILON) * 10) / 10;
+}
+
+function findBestRouteByMode(fromId, toId, options, mode, graph) {
+  const fromIdx = graph.stationIdToIdx.get(fromId);
+  const toIdx = graph.stationIdToIdx.get(toId);
+  if (fromIdx === undefined || toIdx === undefined) return null;
+
+  const transferMargin = options.accessibleTransfer ? 9 : 5;
+  const lineCount = graph.lineCount || 1;
   const heap = new MinHeap();
   heap.push({
-    stationId: fromId,
-    steps: [],
-    visited: new Set([fromId]),
+    parent: null,
+    step: null,
+    stationIdx: fromIdx,
+    lastLineIdx: -1,
+    currentOpIdx: -1,
+    committedFare: 0,
+    currentOpFare: 0,
+    priorOpSegsKm: 0,
+    currSegKm: 0,
+    rideMinutes: 0,
+    transferCount: 0,
     score: 0
   });
 
-  const bestScoreAtState = Object.create(null);
+  const bestScoreAtState = new Map();
   let bestResult = null;
   let bestFinalScore = Infinity;
 
@@ -250,8 +385,16 @@ function findBestRouteByMode(fromId, toId, options, mode, adj) {
 
     if (current.score >= bestFinalScore) break;
 
-    if (current.stationId === toId) {
-      const evaluated = evaluatePath(current.steps, options);
+    if (current.lastLineIdx !== -1) {
+      const currentKey = current.stationIdx * lineCount + current.lastLineIdx;
+      const recorded = bestScoreAtState.get(currentKey);
+      if (recorded !== undefined && current.score > recorded) {
+        continue;
+      }
+    }
+
+    if (current.stationIdx === toIdx) {
+      const evaluated = evaluatePath(reconstructSteps(current), options);
       if (evaluated) {
         bestFinalScore = current.score;
         bestResult = evaluated;
@@ -259,50 +402,106 @@ function findBestRouteByMode(fromId, toId, options, mode, adj) {
       continue;
     }
 
-    if (current.steps.length >= 42) continue;
+    const parentStationIdx = current.parent !== null ? current.parent.stationIdx : -1;
+    const fromStationId = graph.stationIds[current.stationIdx];
+    const neighbors = graph.adj[current.stationIdx];
 
-    const neighbors = adj[current.stationId] || [];
+    for (let i = 0; i < neighbors.length; i++) {
+      const edge = neighbors[i];
+      if (edge.toIdx === parentStationIdx) continue;
 
-    for (const edge of neighbors) {
-      if (current.visited.has(edge.to)) continue;
+      const sameLine = current.lastLineIdx === edge.lineIdx;
+      const nextTransferCount =
+        current.lastLineIdx !== -1 && !sameLine
+          ? current.transferCount + 1
+          : current.transferCount;
+      const nextRideMinutes = current.rideMinutes + edge.minutes;
+      const nextTotalMinutes = nextRideMinutes + nextTransferCount * transferMargin;
 
-      const nextSteps = [...current.steps, {
-        from: current.stationId,
-        to: edge.to,
-        line: edge.line,
-        minutes: edge.minutes,
-        km: edge.km
-      }];
+      let nextCommittedFare = current.committedFare;
+      let nextCurrentOpFare = 0;
+      let nextPriorOpSegsKm = 0;
+      let nextCurrSegKm = 0;
 
-      const evaluated = evaluatePath(nextSteps, options);
-      if (!evaluated) continue;
-
-      let score = 0;
-      if (mode === "cheapest") {
-        score = evaluated.totalFare * 1000 + evaluated.totalMinutes * 10 + evaluated.transferCount * 20;
-      } else if (mode === "fastest") {
-        score = evaluated.totalMinutes * 1000 + evaluated.totalFare * 2 + evaluated.transferCount * 40;
-      } else if (mode === "easiest") {
-        score = evaluated.transferCount * 15000 + evaluated.totalMinutes * 80 + evaluated.totalFare * 5;
-      } else if (mode === "balanced") {
-        score = evaluated.totalFare + evaluated.totalMinutes * 10 + evaluated.transferCount * 45;
+      if (edge.isBus) {
+        if (!sameLine) {
+          nextCommittedFare += current.currentOpFare;
+        }
+        nextCurrSegKm = sameLine
+          ? round1(current.currSegKm + edge.km)
+          : round1(edge.km);
+        nextCurrentOpFare = sameLine
+          ? current.currentOpFare
+          : calculateOperatorFareFromObj(
+              graph.opObjs[edge.opIdx],
+              graph.opKeys[edge.opIdx],
+              nextCurrSegKm,
+              options
+            );
+      } else {
+        const sameOp = current.currentOpIdx === edge.opIdx;
+        if (!sameOp) {
+          nextCommittedFare += current.currentOpFare;
+          nextPriorOpSegsKm = 0;
+          nextCurrSegKm = round1(edge.km);
+        } else if (sameLine) {
+          nextPriorOpSegsKm = current.priorOpSegsKm;
+          nextCurrSegKm = round1(current.currSegKm + edge.km);
+        } else {
+          nextPriorOpSegsKm = current.priorOpSegsKm + current.currSegKm;
+          nextCurrSegKm = round1(edge.km);
+        }
+        const combinedKm = nextPriorOpSegsKm + nextCurrSegKm;
+        nextCurrentOpFare = calculateOperatorFareFromObj(
+          graph.opObjs[edge.opIdx],
+          graph.opKeys[edge.opIdx],
+          combinedKm,
+          options
+        );
       }
+
+      const nextTotalFare = nextCommittedFare + nextCurrentOpFare;
+      const score = computeModeScore(mode, nextTotalFare, nextTotalMinutes, nextTransferCount);
 
       if (score >= bestFinalScore) continue;
 
-      const stateKey = `${edge.to}__${edge.line}`;
-      if (bestScoreAtState[stateKey] !== undefined && bestScoreAtState[stateKey] <= score) {
+      const stateKey = edge.toIdx * lineCount + edge.lineIdx;
+      const prevBest = bestScoreAtState.get(stateKey);
+      if (prevBest !== undefined && prevBest <= score) {
         continue;
       }
-      bestScoreAtState[stateKey] = score;
 
-      const nextVisited = new Set(current.visited);
-      nextVisited.add(edge.to);
+      let visited = false;
+      let p = current.parent;
+      while (p !== null) {
+        if (p.stationIdx === edge.toIdx) {
+          visited = true;
+          break;
+        }
+        p = p.parent;
+      }
+      if (visited) continue;
+
+      bestScoreAtState.set(stateKey, score);
 
       heap.push({
-        stationId: edge.to,
-        steps: nextSteps,
-        visited: nextVisited,
+        parent: current,
+        step: {
+          from: fromStationId,
+          to: edge.toId,
+          line: edge.lineId,
+          minutes: edge.minutes,
+          km: edge.km
+        },
+        stationIdx: edge.toIdx,
+        lastLineIdx: edge.lineIdx,
+        currentOpIdx: edge.opIdx,
+        committedFare: nextCommittedFare,
+        currentOpFare: nextCurrentOpFare,
+        priorOpSegsKm: nextPriorOpSegsKm,
+        currSegKm: nextCurrSegKm,
+        rideMinutes: nextRideMinutes,
+        transferCount: nextTransferCount,
         score
       });
     }
@@ -311,10 +510,11 @@ function findBestRouteByMode(fromId, toId, options, mode, adj) {
   return bestResult;
 }
 
-function searchRoutes(fromId, toId, options) {
+function searchRoutes(fromId, toId, options = {}) {
   if (!fromId || !toId || fromId === toId) return [];
 
-  const adj = buildAdjacencyList(options.includeToeiBus);
+  const includeToeiBus = options.includeToeiBus !== false;
+  const graph = buildCompiledGraph(includeToeiBus);
 
   const modes = [
     { key: "cheapest", badge: "安", badgeBg: "#16a34a", label: "最安（都営無料区間を優先）" },
@@ -326,7 +526,7 @@ function searchRoutes(fromId, toId, options) {
   const results = [];
 
   for (const m of modes) {
-    const route = findBestRouteByMode(fromId, toId, options, m.key, adj);
+    const route = findBestRouteByMode(fromId, toId, options, m.key, graph);
     if (!route) continue;
 
     const signature = route.segments.map(s => `${s.lineId}:${s.from}->${s.to}`).join("|");
@@ -346,4 +546,15 @@ function searchRoutes(fromId, toId, options) {
   }
 
   return results;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    calculateOperatorFare,
+    formatMinutesToTime,
+    evaluatePath,
+    buildAdjacencyList,
+    buildCompiledGraph,
+    searchRoutes
+  };
 }

@@ -1,0 +1,754 @@
+{
+  "updatedAt": "2026-12-09T14:16:51.191Z",
+  "count": 34,
+  "lines": {
+    "TOEI_ASAKUSA": {
+      "id": "TOEI_ASAKUSA",
+      "name": "都営浅草線",
+      "operator": "TOEI",
+      "color": "#FF535F",
+      "code": "A",
+      "dirHint": "西馬込・泉岳寺・押上方面",
+      "names": {
+        "ja": "都営浅草線",
+        "en": "Toei Asakusa Line",
+        "zh-Hans": "都营浅草线",
+        "zh-Hant": "都營淺草線",
+        "ko": "도에이 아사쿠사선"
+      },
+      "dirHints": {
+        "ja": "西馬込・泉岳寺・押上方面",
+        "en": "For Nishi-magome / Sengakuji / Oshiage",
+        "zh-Hans": "往西马込·泉岳寺·押上方向",
+        "zh-Hant": "往西馬込·泉岳寺·押上方向",
+        "ko": "니시마고메·센가쿠지·오시아게 방면"
+      }
+    },
+    "TOEI_MITA": {
+      "id": "TOEI_MITA",
+      "name": "都営三田線",
+      "operator": "TOEI",
+      "color": "#0067B0",
+      "code": "I",
+      "dirHint": "目黒・大手町・西高島平方面",
+      "names": {
+        "ja": "都営三田線",
+        "en": "Toei Mita Line",
+        "zh-Hans": "都营三田线",
+        "zh-Hant": "都營三田線",
+        "ko": "도에이 미타선"
+      },
+      "dirHints": {
+        "ja": "目黒・大手町・西高島平方面",
+        "en": "For Meguro / Otemachi / Nishi-takashimadaira",
+        "zh-Hans": "往目黑·大手町·西高岛平方向",
+        "zh-Hant": "往目黑·大手町·西高島平方向",
+        "ko": "메구로·오테마치·니시타카시마다이라 방면"
+      }
+    },
+    "TOEI_SHINJUKU": {
+      "id": "TOEI_SHINJUKU",
+      "name": "都営新宿線",
+      "operator": "TOEI",
+      "color": "#B0BF1E",
+      "code": "S",
+      "dirHint": "新宿・神保町・本八幡方面",
+      "names": {
+        "ja": "都営新宿線",
+        "en": "Toei Shinjuku Line",
+        "zh-Hans": "都营新宿线",
+        "zh-Hant": "都營新宿線",
+        "ko": "도에이 신주쿠선"
+      },
+      "dirHints": {
+        "ja": "新宿・神保町・本八幡方面",
+        "en": "For Shinjuku / Jimbocho / Motoyawata",
+        "zh-Hans": "往新宿·神保町·本八幡方向",
+        "zh-Hant": "往新宿·神保町·本八幡方向",
+        "ko": "신주쿠·진보초·모토야와타 방면"
+      }
+    },
+    "TOEI_OEDO": {
+      "id": "TOEI_OEDO",
+      "name": "都営大江戸線",
+      "operator": "TOEI",
+      "color": "#CE045B",
+      "code": "E",
+      "dirHint": "光が丘・都庁前・六本木・大門・両国方面",
+      "names": {
+        "ja": "都営大江戸線",
+        "en": "Toei Oedo Line",
+        "zh-Hans": "都营大江户线",
+        "zh-Hant": "都營大江戶線",
+        "ko": "도에이 오에도선"
+      },
+      "dirHints": {
+        "ja": "光が丘・都庁前・六本木・大門・両国方面",
+        "en": "For Hikarigaoka / Tochomae / Roppongi / Daimon / Ryogoku",
+        "zh-Hans": "往光丘·都厅前·六本木·大门·两国方向",
+        "zh-Hant": "往光丘·都廳前·六本木·大門·兩國方向",
+        "ko": "히카리가오카·도초마에·롯폰기·다이몬·료고쿠 방면"
+      }
+    },
+    "TOEI_ARAKAWA": {
+      "id": "TOEI_ARAKAWA",
+      "name": "東京さくらトラム（都電荒川線）",
+      "operator": "TOEI",
+      "color": "#EC6E9A",
+      "code": "SA",
+      "dirHint": "早稲田・王子・三ノ輪橋方面",
+      "names": {
+        "ja": "東京さくらトラム（都電荒川線）",
+        "en": "Tokyo Sakura Tram (Toden Arakawa Line)",
+        "zh-Hans": "东京樱花有轨电车（都电荒川线）",
+        "zh-Hant": "東京櫻花路面電車（都電荒川線）",
+        "ko": "도쿄 사쿠라 트램(도덴 아라카와선)"
+      },
+      "dirHints": {
+        "ja": "早稲田・王子・三ノ輪橋方面",
+        "en": "For Waseda / Oji / Minowabashi",
+        "zh-Hans": "往早稻田·王子·三之轮桥方向",
+        "zh-Hant": "往早稻田·王子·三之輪橋方向",
+        "ko": "와세다·오지·미노와바시 방면"
+      }
+    },
+    "TOEI_TONERI": {
+      "id": "TOEI_TONERI",
+      "name": "日暮里・舎人ライナー",
+      "operator": "TOEI",
+      "color": "#FF69B4",
+      "code": "NT",
+      "dirHint": "日暮里・見沼代親水公園方面",
+      "names": {
+        "ja": "日暮里・舎人ライナー",
+        "en": "Nippori-Toneri Liner",
+        "zh-Hans": "日暮里·舍人线",
+        "zh-Hant": "日暮里·舍人線",
+        "ko": "닛포리·도네리 라이너"
+      },
+      "dirHints": {
+        "ja": "日暮里・見沼代親水公園方面",
+        "en": "For Nippori / Minumadai-shinsuikoen",
+        "zh-Hans": "往日暮里·见沼代亲水公园方向",
+        "zh-Hant": "往日暮里·見沼代親水公園方向",
+        "ko": "닛포리·미누마다이신스이코엔 방면"
+      }
+    },
+    "TOEI_BUS_MAIN": {
+      "id": "TOEI_BUS_MAIN",
+      "name": "都営バス",
+      "operator": "TOEI_BUS",
+      "color": "#16a34a",
+      "code": "都バス",
+      "dirHint": "ノンステップバス運行",
+      "names": {
+        "ja": "都営バス",
+        "en": "Toei Bus",
+        "zh-Hans": "都营巴士",
+        "zh-Hant": "都營巴士",
+        "ko": "도에이 버스"
+      },
+      "dirHints": {
+        "ja": "ノンステップバス運行",
+        "en": "Low-floor accessible buses",
+        "zh-Hans": "无障碍低地板巴士运行",
+        "zh-Hant": "無障礙低地板巴士行駛",
+        "ko": "저상 버스 운행"
+      }
+    },
+    "METRO_GINZA": {
+      "id": "METRO_GINZA",
+      "name": "東京メトロ銀座線",
+      "operator": "METRO",
+      "color": "#FF9500",
+      "code": "G",
+      "dirHint": "渋谷・銀座・上野・浅草方面",
+      "names": {
+        "ja": "東京メトロ銀座線",
+        "en": "Tokyo Metro Ginza Line",
+        "zh-Hans": "东京Metro银座线",
+        "zh-Hant": "東京Metro銀座線",
+        "ko": "도쿄 메트로 긴자선"
+      },
+      "dirHints": {
+        "ja": "渋谷・銀座・上野・浅草方面",
+        "en": "For Shibuya / Ginza / Ueno / Asakusa",
+        "zh-Hans": "往涩谷·银座·上野·浅草方向",
+        "zh-Hant": "往澀谷·銀座·上野·淺草方向",
+        "ko": "시부야·긴자·우에노·아사쿠사 방면"
+      }
+    },
+    "METRO_MARUNOUCHI": {
+      "id": "METRO_MARUNOUCHI",
+      "name": "東京メトロ丸ノ内線",
+      "operator": "METRO",
+      "color": "#F62E36",
+      "code": "M",
+      "dirHint": "荻窪・新宿・東京・池袋方面",
+      "names": {
+        "ja": "東京メトロ丸ノ内線",
+        "en": "Tokyo Metro Marunouchi Line",
+        "zh-Hans": "东京Metro丸之内线",
+        "zh-Hant": "東京Metro丸之內線",
+        "ko": "도쿄 메트로 마루노우치선"
+      },
+      "dirHints": {
+        "ja": "荻窪・新宿・東京・池袋方面",
+        "en": "For Ogikubo / Shinjuku / Tokyo / Ikebukuro",
+        "zh-Hans": "往荻洼·新宿·东京·池袋方向",
+        "zh-Hant": "往荻窪·新宿·東京·池袋方向",
+        "ko": "오기쿠보·신주쿠·도쿄·이케부쿠로 방면"
+      }
+    },
+    "METRO_HIBIYA": {
+      "id": "METRO_HIBIYA",
+      "name": "東京メトロ日比谷線",
+      "operator": "METRO",
+      "color": "#B5B5AC",
+      "code": "H",
+      "dirHint": "中目黒・六本木・銀座・北千住方面",
+      "names": {
+        "ja": "東京メトロ日比谷線",
+        "en": "Tokyo Metro Hibiya Line",
+        "zh-Hans": "东京Metro日比谷线",
+        "zh-Hant": "東京Metro日比谷線",
+        "ko": "도쿄 메트로 히비야선"
+      },
+      "dirHints": {
+        "ja": "中目黒・六本木・銀座・北千住方面",
+        "en": "For Naka-meguro / Roppongi / Ginza / Kita-senju",
+        "zh-Hans": "往中目黑·六本木·银座·北千住方向",
+        "zh-Hant": "往中目黑·六本木·銀座·北千住方向",
+        "ko": "나카메구로·롯폰기·긴자·기타센주 방면"
+      }
+    },
+    "METRO_TOZAI": {
+      "id": "METRO_TOZAI",
+      "name": "東京メトロ東西線",
+      "operator": "METRO",
+      "color": "#009BBF",
+      "code": "T",
+      "dirHint": "中野・高田馬場・大手町・西船橋方面",
+      "names": {
+        "ja": "東京メトロ東西線",
+        "en": "Tokyo Metro Tozai Line",
+        "zh-Hans": "东京Metro东西线",
+        "zh-Hant": "東京Metro東西線",
+        "ko": "도쿄 메트로 도자이선"
+      },
+      "dirHints": {
+        "ja": "中野・高田馬場・大手町・西船橋方面",
+        "en": "For Nakano / Takadanobaba / Otemachi / Nishi-funabashi",
+        "zh-Hans": "往中野·高田马场·大手町·西船桥方向",
+        "zh-Hant": "往中野·高田馬場·大手町·西船橋方向",
+        "ko": "나카노·다카다노바바·오테마치·니시후나바시 방면"
+      }
+    },
+    "METRO_CHIYODA": {
+      "id": "METRO_CHIYODA",
+      "name": "東京メトロ千代田線",
+      "operator": "METRO",
+      "color": "#00BB85",
+      "code": "C",
+      "dirHint": "代々木上原・大手町・北千住方面",
+      "names": {
+        "ja": "東京メトロ千代田線",
+        "en": "Tokyo Metro Chiyoda Line",
+        "zh-Hans": "东京Metro千代田线",
+        "zh-Hant": "東京Metro千代田線",
+        "ko": "도쿄 메트로 지요다선"
+      },
+      "dirHints": {
+        "ja": "代々木上原・大手町・北千住方面",
+        "en": "For Yoyogi-uehara / Otemachi / Kita-senju",
+        "zh-Hans": "往代代木上原·大手町·北千住方向",
+        "zh-Hant": "往代代木上原·大手町·北千住方向",
+        "ko": "요요기우에하라·오테마치·기타센주 방면"
+      }
+    },
+    "METRO_YURAKUCHO": {
+      "id": "METRO_YURAKUCHO",
+      "name": "東京メトロ有楽町線",
+      "operator": "METRO",
+      "color": "#C1A470",
+      "code": "Y",
+      "dirHint": "和光市・池袋・有楽町・新木場方面",
+      "names": {
+        "ja": "東京メトロ有楽町線",
+        "en": "Tokyo Metro Yurakucho Line",
+        "zh-Hans": "东京Metro有乐町线",
+        "zh-Hant": "東京Metro有樂町線",
+        "ko": "도쿄 메트로 유라쿠초선"
+      },
+      "dirHints": {
+        "ja": "和光市・池袋・有楽町・新木場方面",
+        "en": "For Wakoshi / Ikebukuro / Yurakucho / Shin-kiba",
+        "zh-Hans": "往和光市·池袋·有乐町·新木场方向",
+        "zh-Hant": "往和光市·池袋·有樂町·新木場方向",
+        "ko": "와코시·이케부쿠로·유라쿠초·신키바 방면"
+      }
+    },
+    "METRO_HANZOMON": {
+      "id": "METRO_HANZOMON",
+      "name": "東京メトロ半蔵門線",
+      "operator": "METRO",
+      "color": "#8F76D6",
+      "code": "Z",
+      "dirHint": "渋谷・表参道・大手町・押上方面",
+      "names": {
+        "ja": "東京メトロ半蔵門線",
+        "en": "Tokyo Metro Hanzomon Line",
+        "zh-Hans": "东京Metro半藏门线",
+        "zh-Hant": "東京Metro半藏門線",
+        "ko": "도쿄 메트로 한조몬선"
+      },
+      "dirHints": {
+        "ja": "渋谷・表参道・大手町・押上方面",
+        "en": "For Shibuya / Omotesando / Otemachi / Oshiage",
+        "zh-Hans": "往涩谷·表参道·大手町·押上方向",
+        "zh-Hant": "往澀谷·表參道·大手町·押上方向",
+        "ko": "시부야·오모테산도·오테마치·오시아게 방면"
+      }
+    },
+    "METRO_NAMBOKU": {
+      "id": "METRO_NAMBOKU",
+      "name": "東京メトロ南北線",
+      "operator": "METRO",
+      "color": "#00AC9B",
+      "code": "N",
+      "dirHint": "目黒・麻布十番・飯田橋・赤羽岩淵方面",
+      "names": {
+        "ja": "東京メトロ南北線",
+        "en": "Tokyo Metro Namboku Line",
+        "zh-Hans": "东京Metro南北线",
+        "zh-Hant": "東京Metro南北線",
+        "ko": "도쿄 메트로 난보쿠선"
+      },
+      "dirHints": {
+        "ja": "目黒・麻布十番・飯田橋・赤羽岩淵方面",
+        "en": "For Meguro / Azabu-juban / Iidabashi / Akabane-iwabuchi",
+        "zh-Hans": "往目黑·麻布十番·饭田桥·赤羽岩渊方向",
+        "zh-Hant": "往目黑·麻布十番·飯田橋·赤羽岩淵方向",
+        "ko": "메구로·아자부주반·이다바시·아카바네이와부치 방면"
+      }
+    },
+    "METRO_FUKUTOSHIN": {
+      "id": "METRO_FUKUTOSHIN",
+      "name": "東京メトロ副都心線",
+      "operator": "METRO",
+      "color": "#9C5E31",
+      "code": "F",
+      "dirHint": "和光市・池袋・新宿三丁目・渋谷方面",
+      "names": {
+        "ja": "東京メトロ副都心線",
+        "en": "Tokyo Metro Fukutoshin Line",
+        "zh-Hans": "东京Metro副都心线",
+        "zh-Hant": "東京Metro副都心線",
+        "ko": "도쿄 메트로 후쿠토신선"
+      },
+      "dirHints": {
+        "ja": "和光市・池袋・新宿三丁目・渋谷方面",
+        "en": "For Wakoshi / Ikebukuro / Shinjuku-sanchome / Shibuya",
+        "zh-Hans": "往和光市·池袋·新宿三丁目·涩谷方向",
+        "zh-Hant": "往和光市·池袋·新宿三丁目·澀谷方向",
+        "ko": "와코시·이케부쿠로·신주쿠산초메·시부야 방면"
+      }
+    },
+    "JR_YAMANOTE": {
+      "id": "JR_YAMANOTE",
+      "name": "JR山手線",
+      "operator": "JR",
+      "color": "#9ACD32",
+      "code": "JY",
+      "dirHint": "内回り・外回り",
+      "names": {
+        "ja": "JR山手線",
+        "en": "JR Yamanote Line",
+        "zh-Hans": "JR山手线",
+        "zh-Hant": "JR山手線",
+        "ko": "JR 야마노테선"
+      },
+      "dirHints": {
+        "ja": "内回り・外回り",
+        "en": "Inner & Outer Loop",
+        "zh-Hans": "内环·外环",
+        "zh-Hant": "內環·外環",
+        "ko": "내선순환·외선순환"
+      }
+    },
+    "JR_CHUO": {
+      "id": "JR_CHUO",
+      "name": "JR中央線・総武線",
+      "operator": "JR",
+      "color": "#F15A22",
+      "code": "JC",
+      "dirHint": "高尾・立川・武蔵小金井・新宿・東京・千葉方面",
+      "names": {
+        "ja": "JR中央線・総武線",
+        "en": "JR Chuo / Sobu Line",
+        "zh-Hans": "JR中央线·总武线",
+        "zh-Hant": "JR中央線·總武線",
+        "ko": "JR 주오선·소부선"
+      },
+      "dirHints": {
+        "ja": "高尾・立川・武蔵小金井・新宿・東京・千葉方面",
+        "en": "For Takao / Tachikawa / Shinjuku / Tokyo / Chiba",
+        "zh-Hans": "往高尾·立川·武藏小金井·新宿·东京·千叶方向",
+        "zh-Hant": "往高尾·立川·武藏小金井·新宿·東京·千葉方向",
+        "ko": "다카오·다치카와·무사시코가네이·신주쿠·도쿄·지바 방면"
+      }
+    },
+    "JR_MUSASHINO": {
+      "id": "JR_MUSASHINO",
+      "name": "JR武蔵野線・南武線",
+      "operator": "JR",
+      "color": "#F15A22",
+      "code": "JM",
+      "dirHint": "府中本町・西国分寺・武蔵浦和・川崎方面",
+      "names": {
+        "ja": "JR武蔵野線・南武線",
+        "en": "JR Musashino / Nambu Line",
+        "zh-Hans": "JR武藏野线·南武线",
+        "zh-Hant": "JR武藏野線·南武線",
+        "ko": "JR 무사시노선·난부선"
+      },
+      "dirHints": {
+        "ja": "府中本町・西国分寺・武蔵浦和・川崎方面",
+        "en": "For Fuchuhommachi / Nishi-kokubunji / Kawasaki",
+        "zh-Hans": "往府中本町·西国分寺·武藏浦和·川崎方向",
+        "zh-Hant": "往府中本町·西國分寺·武藏浦和·川崎方向",
+        "ko": "후추혼마치·니시코쿠분지·무사시우라와·가와사키 방면"
+      }
+    },
+    "JR_SAIKYO": {
+      "id": "JR_SAIKYO",
+      "name": "JR埼京線・湘南新宿ライン",
+      "operator": "JR",
+      "color": "#00AC9A",
+      "code": "JA",
+      "dirHint": "大宮・赤羽・池袋・新宿・渋谷・大崎方面",
+      "names": {
+        "ja": "JR埼京線・湘南新宿ライン",
+        "en": "JR Saikyo / Shonan-Shinjuku Line",
+        "zh-Hans": "JR埼京线·湘南新宿线",
+        "zh-Hant": "JR埼京線·湘南新宿線",
+        "ko": "JR 사이쿄선·쇼난신주쿠 라인"
+      },
+      "dirHints": {
+        "ja": "大宮・赤羽・池袋・新宿・渋谷・大崎方面",
+        "en": "For Omiya / Akabane / Ikebukuro / Shinjuku / Shibuya / Osaki",
+        "zh-Hans": "往大宫·赤羽·池袋·新宿·涩谷·大崎方向",
+        "zh-Hant": "往大宮·赤羽·池袋·新宿·澀谷·大崎方向",
+        "ko": "오미야·아카바네·이케부쿠로·신주쿠·시부야·오사키 방면"
+      }
+    },
+    "JR_KEIHIN": {
+      "id": "JR_KEIHIN",
+      "name": "JR京浜東北線・宇都宮・高崎線",
+      "operator": "JR",
+      "color": "#00B2E5",
+      "code": "JK",
+      "dirHint": "大宮・赤羽・上野・東京・品川・横浜方面",
+      "names": {
+        "ja": "JR京浜東北線・宇都宮・高崎線",
+        "en": "JR Keihin-Tohoku / Utsunomiya / Takasaki Line",
+        "zh-Hans": "JR京滨东北线·宇都宫·高崎线",
+        "zh-Hant": "JR京濱東北線·宇都宮·高崎線",
+        "ko": "JR 게이힌도호쿠선·우쓰노미야·다카사키선"
+      },
+      "dirHints": {
+        "ja": "大宮・赤羽・上野・東京・品川・横浜方面",
+        "en": "For Omiya / Ueno / Tokyo / Shinagawa / Yokohama",
+        "zh-Hans": "往大宫·赤羽·上野·东京·品川·横滨方向",
+        "zh-Hant": "往大宮·赤羽·上野·東京·品川·橫濱方向",
+        "ko": "오미야·아카바네·우에노·도쿄·시나가와·요코하마 방면"
+      }
+    },
+    "JR_JOBAN": {
+      "id": "JR_JOBAN",
+      "name": "JR常磐線",
+      "operator": "JR",
+      "color": "#00B261",
+      "code": "JJ",
+      "dirHint": "上野・日暮里・北千住・松戸・柏方面",
+      "names": {
+        "ja": "JR常磐線",
+        "en": "JR Joban Line",
+        "zh-Hans": "JR常磐线",
+        "zh-Hant": "JR常磐線",
+        "ko": "JR 조반선"
+      },
+      "dirHints": {
+        "ja": "上野・日暮里・北千住・松戸・柏方面",
+        "en": "For Ueno / Nippori / Kita-senju / Matsudo / Kashiwa",
+        "zh-Hans": "往上野·日暮里·北千住·松户·柏方向",
+        "zh-Hant": "往上野·日暮里·北千住·松戶·柏方向",
+        "ko": "우에노·닛포리·기타센주·마쓰도·가시와 방면"
+      }
+    },
+    "KEIO_MAIN": {
+      "id": "KEIO_MAIN",
+      "name": "京王線・京王新線",
+      "operator": "KEIO",
+      "color": "#DD0077",
+      "code": "KO",
+      "dirHint": "新宿・笹塚・明大前・調布・府中・京王八王子方面",
+      "names": {
+        "ja": "京王線・京王新線",
+        "en": "Keio Line / Keio New Line",
+        "zh-Hans": "京王线·京王新线",
+        "zh-Hant": "京王線·京王新線",
+        "ko": "게이오선·게이오 신선"
+      },
+      "dirHints": {
+        "ja": "新宿・笹塚・明大前・調布・府中・京王八王子方面",
+        "en": "For Shinjuku / Sasazuka / Chofu / Fuchu / Keio-Hachioji",
+        "zh-Hans": "往新宿·笹塚·明大前·调布·府中·京王八王子方向",
+        "zh-Hant": "往新宿·笹塚·明大前·調布·府中·京王八王子方向",
+        "ko": "신주쿠·사사즈카·메이다이마에·조후·후추·게이오하치오지 방면"
+      }
+    },
+    "KEIO_INOKASHIRA": {
+      "id": "KEIO_INOKASHIRA",
+      "name": "京王井の頭線",
+      "operator": "KEIO",
+      "color": "#1E3A8A",
+      "code": "IN",
+      "dirHint": "渋谷・下北沢・明大前・吉祥寺方面",
+      "names": {
+        "ja": "京王井の頭線",
+        "en": "Keio Inokashira Line",
+        "zh-Hans": "京王井之头线",
+        "zh-Hant": "京王井之頭線",
+        "ko": "게이오 이노카시라선"
+      },
+      "dirHints": {
+        "ja": "渋谷・下北沢・明大前・吉祥寺方面",
+        "en": "For Shibuya / Shimokitazawa / Meidaimae / Kichijoji",
+        "zh-Hans": "往涩谷·下北泽·明大前·吉祥寺方向",
+        "zh-Hant": "往澀谷·下北澤·明大前·吉祥寺方向",
+        "ko": "시부야·시모키타자와·메이다이마에·기치조지 방면"
+      }
+    },
+    "KEIO_BUS_LINE": {
+      "id": "KEIO_BUS_LINE",
+      "name": "京王バス（武71/武73/府75/調35等）",
+      "operator": "KEIO_BUS",
+      "color": "#9d174d",
+      "code": "京王バス",
+      "dirHint": "武蔵小金井駅南口〜府中駅・東府中駅・調布駅",
+      "names": {
+        "ja": "京王バス（武71/武73/府75/調35等）",
+        "en": "Keio Bus (Ta71/Ta73/Fu75/Cho35)",
+        "zh-Hans": "京王巴士（武71/武73/府75/调35等）",
+        "zh-Hant": "京王巴士（武71/武73/府75/調35等）",
+        "ko": "게이오 버스(무71/무73/후75/조35 등)"
+      },
+      "dirHints": {
+        "ja": "武蔵小金井駅南口〜府中駅・東府中駅・調布駅",
+        "en": "Musashi-Koganei Sta. South - Fuchu / Higashi-Fuchu / Chofu",
+        "zh-Hans": "武藏小金井站南口～府中站·东府中站·调布站",
+        "zh-Hant": "武藏小金井站南口～府中站·東府中站·調布站",
+        "ko": "무사시코가네이역 남쪽출구~후추·히가시후추·조후역"
+      }
+    },
+    "SEIBU_SHINJUKU": {
+      "id": "SEIBU_SHINJUKU",
+      "name": "西武新宿線・池袋線・国分寺線",
+      "operator": "SEIBU",
+      "color": "#0099CC",
+      "code": "SS",
+      "dirHint": "西武新宿・高田馬場・田無・花小金井・小平・所沢方面",
+      "names": {
+        "ja": "西武新宿線・池袋線・国分寺線",
+        "en": "Seibu Shinjuku / Ikebukuro / Kokubunji Line",
+        "zh-Hans": "西武新宿线·池袋线·国分寺线",
+        "zh-Hant": "西武新宿線·池袋線·國分寺線",
+        "ko": "세이부 신주쿠선·이케부쿠로선·고쿠분지선"
+      },
+      "dirHints": {
+        "ja": "西武新宿・高田馬場・田無・花小金井・小平・所沢方面",
+        "en": "For Seibu-Shinjuku / Takadanobaba / Tanashi / Tokorozawa",
+        "zh-Hans": "往西武新宿·高田马场·田无·花小金井·小平·所泽方向",
+        "zh-Hant": "往西武新宿·高田馬場·田無·花小金井·小平·所澤方向",
+        "ko": "세이부신주쿠·다카다노바바·다나시·하나코가네이·고다이라·도코로자와 방면"
+      }
+    },
+    "TOBU_LINES": {
+      "id": "TOBU_LINES",
+      "name": "東武スカイツリーライン・東上線",
+      "operator": "TOBU",
+      "color": "#1e40af",
+      "code": "TS",
+      "dirHint": "浅草・押上・北千住・池袋・和光市方面",
+      "names": {
+        "ja": "東武スカイツリーライン・東上線",
+        "en": "Tobu Skytree / Tojo Line",
+        "zh-Hans": "东武晴空塔线·东上线",
+        "zh-Hant": "東武晴空塔線·東上線",
+        "ko": "도부 스카이트리 라인·도조선"
+      },
+      "dirHints": {
+        "ja": "浅草・押上・北千住・池袋・和光市方面",
+        "en": "For Asakusa / Oshiage / Kita-senju / Ikebukuro / Wakoshi",
+        "zh-Hans": "往浅草·押上·北千住·池袋·和光市方向",
+        "zh-Hant": "往淺草·押上·北千住·池袋·和光市方向",
+        "ko": "아사쿠사·오시아게·기타센주·이케부쿠로·와코시 방면"
+      }
+    },
+    "TOKYU_TOYOKO": {
+      "id": "TOKYU_TOYOKO",
+      "name": "東急東横線",
+      "operator": "TOKYU",
+      "color": "#DA0442",
+      "code": "TY",
+      "dirHint": "渋谷・中目黒・自由が丘・武蔵小杉・横浜方面",
+      "names": {
+        "ja": "東急東横線",
+        "en": "Tokyu Toyoko Line",
+        "zh-Hans": "东急东横线",
+        "zh-Hant": "東急東橫線",
+        "ko": "도큐 도요코선"
+      },
+      "dirHints": {
+        "ja": "渋谷・中目黒・自由が丘・武蔵小杉・横浜方面",
+        "en": "For Shibuya / Naka-meguro / Jiyugaoka / Yokohama",
+        "zh-Hans": "往涩谷·中目黑·自由之丘·武藏小杉·横滨方向",
+        "zh-Hant": "往澀谷·中目黑·自由之丘·武藏小杉·橫濱方向",
+        "ko": "시부야·나카메구로·지유가오카·무사시코스기·요코하마 방면"
+      }
+    },
+    "TOKYU_MEGURO": {
+      "id": "TOKYU_MEGURO",
+      "name": "東急目黒線",
+      "operator": "TOKYU",
+      "color": "#009CD2",
+      "code": "MG",
+      "dirHint": "目黒（都営三田線直通）・武蔵小杉・日吉方面",
+      "names": {
+        "ja": "東急目黒線",
+        "en": "Tokyu Meguro Line",
+        "zh-Hans": "东急目黑线",
+        "zh-Hant": "東急目黑線",
+        "ko": "도큐 메구로선"
+      },
+      "dirHints": {
+        "ja": "目黒（都営三田線直通）・武蔵小杉・日吉方面",
+        "en": "For Meguro (Through to Toei Mita Line) / Musashi-kosugi",
+        "zh-Hans": "往目黑（直通都营三田线）·武藏小杉·日吉方向",
+        "zh-Hant": "往目黑（直通都營三田線）·武藏小杉·日吉方向",
+        "ko": "메구로(도에이 미타선 직통)·무사시코스기·히요시 방면"
+      }
+    },
+    "TOKYU_DENENTOSHI": {
+      "id": "TOKYU_DENENTOSHI",
+      "name": "東急田園都市線",
+      "operator": "TOKYU",
+      "color": "#20A288",
+      "code": "DT",
+      "dirHint": "渋谷・三軒茶屋・二子玉川・溝の口・中央林間方面",
+      "names": {
+        "ja": "東急田園都市線",
+        "en": "Tokyu Den-en-toshi Line",
+        "zh-Hans": "东急田园都市线",
+        "zh-Hant": "東急田園都市線",
+        "ko": "도큐 덴엔토시선"
+      },
+      "dirHints": {
+        "ja": "渋谷・三軒茶屋・二子玉川・溝の口・中央林間方面",
+        "en": "For Shibuya / Sangen-jaya / Futako-tamagawa / Chuo-rinkan",
+        "zh-Hans": "往涩谷·三轩茶屋·二子玉川·沟之口·中央林间方向",
+        "zh-Hant": "往澀谷·三軒茶屋·二子玉川·溝之口·中央林間方向",
+        "ko": "시부야·산겐자야·후타코타마가와·미조노쿠치·주오린칸 방면"
+      }
+    },
+    "ODAKYU_MAIN": {
+      "id": "ODAKYU_MAIN",
+      "name": "小田急小田原線",
+      "operator": "ODAKYU",
+      "color": "#2288CC",
+      "code": "OH",
+      "dirHint": "新宿・代々木上原・下北沢・登戸・町田方面",
+      "names": {
+        "ja": "小田急小田原線",
+        "en": "Odakyu Odawara Line",
+        "zh-Hans": "小田急小田原线",
+        "zh-Hant": "小田急小田原線",
+        "ko": "오다큐 오다와라선"
+      },
+      "dirHints": {
+        "ja": "新宿・代々木上原・下北沢・登戸・町田方面",
+        "en": "For Shinjuku / Yoyogi-uehara / Shimokitazawa / Machida",
+        "zh-Hans": "往新宿·代代木上原·下北泽·登户·町田方向",
+        "zh-Hant": "往新宿·代代木上原·下北澤·登戶·町田方向",
+        "ko": "신주쿠·요요기우에하라·시모키타자와·노보리토·마치다 방면"
+      }
+    },
+    "KEIKYU_MAIN": {
+      "id": "KEIKYU_MAIN",
+      "name": "京急本線・空港線",
+      "operator": "KEIKYU",
+      "color": "#E5002B",
+      "code": "KK",
+      "dirHint": "泉岳寺（都営浅草線直通）・品川・羽田空港・横浜方面",
+      "names": {
+        "ja": "京急本線・空港線",
+        "en": "Keikyu Main / Airport Line",
+        "zh-Hans": "京急本线·机场线",
+        "zh-Hant": "京急本線·機場線",
+        "ko": "게이큐 본선·공항선"
+      },
+      "dirHints": {
+        "ja": "泉岳寺（都営浅草線直通）・品川・羽田空港・横浜方面",
+        "en": "For Sengakuji (Toei Asakusa Line) / Shinagawa / Haneda Airport",
+        "zh-Hans": "往泉岳寺（直通都营浅草线）·品川·羽田机场·横滨方向",
+        "zh-Hant": "往泉岳寺（直通都營淺草線）·品川·羽田機場·橫濱方向",
+        "ko": "센가쿠지(도에이 아사쿠사선 직통)·시나가와·하네다 공항·요코하마 방면"
+      }
+    },
+    "KEISEI_MAIN": {
+      "id": "KEISEI_MAIN",
+      "name": "京成本線・押上線",
+      "operator": "KEISEI",
+      "color": "#005AAA",
+      "code": "KS",
+      "dirHint": "押上（都営浅草線直通）・日暮里・青砥・京成八幡・成田空港方面",
+      "names": {
+        "ja": "京成本線・押上線",
+        "en": "Keisei Main / Oshiage Line",
+        "zh-Hans": "京成本线·押上线",
+        "zh-Hant": "京成本線·押上線",
+        "ko": "게이세이 본선·오시아게선"
+      },
+      "dirHints": {
+        "ja": "押上（都営浅草線直通）・日暮里・青砥・京成八幡・成田空港方面",
+        "en": "For Oshiage (Toei Asakusa Line) / Nippori / Narita Airport",
+        "zh-Hans": "往押上（直通都营浅草线）·日暮里·青砥·成田机场方向",
+        "zh-Hant": "往押上（直通都營淺草線）·日暮里·青砥·成田機場方向",
+        "ko": "오시아게(도에이 아사쿠사선 직통)·닛포리·아오토·나리타 공항 방면"
+      }
+    },
+    "YURIKAMOME_LINE": {
+      "id": "YURIKAMOME_LINE",
+      "name": "ゆりかもめ",
+      "operator": "YURIKAMOME",
+      "color": "#00B5AD",
+      "code": "U",
+      "dirHint": "新橋・汐留・お台場海浜公園・豊洲方面",
+      "names": {
+        "ja": "ゆりかもめ",
+        "en": "Yurikamome",
+        "zh-Hans": "百合海鸥线",
+        "zh-Hant": "百合海鷗線",
+        "ko": "유리카모메"
+      },
+      "dirHints": {
+        "ja": "新橋・汐留・お台場海浜公園・豊洲方面",
+        "en": "For Shimbashi / Shiodome / Odaiba-kaihinkoen / Toyosu",
+        "zh-Hans": "往新桥·汐留·台场海滨公园·丰洲方向",
+        "zh-Hant": "往新橋·汐留·台場海濱公園·豐洲方向",
+        "ko": "신바시·시오도메·오다이바카이힌코엔·도요스 방면"
+      }
+    }
+  }
+}

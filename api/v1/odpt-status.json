@@ -1,0 +1,13 @@
+{
+  "status": "unconfigured",
+  "fetchedAt": null,
+  "dcDate": null,
+  "source": "odpt-v4",
+  "attribution": {
+    "source": "公共交通オープンデータセンター (ODPT)",
+    "providerUrl": "https://www.odpt.org/",
+    "notice": "本運行情報は公共交通オープンデータセンター（ODPT）のオープンデータを基に生成しています。記載内容の正確性・最新性・完全性は保証されません。運行情報について鉄道事業者等へ直接お問い合わせにならないでください。"
+  },
+  "operators": {},
+  "items": []
+}

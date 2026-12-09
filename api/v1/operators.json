@@ -1,0 +1,492 @@
+{
+  "updatedAt": "2026-12-09T14:16:51.191Z",
+  "count": 13,
+  "operators": {
+    "TOEI": {
+      "id": "TOEI",
+      "name": "都営地下鉄・舎人・都電",
+      "isFreeWithToeiPass": true,
+      "badgeColor": "#16a34a",
+      "names": {
+        "ja": "都営地下鉄・舎人・都電",
+        "en": "Toei Subway / Liner / Tram",
+        "zh-Hans": "都营地铁·舍人线·都电",
+        "zh-Hant": "都營地鐵·舍人線·都電",
+        "ko": "도에이 지하철·도네리·도덴"
+      }
+    },
+    "TOEI_BUS": {
+      "id": "TOEI_BUS",
+      "name": "都営バス",
+      "isFreeWithToeiPass": true,
+      "badgeColor": "#15803d",
+      "flatFare": 210,
+      "names": {
+        "ja": "都営バス",
+        "en": "Toei Bus",
+        "zh-Hans": "都营巴士",
+        "zh-Hant": "都營巴士",
+        "ko": "도에이 버스"
+      }
+    },
+    "METRO": {
+      "id": "METRO",
+      "name": "東京メトロ",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0284c7",
+      "fareTable": [
+        {
+          "maxKm": 6,
+          "ic": 178,
+          "ticket": 180
+        },
+        {
+          "maxKm": 11,
+          "ic": 209,
+          "ticket": 210
+        },
+        {
+          "maxKm": 19,
+          "ic": 252,
+          "ticket": 260
+        },
+        {
+          "maxKm": 27,
+          "ic": 293,
+          "ticket": 300
+        },
+        {
+          "maxKm": 40,
+          "ic": 324,
+          "ticket": 330
+        }
+      ],
+      "names": {
+        "ja": "東京メトロ",
+        "en": "Tokyo Metro",
+        "zh-Hans": "东京Metro",
+        "zh-Hant": "東京Metro",
+        "ko": "도쿄 메트로"
+      }
+    },
+    "JR": {
+      "id": "JR",
+      "name": "JR東日本",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#166534",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 146,
+          "ticket": 150
+        },
+        {
+          "maxKm": 6,
+          "ic": 167,
+          "ticket": 170
+        },
+        {
+          "maxKm": 10,
+          "ic": 178,
+          "ticket": 180
+        },
+        {
+          "maxKm": 15,
+          "ic": 209,
+          "ticket": 210
+        },
+        {
+          "maxKm": 20,
+          "ic": 274,
+          "ticket": 280
+        },
+        {
+          "maxKm": 25,
+          "ic": 359,
+          "ticket": 360
+        },
+        {
+          "maxKm": 30,
+          "ic": 418,
+          "ticket": 420
+        },
+        {
+          "maxKm": 35,
+          "ic": 492,
+          "ticket": 500
+        },
+        {
+          "maxKm": 45,
+          "ic": 571,
+          "ticket": 580
+        },
+        {
+          "maxKm": 60,
+          "ic": 658,
+          "ticket": 660
+        }
+      ],
+      "names": {
+        "ja": "JR東日本",
+        "en": "JR East",
+        "zh-Hans": "JR东日本",
+        "zh-Hant": "JR東日本",
+        "ko": "JR 동일본"
+      }
+    },
+    "KEIO": {
+      "id": "KEIO",
+      "name": "京王電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#be185d",
+      "fareTable": [
+        {
+          "maxKm": 4,
+          "ic": 140,
+          "ticket": 140
+        },
+        {
+          "maxKm": 8,
+          "ic": 160,
+          "ticket": 160
+        },
+        {
+          "maxKm": 12,
+          "ic": 190,
+          "ticket": 190
+        },
+        {
+          "maxKm": 18,
+          "ic": 250,
+          "ticket": 250
+        },
+        {
+          "maxKm": 24,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 30,
+          "ic": 350,
+          "ticket": 350
+        },
+        {
+          "maxKm": 40,
+          "ic": 400,
+          "ticket": 400
+        }
+      ],
+      "names": {
+        "ja": "京王電鉄",
+        "en": "Keio Line",
+        "zh-Hans": "京王电铁",
+        "zh-Hant": "京王電鐵",
+        "ko": "게이오 전철"
+      }
+    },
+    "KEIO_BUS": {
+      "id": "KEIO_BUS",
+      "name": "京王バス",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#9d174d",
+      "flatFare": 220,
+      "names": {
+        "ja": "京王バス",
+        "en": "Keio Bus",
+        "zh-Hans": "京王巴士",
+        "zh-Hant": "京王巴士",
+        "ko": "게이오 버스"
+      }
+    },
+    "SEIBU": {
+      "id": "SEIBU",
+      "name": "西武鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareTable": [
+        {
+          "maxKm": 4,
+          "ic": 157,
+          "ticket": 160
+        },
+        {
+          "maxKm": 8,
+          "ic": 188,
+          "ticket": 190
+        },
+        {
+          "maxKm": 12,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 16,
+          "ic": 251,
+          "ticket": 260
+        },
+        {
+          "maxKm": 24,
+          "ic": 314,
+          "ticket": 320
+        },
+        {
+          "maxKm": 35,
+          "ic": 377,
+          "ticket": 380
+        }
+      ],
+      "names": {
+        "ja": "西武鉄道",
+        "en": "Seibu Railway",
+        "zh-Hans": "西武铁道",
+        "zh-Hant": "西武鐵道",
+        "ko": "세이부 철도"
+      }
+    },
+    "TOBU": {
+      "id": "TOBU",
+      "name": "東武鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#1e40af",
+      "fareTable": [
+        {
+          "maxKm": 4,
+          "ic": 157,
+          "ticket": 160
+        },
+        {
+          "maxKm": 7,
+          "ic": 178,
+          "ticket": 180
+        },
+        {
+          "maxKm": 10,
+          "ic": 209,
+          "ticket": 210
+        },
+        {
+          "maxKm": 15,
+          "ic": 261,
+          "ticket": 270
+        },
+        {
+          "maxKm": 25,
+          "ic": 324,
+          "ticket": 330
+        }
+      ],
+      "names": {
+        "ja": "東武鉄道",
+        "en": "Tobu Railway",
+        "zh-Hans": "东武铁道",
+        "zh-Hant": "東武鐵道",
+        "ko": "도부 철도"
+      }
+    },
+    "TOKYU": {
+      "id": "TOKYU",
+      "name": "東急電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#dc2626",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 140,
+          "ticket": 140
+        },
+        {
+          "maxKm": 7,
+          "ic": 170,
+          "ticket": 170
+        },
+        {
+          "maxKm": 11,
+          "ic": 210,
+          "ticket": 210
+        },
+        {
+          "maxKm": 15,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 20,
+          "ic": 280,
+          "ticket": 280
+        },
+        {
+          "maxKm": 30,
+          "ic": 310,
+          "ticket": 310
+        }
+      ],
+      "names": {
+        "ja": "東急電鉄",
+        "en": "Tokyu Railways",
+        "zh-Hans": "东急电铁",
+        "zh-Hant": "東急電鐵",
+        "ko": "도큐 전철"
+      }
+    },
+    "ODAKYU": {
+      "id": "ODAKYU",
+      "name": "小田急電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#2563eb",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 140,
+          "ticket": 140
+        },
+        {
+          "maxKm": 6,
+          "ic": 170,
+          "ticket": 170
+        },
+        {
+          "maxKm": 9,
+          "ic": 200,
+          "ticket": 200
+        },
+        {
+          "maxKm": 13,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 17,
+          "ic": 260,
+          "ticket": 260
+        },
+        {
+          "maxKm": 25,
+          "ic": 320,
+          "ticket": 320
+        }
+      ],
+      "names": {
+        "ja": "小田急電鉄",
+        "en": "Odakyu Line",
+        "zh-Hans": "小田急电铁",
+        "zh-Hant": "小田急電鐵",
+        "ko": "오다큐 전철"
+      }
+    },
+    "KEIKYU": {
+      "id": "KEIKYU",
+      "name": "京急電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#e11d48",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 150,
+          "ticket": 150
+        },
+        {
+          "maxKm": 6,
+          "ic": 170,
+          "ticket": 170
+        },
+        {
+          "maxKm": 10,
+          "ic": 200,
+          "ticket": 200
+        },
+        {
+          "maxKm": 15,
+          "ic": 250,
+          "ticket": 250
+        },
+        {
+          "maxKm": 25,
+          "ic": 320,
+          "ticket": 320
+        }
+      ],
+      "names": {
+        "ja": "京急電鉄",
+        "en": "Keikyu Line",
+        "zh-Hans": "京急电铁",
+        "zh-Hant": "京急電鐵",
+        "ko": "게이큐 전철"
+      }
+    },
+    "KEISEI": {
+      "id": "KEISEI",
+      "name": "京成電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#1d4ed8",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 150,
+          "ticket": 150
+        },
+        {
+          "maxKm": 5,
+          "ic": 170,
+          "ticket": 170
+        },
+        {
+          "maxKm": 10,
+          "ic": 200,
+          "ticket": 200
+        },
+        {
+          "maxKm": 15,
+          "ic": 270,
+          "ticket": 270
+        },
+        {
+          "maxKm": 20,
+          "ic": 330,
+          "ticket": 330
+        }
+      ],
+      "names": {
+        "ja": "京成電鉄",
+        "en": "Keisei Line",
+        "zh-Hans": "京成电铁",
+        "zh-Hant": "京成電鐵",
+        "ko": "게이세이 전철"
+      }
+    },
+    "YURIKAMOME": {
+      "id": "YURIKAMOME",
+      "name": "ゆりかもめ",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0891b2",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 190,
+          "ticket": 190
+        },
+        {
+          "maxKm": 5,
+          "ic": 260,
+          "ticket": 260
+        },
+        {
+          "maxKm": 8,
+          "ic": 330,
+          "ticket": 330
+        },
+        {
+          "maxKm": 15,
+          "ic": 390,
+          "ticket": 390
+        }
+      ],
+      "names": {
+        "ja": "ゆりかもめ",
+        "en": "Yurikamome",
+        "zh-Hans": "百合海鸥线",
+        "zh-Hant": "百合海鷗線",
+        "ko": "유리카모메"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "service": "toei-pass-navi-api",
+  "hosting": "firebase",
+  "baseUrl": "https://toei-pass-navi.web.app",
+  "updatedAt": "2026-12-09T14:16:51.191Z",
+  "counts": {
+    "operators": 13,
+    "lines": 34,
+    "stations": 200,
+    "edges": 377
+  },
+  "endpoints": {
+    "health": "/api/v1/health.json",
+    "transitData": "/api/v1/transit-data.json",
+    "operators": "/api/v1/operators.json",
+    "lines": "/api/v1/lines.json",
+    "stations": "/api/v1/stations.json",
+    "odptStatus": "/api/v1/odpt-status.json"
+  }
+}

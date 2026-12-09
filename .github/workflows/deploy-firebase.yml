@@ -1,0 +1,52 @@
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "firebase-hosting-live"
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KONJU_C33DF != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch ODPT status snapshot (if ODPT_ACCESS_TOKEN is configured)
+        env:
+          ODPT_ACCESS_TOKEN: ${{ secrets.ODPT_ACCESS_TOKEN }}
+        run: node scripts/fetch-odpt-status.js
+
+      - name: Build static JSON API bundle
+        run: node scripts/build-api.js
+
+      - name: Deploy to Firebase Hosting (toei-pass-navi)
+        if: env.HAS_FIREBASE_SA == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KONJU_C33DF }}
+          projectId: konju-c33df
+          target: toei-pass-navi
+          channelId: live
+
+      - name: Skip notice if FIREBASE_SERVICE_ACCOUNT_KONJU_C33DF is not set
+        if: env.HAS_FIREBASE_SA != 'true'
+        run: |
+          echo "FIREBASE_SERVICE_ACCOUNT_KONJU_C33DF secret is not configured; skipped live deploy."
