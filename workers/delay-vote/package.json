@@ -1,0 +1,12 @@
+{
+  "name": "toei-navi-delay-vote-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers edge cache and rate-limited delay vote proxy for ToeiPassNavigation",
+  "scripts": {
+    "test": "node --test test/index.test.js",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  }
+}

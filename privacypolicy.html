@@ -285,15 +285,16 @@
     <main class="content">
       <div class="summary-banner">
         <strong>本アプリの基本方針</strong>
-        本アプリの経路探索・運賃計算機能は端末内でオフライン完結しており、出発駅・到着駅・検索条件・定期券登録区間などの検索データを外部サーバーへ送信しません。Android版では、広告配信（Google AdMob）および広告解除のアプリ内課金（Google Play Billing）に必要な範囲でのみ外部SDKと通信を行います。
+        本アプリの経路探索・運賃計算機能は端末内でオフライン完結しており、出発駅・到着駅・検索条件・定期券登録区間などの検索データを外部サーバーへ送信しません。外部通信は、Android版の広告配信（Google AdMob）・アプリ内課金（Google Play Billing）、および利用者が任意で利用する<strong>遅延投票機能（匿名集計・不正防止用の一時的な一方向ハッシュのみ使用）</strong>に必要な範囲に限定されます。
       </div>
 
       <section>
         <h2><span class="num">01</span>収集・取り扱う情報について</h2>
-        <p>運営者が独自サーバーで氏名・メールアドレス・GPS位置情報・経路検索履歴などの個人情報を収集・保存することはありません。</p>
+        <p>運営者が独自サーバーで氏名・メールアドレス・GPS位置情報・経路検索履歴などの個人を特定する情報を収集・保存することはありません。</p>
         <ul>
           <li>アカウント作成やログイン機能はありません。</li>
           <li>出発駅・到着駅・時刻・検索条件・登録した定期区間は端末内での経路探索と運賃計算にのみ使用され、外部へ送信されることはありません。</li>
+          <li><strong>遅延投票機能（任意投稿・参考表示）：</strong>路線ごとの遅延参考表示の取得、および利用者が任意で「遅延を報告」「通常運行」を投票する際には、<strong>路線ID・15分単位の時刻バケット・投票種別（遅延／通常）</strong>の匿名集計データのみを通信・記録します。同一環境からの連投・スパムを防止するため、エッジサーバー（Cloudflare Workers）上でリクエスト元IPアドレス・日次ローテーションソルト・路線IDから<strong>一方向ハッシュ（SHA-256）</strong>を生成し、エッジキャッシュ内で最大30分間の一時的な重複判定のみに使用します（元のIPアドレスや個人を特定できる情報は投票データベースに保存せず、ソルトは日次で切り替わります）。また、端末内でも再投稿クールダウン（同一路線30分）および取得キャッシュ（3〜5分）をローカルストレージ（Web版：<code>localStorage</code>／Android版：<code>SharedPreferences</code>）に保持します。</li>
           <li>Android版の無料利用時（広告解除未購入時）には、後述の Google AdMob SDK により広告ID、端末・アプリ情報、IPアドレス等に基づくおおまかな位置情報、広告表示・操作履歴、診断情報が収集・処理される場合があります。</li>
           <li>Android版で広告解除（買い切り）を購入された場合、Google Play Billing による購入状態（有効・保留・取消）の確認および端末内キャッシュのみを行います。クレジットカード番号等の決済情報を運営者が直接取得・保存することはありません。</li>
         </ul>
@@ -301,9 +302,9 @@
 
       <section>
         <h2><span class="num">02</span>通信および端末権限について</h2>
-        <p>Android版では、Google AdMob による広告配信および Google Play Billing による購入処理・復元のために、以下の権限のみを使用します。</p>
+        <p>Android版では、広告配信・購入処理・任意の遅延投票機能のために、以下の権限のみを使用します。</p>
         <ul>
-          <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>：広告取得・同意フォーム表示・Google Play ストアとの購入状態確認のため。</li>
+          <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>：広告取得・同意フォーム表示・Google Play ストアとの購入状態確認、および遅延投票状況の取得・任意投票の送信のため。</li>
           <li><code>com.google.android.gms.permission.AD_ID</code>：Google AdMob による広告配信および計測のため（広告解除購入後は広告リクエスト自体を停止します）。</li>
         </ul>
         <p class="note">
@@ -314,6 +315,7 @@
       <section>
         <h2><span class="num">03</span>広告配信・アプリ内課金・外部サービスについて</h2>
         <ul>
+          <li><strong>Cloudflare Workers / Firebase Realtime Database（遅延投票機能）：</strong>遅延投票の集計配信・エッジキャッシュおよび30分レート制限処理に Cloudflare, Inc. が提供する Cloudflare Workers、集計バケットの保存に Google LLC が提供する Firebase Realtime Database を利用しています。保存されるデータは路線ID・15分時刻バケットごとの匿名カウントのみであり、個人識別情報は保存しません。詳細は <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare プライバシーポリシー</a> および <a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a> をご確認ください。</li>
           <li><strong>Google AdMob / User Messaging Platform（Android版）：</strong>本アプリのAndroid版は広告配信のために Google LLC が提供する Google AdMob を利用しています。EEA・UK 等の対象地域の利用者には UMP SDK による同意管理フォームを表示します。広告IDのリセットやパーソナライズド広告のオプトアウトは端末の「設定 ＞ Google ＞ 広告」等から設定できます。また、アプリ内の「広告を非表示（買い切り）」を購入された場合、Google AdMob の初期化および広告リクエスト自体を実行しません。取得される情報の詳細は <a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a> および <a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer">Google 広告に関するポリシー</a> をご確認ください。</li>
           <li><strong>Google Play Billing（Android版）：</strong>広告解除アイテムの決済は Google LLC が提供する Google Play ストアの課金システムを通じて行われます。決済情報の取り扱いは Google Play 利用規約および Google プライバシーポリシーに従います。特定商取引法に基づく表記は <a href="./tokushoho.html">こちら</a> をご確認ください。</li>
           <li><strong>ホスティングについて（Web版）：</strong>Web版（本ページを含む）は Firebase Hosting および GitHub Pages 上で公開されており、アクセス時にホスティング事業者によりIPアドレス等の標準的なアクセスログが処理される場合があります。詳細は <a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー（Firebase）</a> および <a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub プライバシーステートメント</a> をご確認ください。</li>
@@ -322,13 +324,14 @@
 
       <section>
         <h2><span class="num">04</span>第三者提供について</h2>
-        <p>運営者が取得した利用者情報を第三者へ販売または独自に提供することはありません。ただし、Android版の広告配信（Google AdMob）および決済処理（Google Play Billing）に関しては、Google LLC との間で当該SDKの動作に必要な識別子・購入確認データが処理されます。</p>
+        <p>運営者が取得した利用者情報を第三者へ販売または独自に提供することはありません。ただし、遅延投票機能の通信・匿名集計（Cloudflare, Inc. / Google LLC）、Android版の広告配信（Google AdMob）および決済処理（Google Play Billing）に関しては、各サービスの動作に必要な匿名集計データ・一時ハッシュまたはSDK識別子・購入確認データが処理されます。</p>
       </section>
 
       <section>
         <h2><span class="num">05</span>データの管理・保管・削除について</h2>
         <ul>
-          <li>経路検索条件はアプリ終了時・アンインストール時に消去されます。登録した定期券情報および広告解除の購入状態キャッシュは端末内のローカル設定領域（<code>SharedPreferences</code>）にのみ保存され、アプリのアンインストールにより削除されます。</li>
+          <li>経路検索条件はアプリ終了時・アンインストール時に消去されます。登録した定期券情報、広告解除の購入状態キャッシュ、および遅延投票のローカルキャッシュ・クールダウン情報は端末内のローカルストレージ（Android版：<code>SharedPreferences</code>、Web版：<code>localStorage</code>）にのみ保存され、アプリのアンインストールまたはブラウザデータ削除により消去されます。</li>
+          <li>遅延投票の連投防止用一方向ハッシュはエッジキャッシュ上で最大30分間のみ一時保持され、路線別集計バケットも短期保持後に削除されます。</li>
           <li>広告解除を購入済みの場合は、再インストールや機種変更後も同一の Google アカウントでアプリ内の「購入を復元」を実行することで権利を再同期できます。</li>
           <li>アカウント登録機能が存在しないため、アカウント削除の手続きは不要です。</li>
         </ul>
@@ -341,7 +344,7 @@
 
       <section>
         <h2><span class="num">07</span>免責事項・データ出典</h2>
-        <p>本アプリが提供する経路・所要時間・運賃情報は参考情報であり、ダイヤ改正・運賃改定・運行状況等により実際の運行内容や運賃と異なる場合があります。本アプリの利用によって生じた損害について、運営者は責任を負いかねます。</p>
+        <p>本アプリが提供する経路・所要時間・運賃情報および遅延投票による遅延報告表示は利用者向けの参考情報であり、ダイヤ改正・運賃改定・公式の運行状況等と異なる場合があります（遅延報告表示は利用者投稿に基づく参考情報であり、公式の運行情報ではありません）。本アプリの利用によって生じた損害について、運営者は責任を負いかねます。</p>
         <p class="note">
           <strong>データ出典：</strong>本アプリの鉄道駅・路線ネットワークデータは、国土交通省「国土数値情報（鉄道データ N02）」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）を加工して作成しています。また、一部事業者データの補完に公共交通オープンデータセンター（ODPT）のオープンデータを利用しています。
         </p>
@@ -373,13 +376,14 @@
       <section>
         <h2><span class="num">EN</span>Summary &amp; Compliance</h2>
         <p>
-          <strong>ToeiPassNavi / 都営パスナビ</strong> (Android package: <code>com.konju.toeipassnavi</code>) and <strong>ToeiPassNavigation</strong> (Web) perform all route search and fare calculations locally on your device. Departure stations, arrival stations, search conditions, and commuter pass routes are never transmitted to external servers.
+          <strong>ToeiPassNavi / 都営パスナビ</strong> (Android package: <code>com.konju.toeipassnavi</code>) and <strong>ToeiPassNavigation</strong> (Web) perform all route search and fare calculations locally on your device. Departure stations, arrival stations, search conditions, and commuter pass routes are never transmitted to external servers. Network communication is limited to Android advertising/billing SDKs and the optional crowd-sourced delay voting feature described below.
         </p>
         <ul>
-          <li><strong>Advertising &amp; Permissions (Android):</strong> The free tier of the Android app integrates <strong>Google AdMob</strong> and the <strong>Google User Messaging Platform (UMP)</strong> SDK using <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, and <code>AD_ID</code> permissions. AdMob may collect Advertising ID, device/app information, approximate IP-based location, ad interactions, and diagnostics as described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. If you purchase the one-time "Remove Ads" item, AdMob initialization and ad requests are completely disabled.</li>
+          <li><strong>Crowd-Sourced Delay Voting (Optional):</strong> When fetching line delay summaries or optionally submitting a delay/normal report, only anonymous aggregate data (<code>lineId</code>, 15-minute time bucket, and vote status <code>delay</code> or <code>normal</code>) is transmitted and stored in <strong>Firebase Realtime Database</strong> via <strong>Cloudflare Workers</strong>. To prevent spam and repeated submissions, Cloudflare Workers derives a one-way <strong>SHA-256 hash</strong> from the request IP address, a daily rotating secret salt, and <code>lineId</code>, holding that hash only in temporary edge cache for up to 30 minutes (raw IP addresses and personal identifiers are never stored in the vote database). Client-side fetch caches (3–5 minutes) and 30-minute per-line vote cooldowns are stored locally on your device (<code>SharedPreferences</code> / <code>localStorage</code>). See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. Displayed delay notices are user-submitted reference information and not official railway operator status.</li>
+          <li><strong>Advertising &amp; Permissions (Android):</strong> The free tier of the Android app integrates <strong>Google AdMob</strong> and the <strong>Google User Messaging Platform (UMP)</strong> SDK using <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, and <code>AD_ID</code> permissions (<code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> are also used for optional delay voting). AdMob may collect Advertising ID, device/app information, approximate IP-based location, ad interactions, and diagnostics as described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. If you purchase the one-time "Remove Ads" item, AdMob initialization and ad requests are completely disabled.</li>
           <li><strong>In-App Purchases (Android):</strong> Purchases are processed via <strong>Google Play Billing</strong>. We do not collect or store credit card or payment details; only your entitlement status is verified and cached locally on-device for offline use.</li>
           <li><strong>Web Hosting:</strong> Web pages (including this policy and the <a href="./tokushoho.html">Specified Commercial Transactions Act notice</a>) are hosted on Firebase Hosting and GitHub Pages, whose standard server access logs are governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.</li>
-          <li><strong>Data Retention &amp; Deletion:</strong> Commuter pass data and cached purchase entitlement state are stored only in local app storage (<code>SharedPreferences</code>) and are removed when you uninstall the app. No user account is created.</li>
+          <li><strong>Data Retention &amp; Deletion:</strong> Commuter pass data, cached purchase entitlement state, and local delay-vote cache/cooldown state are stored only in local storage (<code>SharedPreferences</code> / <code>localStorage</code>) and are removed when you uninstall the app or clear browser storage. Server-side edge rate-limit hashes expire within 30 minutes and anonymous bucket counts are purged periodically. No user account is created.</li>
           <li><strong>Data Sources &amp; Attribution:</strong> Station and railway network data are created by processing the Ministry of Land, Infrastructure, Transport and Tourism (MLIT) "National Land Numerical Information (Railway Data N02)" (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), supplemented with open data from the Public Transportation Open Data Center (ODPT).</li>
           <li><strong>Children's Privacy:</strong> We do not knowingly collect personal information such as names or contact details from children under 13 or any other age group.</li>
           <li><strong>Contact:</strong> Developer: 船原滉樹 (IT-Engineer-K) / Email: <a href="mailto:funahkonju@gmail.com">funahkonju@gmail.com</a></li>
@@ -389,7 +393,7 @@
 
     <footer>
       制定日：2026年11月25日<br />
-      最終更新日：2026年12月2日
+      最終更新日：2026年12月13日
     </footer>
   </div>
 </body>

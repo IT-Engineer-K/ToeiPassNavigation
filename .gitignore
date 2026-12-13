@@ -3,6 +3,10 @@
 Thumbs.db
 node_modules/
 .firebase/
+.wrangler/
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 .cache/
+workers/**/node_modules/

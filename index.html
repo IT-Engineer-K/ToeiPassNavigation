@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#15803d" />
+  <meta name="delay-vote-api" content="" />
   <meta name="description" content="都営交通（都営地下鉄・日暮里・舎人ライナー・都電荒川線・都営バス）の無料乗車券に対応し、JR・東京メトロ・私鉄を含めた最安・最適ルートを検索できる乗換案内アプリです。" />
   <title>ToeiPassNavigation - 都営交通無料乗車券 対応 乗換案内</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2315803d'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>都</text></svg>" />
@@ -653,6 +654,85 @@
       margin-top: 2px;
     }
 
+    /* 遅延投票（ユーザー投稿参考表示・Workers 未設定時は非表示） */
+    .segment-delay-panel {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .delay-alert-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .delay-vote-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .delay-vote-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .delay-vote-btn-delay {
+      border-color: #fdba74;
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+    .delay-vote-btn-delay:hover:not(:disabled) {
+      background: #ffedd5;
+    }
+
+    .delay-vote-btn-normal {
+      border-color: #86efac;
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    .delay-vote-btn-normal:hover:not(:disabled) {
+      background: #dcfce7;
+    }
+
+    .delay-vote-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .delay-vote-cooldown {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #15803d;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .delay-disclaimer {
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     /* フッター */
     .app-footer {
       margin: 20px 12px 0;
@@ -763,6 +843,7 @@
 
   <script src="./data.js"></script>
   <script src="./router.js"></script>
+  <script src="./delay-vote.js"></script>
   <script>
     const fromInput = document.getElementById("fromInput");
     const toInput = document.getElementById("toInput");
@@ -1028,6 +1109,46 @@
       activeRouteIndex = 0;
       renderRouteTabs();
       renderActiveRoute(currentOptions);
+      refreshDelayStatusAsync();
+    }
+
+    function refreshDelayStatusAsync() {
+      if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) {
+        return;
+      }
+      DelayVoteManager.fetchDelayStatus().then(res => {
+        if (res && res.configured && !res.fromCache && currentRoutes.length > 0) {
+          renderActiveRoute(currentOptions || {
+            useToeiFreePass: useToeiFreePassEl.checked,
+            accessibleTransfer: accessibleTransferEl.checked
+          });
+        }
+      }).catch(() => {});
+    }
+
+    function renderDelaySegmentHtml(seg) {
+      if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) {
+        return "";
+      }
+      if (!seg.lineId || seg.lineId === "TRANSFER_WALK_LINE") {
+        return "";
+      }
+      const delayInfo = DelayVoteManager.getDelayInfo(seg.lineId);
+      const remainingMin = DelayVoteManager.getCooldownRemainingMinutes(seg.lineId);
+      const alertHtml = delayInfo
+        ? `<div class="delay-alert-badge">⚠ 遅延の報告あり（直近30分 ${Number(delayInfo.delay)}件・ユーザー投稿）</div>`
+        : "";
+      const controlsHtml = remainingMin > 0
+        ? `<span class="delay-vote-cooldown">投票済み（あと約${Number(remainingMin)}分で再投稿可）</span>`
+        : `<button type="button" class="delay-vote-btn delay-vote-btn-delay" data-line-id="${escapeHtml(seg.lineId)}" data-vote-status="delay">遅延を報告</button>` +
+          `<button type="button" class="delay-vote-btn delay-vote-btn-normal" data-line-id="${escapeHtml(seg.lineId)}" data-vote-status="normal">通常運行</button>`;
+      return `
+        <div class="segment-delay-panel">
+          ${alertHtml}
+          <div class="delay-vote-row">${controlsHtml}</div>
+          <div class="delay-disclaimer">${escapeHtml(DelayVoteManager.DISCLAIMER_JA)}</div>
+        </div>
+      `;
     }
 
     function renderRouteTabs() {
@@ -1130,6 +1251,7 @@
                 </button>
                 <div class="stops-detail-box">${stopsListHtml}</div>
               ` : `<span class="segment-sub">${escapeHtml(stopsCountText)}</span>`}
+              ${renderDelaySegmentHtml(seg)}
             </div>
             <div class="segment-fare">
               ${fareDisplay}
@@ -1182,6 +1304,27 @@
           const isOpen = detailBox.classList.toggle("open");
           btn.setAttribute("aria-expanded", String(isOpen));
           btn.textContent = `${isOpen ? "▲" : "▼"} ${btn.getAttribute("data-label")}`;
+        });
+      });
+
+      resultsContainer.querySelectorAll(".delay-vote-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) return;
+          const lineId = btn.getAttribute("data-line-id");
+          const status = btn.getAttribute("data-vote-status");
+          const row = btn.closest(".delay-vote-row");
+          if (row) {
+            row.querySelectorAll(".delay-vote-btn").forEach(b => { b.disabled = true; });
+          }
+          const result = await DelayVoteManager.submitVote(lineId, status);
+          if (result && (result.ok || result.rateLimited)) {
+            renderActiveRoute(currentOptions || {
+              useToeiFreePass: useToeiFreePassEl.checked,
+              accessibleTransfer: accessibleTransferEl.checked
+            });
+          } else if (row) {
+            row.querySelectorAll(".delay-vote-btn").forEach(b => { b.disabled = false; });
+          }
         });
       });
     }

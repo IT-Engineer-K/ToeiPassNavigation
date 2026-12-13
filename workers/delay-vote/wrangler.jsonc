@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "toei-navi-delay-vote",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-13",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "vars": {
+    // Verify exact regional RTDB URL via `firebase database:instances:list --project konju-c33df` before deploy.
+    "RTDB_BASE_URL": "https://konju-c33df-default-rtdb.firebaseio.com",
+    "ALLOWED_ORIGINS": "https://toei-pass-navi.web.app,https://toei-pass-navi.firebaseapp.com",
+    "STATUS_CACHE_TTL_SEC": "60",
+    "VOTE_COOLDOWN_SEC": "1800",
+    "MIN_DELAY_THRESHOLD": "3",
+    "BUCKET_RETENTION_HOURS": "24"
+  },
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  }
+  // Secrets (configure with `wrangler secret put` before production deploy; never commit values):
+  // - RATE_LIMIT_SALT (required secret used to derive daily SHA-256 rate-limit hashes)
+  // - RTDB_AUTH_TOKEN (optional Firebase RTDB auth token if database rules require auth)
+}
