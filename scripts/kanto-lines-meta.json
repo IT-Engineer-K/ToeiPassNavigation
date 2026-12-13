@@ -1,0 +1,2015 @@
+{
+  "staticLines": {
+    "TOEI_BUS_MAIN": {
+      "id": "TOEI_BUS_MAIN",
+      "name": "都営バス",
+      "operator": "TOEI_BUS",
+      "color": "#16a34a",
+      "code": "都バス",
+      "dirHint": "ノンステップバス運行",
+      "names": {
+        "ja": "都営バス",
+        "en": "Toei Bus",
+        "zh-Hans": "都营巴士",
+        "zh-Hant": "都營巴士",
+        "ko": "도에이 버스"
+      },
+      "dirHints": {
+        "ja": "ノンステップバス運行",
+        "en": "Low-floor accessible buses",
+        "zh-Hans": "无障碍低地板巴士运行",
+        "zh-Hant": "無障礙低地板巴士行駛",
+        "ko": "저상 버스 운행"
+      }
+    },
+    "KEIO_BUS_LINE": {
+      "id": "KEIO_BUS_LINE",
+      "name": "京王バス（武71/武73/府75/調35等）",
+      "operator": "KEIO_BUS",
+      "color": "#9d174d",
+      "code": "京王バス",
+      "dirHint": "武蔵小金井駅南口〜府中駅・東府中駅・調布駅",
+      "names": {
+        "ja": "京王バス（武71/武73/府75/調35等）",
+        "en": "Keio Bus (Ta71/Ta73/Fu75/Cho35)",
+        "zh-Hans": "京王巴士（武71/武73/府75/调35等）",
+        "zh-Hant": "京王巴士（武71/武73/府75/調35等）",
+        "ko": "게이오 버스(무71/무73/후75/조35 등)"
+      },
+      "dirHints": {
+        "ja": "武蔵小金井駅南口〜府中駅・東府中駅・調布駅",
+        "en": "Musashi-Koganei Sta. South - Fuchu / Higashi-Fuchu / Chofu",
+        "zh-Hans": "武藏小金井站南口～府中站·东府中站·调布站",
+        "zh-Hant": "武藏小金井站南口～府中站·東府中站·調布站",
+        "ko": "무사시코가네이역 남쪽출구~후추·히가시후추·조후역"
+      }
+    },
+    "TRANSFER_WALK_LINE": {
+      "id": "TRANSFER_WALK_LINE",
+      "name": "徒歩連絡（乗換通路）",
+      "operator": "TRANSFER_WALK",
+      "color": "#64748b",
+      "code": "徒歩",
+      "dirHint": "乗換連絡",
+      "names": {
+        "ja": "徒歩連絡",
+        "en": "Walking Transfer",
+        "zh-Hans": "步行换乘",
+        "zh-Hant": "步行轉乘",
+        "ko": "도보 환승"
+      },
+      "dirHints": {
+        "ja": "乗換連絡",
+        "en": "Transfer walk",
+        "zh-Hans": "换乘通道",
+        "zh-Hant": "轉乘通道",
+        "ko": "환승 이동"
+      }
+    }
+  },
+  "n02Lines": {
+    "東京都::1号線浅草線": {
+      "id": "TOEI_ASAKUSA",
+      "name": "都営浅草線",
+      "operator": "TOEI",
+      "color": "#FF535F",
+      "code": "A",
+      "dirHint": "西馬込・泉岳寺・押上方面",
+      "speed": 0.55,
+      "names": {
+        "ja": "都営浅草線",
+        "en": "Toei Asakusa Line",
+        "zh-Hans": "都营浅草线",
+        "zh-Hant": "都營淺草線",
+        "ko": "도에이 아사쿠사선"
+      },
+      "dirHints": {
+        "ja": "西馬込・泉岳寺・押上方面",
+        "en": "For Nishi-magome / Sengakuji / Oshiage",
+        "zh-Hans": "往西马込·泉岳寺·押上方向",
+        "zh-Hant": "往西馬込·泉岳寺·押上方向",
+        "ko": "니시마고메·센가쿠지·오시아게 방면"
+      }
+    },
+    "東京都::6号線三田線": {
+      "id": "TOEI_MITA",
+      "name": "都営三田線",
+      "operator": "TOEI",
+      "color": "#0067B0",
+      "code": "I",
+      "dirHint": "目黒・大手町・西高島平方面",
+      "speed": 0.55,
+      "names": {
+        "ja": "都営三田線",
+        "en": "Toei Mita Line",
+        "zh-Hans": "都营三田线",
+        "zh-Hant": "都營三田線",
+        "ko": "도에이 미타선"
+      },
+      "dirHints": {
+        "ja": "目黒・大手町・西高島平方面",
+        "en": "For Meguro / Otemachi / Nishi-takashimadaira",
+        "zh-Hans": "往目黑·大手町·西高岛平方向",
+        "zh-Hant": "往目黑·大手町·西高島平方向",
+        "ko": "메구로·오테마치·니시타카시마다이라 방면"
+      }
+    },
+    "東京都::10号線新宿線": {
+      "id": "TOEI_SHINJUKU",
+      "name": "都営新宿線",
+      "operator": "TOEI",
+      "color": "#B0BF1E",
+      "code": "S",
+      "dirHint": "新宿・神保町・本八幡方面",
+      "speed": 0.58,
+      "names": {
+        "ja": "都営新宿線",
+        "en": "Toei Shinjuku Line",
+        "zh-Hans": "都营新宿线",
+        "zh-Hant": "都營新宿線",
+        "ko": "도에이 신주쿠선"
+      },
+      "dirHints": {
+        "ja": "新宿・神保町・本八幡方面",
+        "en": "For Shinjuku / Jimbocho / Motoyawata",
+        "zh-Hans": "往新宿·神保町·本八幡方向",
+        "zh-Hant": "往新宿·神保町·本八幡方向",
+        "ko": "신주쿠·진보초·모토야와타 방면"
+      }
+    },
+    "東京都::12号線大江戸線": {
+      "id": "TOEI_OEDO",
+      "name": "都営大江戸線",
+      "operator": "TOEI",
+      "color": "#CE045B",
+      "code": "E",
+      "dirHint": "光が丘・都庁前・六本木・大門・両国方面",
+      "speed": 0.52,
+      "names": {
+        "ja": "都営大江戸線",
+        "en": "Toei Oedo Line",
+        "zh-Hans": "都营大江户线",
+        "zh-Hant": "都營大江戶線",
+        "ko": "도에이 오에도선"
+      },
+      "dirHints": {
+        "ja": "光が丘・都庁前・六本木・大門・両国方面",
+        "en": "For Hikarigaoka / Tochomae / Roppongi / Daimon / Ryogoku",
+        "zh-Hans": "往光丘·都厅前·六本木·大门·两国方向",
+        "zh-Hant": "往光丘·都廳前·六本木·大門·兩國方向",
+        "ko": "히카리가오카·도초마에·롯폰기·다이몬·료고쿠 방면"
+      }
+    },
+    "東京都::荒川線": {
+      "id": "TOEI_ARAKAWA",
+      "name": "東京さくらトラム（都電荒川線）",
+      "operator": "TOEI",
+      "color": "#EC6E9A",
+      "code": "SA",
+      "dirHint": "早稲田・王子・三ノ輪橋方面",
+      "speed": 0.25,
+      "names": {
+        "ja": "東京さくらトラム（都電荒川線）",
+        "en": "Tokyo Sakura Tram (Toden Arakawa Line)",
+        "zh-Hans": "东京樱花有轨电车（都电荒川线）",
+        "zh-Hant": "東京櫻花路面電車（都電荒川線）",
+        "ko": "도쿄 사쿠라 트램(도덴 아라카와선)"
+      },
+      "dirHints": {
+        "ja": "早稲田・王子・三ノ輪橋方面",
+        "en": "For Waseda / Oji / Minowabashi",
+        "zh-Hans": "往早稻田·王子·三之轮桥方向",
+        "zh-Hant": "往早稻田·王子·三之輪橋方向",
+        "ko": "와세다·오지·미노와바시 방면"
+      }
+    },
+    "東京都::日暮里・舎人ライナー": {
+      "id": "TOEI_TONERI",
+      "name": "日暮里・舎人ライナー",
+      "operator": "TOEI",
+      "color": "#FF69B4",
+      "code": "NT",
+      "dirHint": "日暮里・見沼代親水公園方面",
+      "speed": 0.48,
+      "names": {
+        "ja": "日暮里・舎人ライナー",
+        "en": "Nippori-Toneri Liner",
+        "zh-Hans": "日暮里·舍人线",
+        "zh-Hant": "日暮里·舍人線",
+        "ko": "닛포리·도네리 라이너"
+      },
+      "dirHints": {
+        "ja": "日暮里・見沼代親水公園方面",
+        "en": "For Nippori / Minumadai-shinsuikoen",
+        "zh-Hans": "往日暮里·见沼代亲水公园方向",
+        "zh-Hant": "往日暮里·見沼代親水公園方向",
+        "ko": "닛포리·미누마다이신스이코엔 방면"
+      }
+    },
+    "東京地下鉄::3号線銀座線": {
+      "id": "METRO_GINZA",
+      "name": "東京メトロ銀座線",
+      "operator": "METRO",
+      "color": "#FF9500",
+      "code": "G",
+      "dirHint": "渋谷・銀座・上野・浅草方面",
+      "speed": 0.52,
+      "names": {
+        "ja": "東京メトロ銀座線",
+        "en": "Tokyo Metro Ginza Line",
+        "zh-Hans": "东京Metro银座线",
+        "zh-Hant": "東京Metro銀座線",
+        "ko": "도쿄 메트로 긴자선"
+      },
+      "dirHints": {
+        "ja": "渋谷・銀座・上野・浅草方面",
+        "en": "For Shibuya / Ginza / Ueno / Asakusa",
+        "zh-Hans": "往涩谷·银座·上野·浅草方向",
+        "zh-Hant": "往澀谷·銀座·上野·淺草方向",
+        "ko": "시부야·긴자·우에노·아사쿠사 방면"
+      }
+    },
+    "東京地下鉄::4号線丸ノ内線": {
+      "id": "METRO_MARUNOUCHI",
+      "name": "東京メトロ丸ノ内線",
+      "operator": "METRO",
+      "color": "#F62E36",
+      "code": "M",
+      "dirHint": "荻窪・新宿・東京・池袋方面",
+      "speed": 0.55,
+      "names": {
+        "ja": "東京メトロ丸ノ内線",
+        "en": "Tokyo Metro Marunouchi Line",
+        "zh-Hans": "东京Metro丸之内线",
+        "zh-Hant": "東京Metro丸之內線",
+        "ko": "도쿄 메트로 마루노우치선"
+      },
+      "dirHints": {
+        "ja": "荻窪・新宿・東京・池袋方面",
+        "en": "For Ogikubo / Shinjuku / Tokyo / Ikebukuro",
+        "zh-Hans": "往荻洼·新宿·东京·池袋方向",
+        "zh-Hant": "往荻窪·新宿·東京·池袋方向",
+        "ko": "오기쿠보·신주쿠·도쿄·이케부쿠로 방면"
+      }
+    },
+    "東京地下鉄::4号線丸ノ内線分岐線": {
+      "id": "METRO_MARUNOUCHI_BRANCH",
+      "name": "東京メトロ丸ノ内線方南町支線",
+      "operator": "METRO",
+      "color": "#F62E36",
+      "code": "Mb",
+      "speed": 0.52,
+      "names": {
+        "ja": "東京メトロ丸ノ内線支線",
+        "en": "Tokyo Metro Marunouchi Branch Line",
+        "zh-Hans": "东京Metro丸之内线支线",
+        "zh-Hant": "東京Metro丸之內線支線",
+        "ko": "도쿄 메트로 마루노우치 지선"
+      }
+    },
+    "東京地下鉄::2号線日比谷線": {
+      "id": "METRO_HIBIYA",
+      "name": "東京メトロ日比谷線",
+      "operator": "METRO",
+      "color": "#B5B5AC",
+      "code": "H",
+      "dirHint": "中目黒・六本木・銀座・北千住方面",
+      "speed": 0.55,
+      "names": {
+        "ja": "東京メトロ日比谷線",
+        "en": "Tokyo Metro Hibiya Line",
+        "zh-Hans": "东京Metro日比谷线",
+        "zh-Hant": "東京Metro日比谷線",
+        "ko": "도쿄 메트로 히비야선"
+      },
+      "dirHints": {
+        "ja": "中目黒・六本木・銀座・北千住方面",
+        "en": "For Naka-meguro / Roppongi / Ginza / Kita-senju",
+        "zh-Hans": "往中目黑·六本木·银座·北千住方向",
+        "zh-Hant": "往中目黑·六本木·銀座·北千住方向",
+        "ko": "나카메구로·롯폰기·긴자·기타센주 방면"
+      }
+    },
+    "東京地下鉄::5号線東西線": {
+      "id": "METRO_TOZAI",
+      "name": "東京メトロ東西線",
+      "operator": "METRO",
+      "color": "#009BBF",
+      "code": "T",
+      "dirHint": "中野・高田馬場・大手町・西船橋方面",
+      "speed": 0.65,
+      "names": {
+        "ja": "東京メトロ東西線",
+        "en": "Tokyo Metro Tozai Line",
+        "zh-Hans": "东京Metro东西线",
+        "zh-Hant": "東京Metro東西線",
+        "ko": "도쿄 메트로 도자이선"
+      },
+      "dirHints": {
+        "ja": "中野・高田馬場・大手町・西船橋方面",
+        "en": "For Nakano / Takadanobaba / Otemachi / Nishi-funabashi",
+        "zh-Hans": "往中野·高田马场·大手町·西船桥方向",
+        "zh-Hant": "往中野·高田馬場·大手町·西船橋方向",
+        "ko": "나카노·다카다노바바·오테마치·니시후나바시 방면"
+      }
+    },
+    "東京地下鉄::9号線千代田線": {
+      "id": "METRO_CHIYODA",
+      "name": "東京メトロ千代田線",
+      "operator": "METRO",
+      "color": "#00BB85",
+      "code": "C",
+      "dirHint": "代々木上原・大手町・北千住方面",
+      "speed": 0.58,
+      "names": {
+        "ja": "東京メトロ千代田線",
+        "en": "Tokyo Metro Chiyoda Line",
+        "zh-Hans": "东京Metro千代田线",
+        "zh-Hant": "東京Metro千代田線",
+        "ko": "도쿄 메트로 지요다선"
+      },
+      "dirHints": {
+        "ja": "代々木上原・大手町・北千住方面",
+        "en": "For Yoyogi-uehara / Otemachi / Kita-senju",
+        "zh-Hans": "往代代木上原·大手町·北千住方向",
+        "zh-Hant": "往代代木上原·大手町·北千住方向",
+        "ko": "요요기우에하라·오테마치·기타센주 방면"
+      }
+    },
+    "東京地下鉄::8号線有楽町線": {
+      "id": "METRO_YURAKUCHO",
+      "name": "東京メトロ有楽町線",
+      "operator": "METRO",
+      "color": "#C1A470",
+      "code": "Y",
+      "dirHint": "和光市・池袋・有楽町・新木場方面",
+      "speed": 0.58,
+      "names": {
+        "ja": "東京メトロ有楽町線",
+        "en": "Tokyo Metro Yurakucho Line",
+        "zh-Hans": "东京Metro有乐町线",
+        "zh-Hant": "東京Metro有樂町線",
+        "ko": "도쿄 메트로 유라쿠초선"
+      },
+      "dirHints": {
+        "ja": "和光市・池袋・有楽町・新木場方面",
+        "en": "For Wakoshi / Ikebukuro / Yurakucho / Shin-kiba",
+        "zh-Hans": "往和光市·池袋·有乐町·新木场方向",
+        "zh-Hant": "往和光市·池袋·有樂町·新木場方向",
+        "ko": "와코시·이케부쿠로·유라쿠초·신키바 방면"
+      }
+    },
+    "東京地下鉄::11号線半蔵門線": {
+      "id": "METRO_HANZOMON",
+      "name": "東京メトロ半蔵門線",
+      "operator": "METRO",
+      "color": "#8F76D6",
+      "code": "Z",
+      "dirHint": "渋谷・表参道・大手町・押上方面",
+      "speed": 0.58,
+      "names": {
+        "ja": "東京メトロ半蔵門線",
+        "en": "Tokyo Metro Hanzomon Line",
+        "zh-Hans": "东京Metro半藏门线",
+        "zh-Hant": "東京Metro半藏門線",
+        "ko": "도쿄 메트로 한조몬선"
+      },
+      "dirHints": {
+        "ja": "渋谷・表参道・大手町・押上方面",
+        "en": "For Shibuya / Omotesando / Otemachi / Oshiage",
+        "zh-Hans": "往涩谷·表参道·大手町·押上方向",
+        "zh-Hant": "往澀谷·表參道·大手町·押上方向",
+        "ko": "시부야·오모테산도·오테마치·오시아게 방면"
+      }
+    },
+    "東京地下鉄::7号線南北線": {
+      "id": "METRO_NAMBOKU",
+      "name": "東京メトロ南北線",
+      "operator": "METRO",
+      "color": "#00AC9B",
+      "code": "N",
+      "dirHint": "目黒・麻布十番・飯田橋・赤羽岩淵方面",
+      "speed": 0.58,
+      "names": {
+        "ja": "東京メトロ南北線",
+        "en": "Tokyo Metro Namboku Line",
+        "zh-Hans": "东京Metro南北线",
+        "zh-Hant": "東京Metro南北線",
+        "ko": "도쿄 메트로 난보쿠선"
+      },
+      "dirHints": {
+        "ja": "目黒・麻布十番・飯田橋・赤羽岩淵方面",
+        "en": "For Meguro / Azabu-juban / Iidabashi / Akabane-iwabuchi",
+        "zh-Hans": "往目黑·麻布十番·饭田桥·赤羽岩渊方向",
+        "zh-Hant": "往目黑·麻布十番·飯田橋·赤羽岩淵方向",
+        "ko": "메구로·아자부주반·이다바시·아카바네이와부치 방면"
+      }
+    },
+    "東京地下鉄::13号線副都心線": {
+      "id": "METRO_FUKUTOSHIN",
+      "name": "東京メトロ副都心線",
+      "operator": "METRO",
+      "color": "#9C5E31",
+      "code": "F",
+      "dirHint": "和光市・池袋・新宿三丁目・渋谷方面",
+      "speed": 0.6,
+      "names": {
+        "ja": "東京メトロ副都心線",
+        "en": "Tokyo Metro Fukutoshin Line",
+        "zh-Hans": "东京Metro副都心线",
+        "zh-Hant": "東京Metro副都心線",
+        "ko": "도쿄 메트로 후쿠토신선"
+      },
+      "dirHints": {
+        "ja": "和光市・池袋・新宿三丁目・渋谷方面",
+        "en": "For Wakoshi / Ikebukuro / Shinjuku-sanchome / Shibuya",
+        "zh-Hans": "往和光市·池袋·新宿三丁目·涩谷方向",
+        "zh-Hant": "往和光市·池袋·新宿三丁目·澀谷方向",
+        "ko": "와코시·이케부쿠로·신주쿠산초메·시부야 방면"
+      }
+    },
+    "ゆりかもめ::東京臨海新交通臨海線": {
+      "id": "YURIKAMOME_LINE",
+      "name": "ゆりかもめ",
+      "operator": "YURIKAMOME",
+      "color": "#00B5AD",
+      "code": "U",
+      "dirHint": "新橋・汐留・お台場海浜公園・豊洲方面",
+      "speed": 0.46,
+      "names": {
+        "ja": "ゆりかもめ",
+        "en": "Yurikamome",
+        "zh-Hans": "百合海鸥线",
+        "zh-Hant": "百合海鷗線",
+        "ko": "유리카모메"
+      },
+      "dirHints": {
+        "ja": "新橋・汐留・お台場海浜公園・豊洲方面",
+        "en": "For Shimbashi / Shiodome / Odaiba-kaihinkoen / Toyosu",
+        "zh-Hans": "往新桥·汐留·台场海滨公园·丰洲方向",
+        "zh-Hant": "往新橋·汐留·台場海濱公園·豐洲方向",
+        "ko": "신바시·시오도메·오다이바카이힌코엔·도요스 방면"
+      }
+    },
+    "東京臨海高速鉄道::臨海副都心線": {
+      "id": "TWR_RINKAI",
+      "name": "りんかい線",
+      "operator": "TWR",
+      "color": "#00A1E9",
+      "code": "R",
+      "speed": 0.72,
+      "names": {
+        "ja": "りんかい線",
+        "en": "Rinkai Line",
+        "zh-Hans": "临海线",
+        "zh-Hant": "臨海線",
+        "ko": "린카이선"
+      }
+    },
+    "首都圏新都市鉄道::常磐新線": {
+      "id": "MIR_TX",
+      "name": "つくばエクスプレス",
+      "operator": "MIR",
+      "color": "#003893",
+      "code": "TX",
+      "speed": 0.95,
+      "names": {
+        "ja": "つくばエクスプレス",
+        "en": "Tsukuba Express",
+        "zh-Hans": "筑波快线",
+        "zh-Hant": "筑波快線",
+        "ko": "쓰쿠바 익스프레스"
+      }
+    },
+    "多摩都市モノレール::多摩都市モノレール線": {
+      "id": "TAMA_MONORAIL_LINE",
+      "name": "多摩モノレール",
+      "operator": "TAMA_MONORAIL",
+      "color": "#EA580C",
+      "code": "TT",
+      "speed": 0.46,
+      "names": {
+        "ja": "多摩モノレール",
+        "en": "Tama Monorail",
+        "zh-Hans": "多摩单轨电车",
+        "zh-Hant": "多摩單軌電車",
+        "ko": "다마 모노레일"
+      }
+    },
+    "東日本旅客鉄道::山手線": {
+      "id": "JR_YAMANOTE",
+      "name": "JR山手線",
+      "operator": "JR",
+      "color": "#9ACD32",
+      "code": "JY",
+      "speed": 0.58,
+      "names": {
+        "ja": "JR山手線",
+        "en": "JR Yamanote Line",
+        "zh-Hans": "JR山手线",
+        "zh-Hant": "JR山手線",
+        "ko": "JR 야마노테선"
+      }
+    },
+    "東日本旅客鉄道::中央線": {
+      "id": "JR_CHUO",
+      "name": "JR中央線",
+      "operator": "JR",
+      "color": "#F15A22",
+      "code": "JC",
+      "speed": 0.72,
+      "names": {
+        "ja": "JR中央線",
+        "en": "JR Chuo Line",
+        "zh-Hans": "JR中央线",
+        "zh-Hant": "JR中央線",
+        "ko": "JR 주오선"
+      }
+    },
+    "東日本旅客鉄道::総武線": {
+      "id": "JR_SOBU",
+      "name": "JR総武線",
+      "operator": "JR",
+      "color": "#FFD400",
+      "code": "JB",
+      "speed": 0.7,
+      "names": {
+        "ja": "JR総武線",
+        "en": "JR Sobu Line",
+        "zh-Hans": "JR总武线",
+        "zh-Hant": "JR總武線",
+        "ko": "JR 소부선"
+      }
+    },
+    "東日本旅客鉄道::東北線": {
+      "id": "JR_KEIHIN",
+      "name": "JR京浜東北線・宇都宮線",
+      "operator": "JR",
+      "color": "#00B2E5",
+      "code": "JK",
+      "speed": 0.75,
+      "names": {
+        "ja": "JR京浜東北線・宇都宮線",
+        "en": "JR Keihin-Tohoku / Utsunomiya Line",
+        "zh-Hans": "JR京滨东北线·宇都宫线",
+        "zh-Hant": "JR京濱東北線·宇都宮線",
+        "ko": "JR 게이힌토호쿠선·우쓰노미야선"
+      }
+    },
+    "東日本旅客鉄道::東海道線": {
+      "id": "JR_TOKAIDO",
+      "name": "JR東海道線・京浜東北線",
+      "operator": "JR",
+      "color": "#F68B1E",
+      "code": "JT",
+      "speed": 0.8,
+      "names": {
+        "ja": "JR東海道線",
+        "en": "JR Tokaido Line",
+        "zh-Hans": "JR东海道线",
+        "zh-Hant": "JR東海道線",
+        "ko": "JR 도카이도선"
+      }
+    },
+    "東日本旅客鉄道::赤羽線": {
+      "id": "JR_SAIKYO",
+      "name": "JR埼京線",
+      "operator": "JR",
+      "color": "#00AC9A",
+      "code": "JA",
+      "speed": 0.72,
+      "names": {
+        "ja": "JR埼京線",
+        "en": "JR Saikyo Line",
+        "zh-Hans": "JR埼京线",
+        "zh-Hant": "JR埼京線",
+        "ko": "JR 사이쿄선"
+      }
+    },
+    "東日本旅客鉄道::常磐線": {
+      "id": "JR_JOBAN",
+      "name": "JR常磐線",
+      "operator": "JR",
+      "color": "#00B261",
+      "code": "JJ",
+      "speed": 0.78,
+      "names": {
+        "ja": "JR常磐線",
+        "en": "JR Joban Line",
+        "zh-Hans": "JR常磐线",
+        "zh-Hant": "JR常磐線",
+        "ko": "JR 조반선"
+      }
+    },
+    "東日本旅客鉄道::武蔵野線": {
+      "id": "JR_MUSASHINO",
+      "name": "JR武蔵野線",
+      "operator": "JR",
+      "color": "#F15A22",
+      "code": "JM",
+      "speed": 0.75,
+      "names": {
+        "ja": "JR武蔵野線",
+        "en": "JR Musashino Line",
+        "zh-Hans": "JR武藏野线",
+        "zh-Hant": "JR武藏野線",
+        "ko": "JR 무사시노선"
+      }
+    },
+    "東日本旅客鉄道::南武線": {
+      "id": "JR_NAMBU",
+      "name": "JR南武線",
+      "operator": "JR",
+      "color": "#FFD400",
+      "code": "JN",
+      "speed": 0.62,
+      "names": {
+        "ja": "JR南武線",
+        "en": "JR Nambu Line",
+        "zh-Hans": "JR南武线",
+        "zh-Hant": "JR南武線",
+        "ko": "JR 난부선"
+      }
+    },
+    "東日本旅客鉄道::京葉線": {
+      "id": "JR_KEIYO",
+      "name": "JR京葉線",
+      "operator": "JR",
+      "color": "#C9242F",
+      "code": "JE",
+      "speed": 0.78,
+      "names": {
+        "ja": "JR京葉線",
+        "en": "JR Keiyo Line",
+        "zh-Hans": "JR京叶线",
+        "zh-Hant": "JR京葉線",
+        "ko": "JR 게이요선"
+      }
+    },
+    "東日本旅客鉄道::横須賀線": {
+      "id": "JR_YOKOSUKA",
+      "name": "JR横須賀線",
+      "operator": "JR",
+      "color": "#0067C0",
+      "code": "JO",
+      "speed": 0.72,
+      "names": {
+        "ja": "JR横須賀線",
+        "en": "JR Yokosuka Line",
+        "zh-Hans": "JR横须贺线",
+        "zh-Hant": "JR橫須賀線",
+        "ko": "JR 요코스카선"
+      }
+    },
+    "東日本旅客鉄道::横浜線": {
+      "id": "JR_YOKOHAMA",
+      "name": "JR横浜線",
+      "operator": "JR",
+      "color": "#80C342",
+      "code": "JH",
+      "speed": 0.68,
+      "names": {
+        "ja": "JR横浜線",
+        "en": "JR Yokohama Line",
+        "zh-Hans": "JR横滨线",
+        "zh-Hant": "JR橫濱線",
+        "ko": "JR 요코하마선"
+      }
+    },
+    "東日本旅客鉄道::根岸線": {
+      "id": "JR_NEGISHI",
+      "name": "JR根岸線",
+      "operator": "JR",
+      "color": "#00B2E5",
+      "code": "JK",
+      "speed": 0.62,
+      "names": {
+        "ja": "JR根岸線",
+        "en": "JR Negishi Line",
+        "zh-Hans": "JR根岸线",
+        "zh-Hant": "JR根岸線",
+        "ko": "JR 네기시선"
+      }
+    },
+    "東日本旅客鉄道::高崎線": {
+      "id": "JR_TAKASAKI",
+      "name": "JR高崎線",
+      "operator": "JR",
+      "color": "#F68B1E",
+      "code": "JU",
+      "speed": 0.85,
+      "names": {
+        "ja": "JR高崎線",
+        "en": "JR Takasaki Line",
+        "zh-Hans": "JR高崎线",
+        "zh-Hant": "JR高崎線",
+        "ko": "JR 다카사키선"
+      }
+    },
+    "東日本旅客鉄道::川越線": {
+      "id": "JR_KAWAGOE",
+      "name": "JR川越線",
+      "operator": "JR",
+      "color": "#A8A39D",
+      "code": "JR",
+      "speed": 0.65,
+      "names": {
+        "ja": "JR川越線",
+        "en": "JR Kawagoe Line",
+        "zh-Hans": "JR川越线",
+        "zh-Hant": "JR川越線",
+        "ko": "JR 가와고에선"
+      }
+    },
+    "東日本旅客鉄道::青梅線": {
+      "id": "JR_OME",
+      "name": "JR青梅線",
+      "operator": "JR",
+      "color": "#F15A22",
+      "code": "JC",
+      "speed": 0.6,
+      "names": {
+        "ja": "JR青梅線",
+        "en": "JR Ome Line",
+        "zh-Hans": "JR青梅线",
+        "zh-Hant": "JR青梅線",
+        "ko": "JR 오메선"
+      }
+    },
+    "東日本旅客鉄道::五日市線": {
+      "id": "JR_ITSUKAICHI",
+      "name": "JR五日市線",
+      "operator": "JR",
+      "color": "#F15A22",
+      "code": "JC",
+      "speed": 0.55,
+      "names": {
+        "ja": "JR五日市線",
+        "en": "JR Itsukaichi Line",
+        "zh-Hans": "JR五日市线",
+        "zh-Hant": "JR五日市線",
+        "ko": "JR 이쓰카이치선"
+      }
+    },
+    "東日本旅客鉄道::八高線": {
+      "id": "JR_HACHIKO",
+      "name": "JR八高線",
+      "operator": "JR",
+      "color": "#A8A39D",
+      "code": "JR",
+      "speed": 0.6,
+      "names": {
+        "ja": "JR八高線",
+        "en": "JR Hachiko Line",
+        "zh-Hans": "JR八高线",
+        "zh-Hant": "JR八高線",
+        "ko": "JR 하치코선"
+      }
+    },
+    "東日本旅客鉄道::相模線": {
+      "id": "JR_SAGAMI",
+      "name": "JR相模線",
+      "operator": "JR",
+      "color": "#009793",
+      "code": "JR",
+      "speed": 0.58,
+      "names": {
+        "ja": "JR相模線",
+        "en": "JR Sagami Line",
+        "zh-Hans": "JR相模线",
+        "zh-Hant": "JR相模線",
+        "ko": "JR 사가미선"
+      }
+    },
+    "東日本旅客鉄道::鶴見線": {
+      "id": "JR_TSURUMI",
+      "name": "JR鶴見線",
+      "operator": "JR",
+      "color": "#FFD400",
+      "code": "JI",
+      "speed": 0.45,
+      "names": {
+        "ja": "JR鶴見線",
+        "en": "JR Tsurumi Line",
+        "zh-Hans": "JR鹤见线",
+        "zh-Hant": "JR鶴見線",
+        "ko": "JR 쓰루미선"
+      }
+    },
+    "東日本旅客鉄道::内房線": {
+      "id": "JR_UCHIBO",
+      "name": "JR内房線",
+      "operator": "JR",
+      "color": "#00B2E5",
+      "code": "JR",
+      "speed": 0.72,
+      "names": {
+        "ja": "JR内房線",
+        "en": "JR Uchibo Line",
+        "zh-Hans": "JR内房线",
+        "zh-Hant": "JR內房線",
+        "ko": "JR 우치보선"
+      }
+    },
+    "東日本旅客鉄道::外房線": {
+      "id": "JR_SOTOBO",
+      "name": "JR外房線",
+      "operator": "JR",
+      "color": "#DB4028",
+      "code": "JR",
+      "speed": 0.75,
+      "names": {
+        "ja": "JR外房線",
+        "en": "JR Sotobo Line",
+        "zh-Hans": "JR外房线",
+        "zh-Hant": "JR外房線",
+        "ko": "JR 소토보선"
+      }
+    },
+    "東日本旅客鉄道::成田線": {
+      "id": "JR_NARITA",
+      "name": "JR成田線",
+      "operator": "JR",
+      "color": "#00B261",
+      "code": "JO",
+      "speed": 0.7,
+      "names": {
+        "ja": "JR成田線",
+        "en": "JR Narita Line",
+        "zh-Hans": "JR成田线",
+        "zh-Hant": "JR成田線",
+        "ko": "JR 나리타선"
+      }
+    },
+    "東日本旅客鉄道::伊東線": {
+      "id": "JR_ITO",
+      "name": "JR伊東線",
+      "operator": "JR",
+      "color": "#F68B1E",
+      "code": "JT",
+      "speed": 0.6,
+      "names": {
+        "ja": "JR伊東線",
+        "en": "JR Ito Line",
+        "zh-Hans": "JR伊东线",
+        "zh-Hant": "JR伊東線",
+        "ko": "JR 이토선"
+      }
+    },
+    "京王電鉄::京王線": {
+      "id": "KEIO_MAIN",
+      "name": "京王線",
+      "operator": "KEIO",
+      "color": "#DD0077",
+      "code": "KO",
+      "speed": 0.68,
+      "names": {
+        "ja": "京王線",
+        "en": "Keio Line",
+        "zh-Hans": "京王线",
+        "zh-Hant": "京王線",
+        "ko": "게이오선"
+      }
+    },
+    "京王電鉄::井の頭線": {
+      "id": "KEIO_INOKASHIRA",
+      "name": "京王井の頭線",
+      "operator": "KEIO",
+      "color": "#1E3A8A",
+      "code": "IN",
+      "speed": 0.55,
+      "names": {
+        "ja": "京王井の頭線",
+        "en": "Keio Inokashira Line",
+        "zh-Hans": "京王井之头线",
+        "zh-Hant": "京王井之頭線",
+        "ko": "게이오 이노카시라선"
+      }
+    },
+    "京王電鉄::相模原線": {
+      "id": "KEIO_SAGAMIHARA",
+      "name": "京王相模原線",
+      "operator": "KEIO",
+      "color": "#DD0077",
+      "code": "KO",
+      "speed": 0.72,
+      "names": {
+        "ja": "京王相模原線",
+        "en": "Keio Sagamihara Line",
+        "zh-Hans": "京王相模原线",
+        "zh-Hant": "京王相模原線",
+        "ko": "게이오 사가미하라선"
+      }
+    },
+    "京王電鉄::高尾線": {
+      "id": "KEIO_TAKAO",
+      "name": "京王高尾線",
+      "operator": "KEIO",
+      "color": "#DD0077",
+      "code": "KO",
+      "speed": 0.62,
+      "names": {
+        "ja": "京王高尾線",
+        "en": "Keio Takao Line",
+        "zh-Hans": "京王高尾线",
+        "zh-Hant": "京王高尾線",
+        "ko": "게이오 다카오선"
+      }
+    },
+    "京王電鉄::競馬場線": {
+      "id": "KEIO_KEIBAJO",
+      "name": "京王競馬場線",
+      "operator": "KEIO",
+      "color": "#DD0077",
+      "code": "KO",
+      "speed": 0.45,
+      "names": {
+        "ja": "京王競馬場線",
+        "en": "Keio Keibajo Line",
+        "zh-Hans": "京王赛马场线",
+        "zh-Hant": "京王賽馬場線",
+        "ko": "게이오 경마장선"
+      }
+    },
+    "京王電鉄::動物園線": {
+      "id": "KEIO_DOBUTSUEN",
+      "name": "京王動物園線",
+      "operator": "KEIO",
+      "color": "#DD0077",
+      "code": "KO",
+      "speed": 0.45,
+      "names": {
+        "ja": "京王動物園線",
+        "en": "Keio Dobutsuen Line",
+        "zh-Hans": "京王动物园线",
+        "zh-Hant": "京王動物園線",
+        "ko": "게이오 동물원선"
+      }
+    },
+    "西武鉄道::新宿線": {
+      "id": "SEIBU_SHINJUKU",
+      "name": "西武新宿線",
+      "operator": "SEIBU",
+      "color": "#0099CC",
+      "code": "SS",
+      "speed": 0.68,
+      "names": {
+        "ja": "西武新宿線",
+        "en": "Seibu Shinjuku Line",
+        "zh-Hans": "西武新宿线",
+        "zh-Hant": "西武新宿線",
+        "ko": "세이부 신주쿠선"
+      }
+    },
+    "西武鉄道::池袋線": {
+      "id": "SEIBU_IKEBUKURO",
+      "name": "西武池袋線",
+      "operator": "SEIBU",
+      "color": "#FF6600",
+      "code": "SI",
+      "speed": 0.7,
+      "names": {
+        "ja": "西武池袋線",
+        "en": "Seibu Ikebukuro Line",
+        "zh-Hans": "西武池袋线",
+        "zh-Hant": "西武池袋線",
+        "ko": "세이부 이케부쿠로선"
+      }
+    },
+    "西武鉄道::国分寺線": {
+      "id": "SEIBU_KOKUBUNJI",
+      "name": "西武国分寺線",
+      "operator": "SEIBU",
+      "color": "#00A650",
+      "code": "SK",
+      "speed": 0.58,
+      "names": {
+        "ja": "西武国分寺線",
+        "en": "Seibu Kokubunji Line",
+        "zh-Hans": "西武国分寺线",
+        "zh-Hant": "西武國分寺線",
+        "ko": "세이부 고쿠분지선"
+      }
+    },
+    "西武鉄道::拝島線": {
+      "id": "SEIBU_HAIJIMA",
+      "name": "西武拝島線",
+      "operator": "SEIBU",
+      "color": "#0099CC",
+      "code": "SS",
+      "speed": 0.62,
+      "names": {
+        "ja": "西武拝島線",
+        "en": "Seibu Haijima Line",
+        "zh-Hans": "西武拜岛线",
+        "zh-Hant": "西武拜島線",
+        "ko": "세이부 하이지마선"
+      }
+    },
+    "西武鉄道::多摩湖線": {
+      "id": "SEIBU_TAMAKO",
+      "name": "西武多摩湖線",
+      "operator": "SEIBU",
+      "color": "#FF9900",
+      "code": "ST",
+      "speed": 0.55,
+      "names": {
+        "ja": "西武多摩湖線",
+        "en": "Seibu Tamako Line",
+        "zh-Hans": "西武多摩湖线",
+        "zh-Hant": "西武多摩湖線",
+        "ko": "세이부 다마코선"
+      }
+    },
+    "西武鉄道::多摩川線": {
+      "id": "SEIBU_TAMAGAWA",
+      "name": "西武多摩川線",
+      "operator": "SEIBU",
+      "color": "#FF6600",
+      "code": "SW",
+      "speed": 0.55,
+      "names": {
+        "ja": "西武多摩川線",
+        "en": "Seibu Tamagawa Line",
+        "zh-Hans": "西武多摩川线",
+        "zh-Hant": "西武多摩川線",
+        "ko": "세이부 다마가와선"
+      }
+    },
+    "西武鉄道::西武有楽町線": {
+      "id": "SEIBU_YURAKUCHO",
+      "name": "西武有楽町線",
+      "operator": "SEIBU",
+      "color": "#FF6600",
+      "code": "SI",
+      "speed": 0.6,
+      "names": {
+        "ja": "西武有楽町線",
+        "en": "Seibu Yurakucho Line",
+        "zh-Hans": "西武有乐町线",
+        "zh-Hant": "西武有樂町線",
+        "ko": "세이부 유라쿠초선"
+      }
+    },
+    "西武鉄道::豊島線": {
+      "id": "SEIBU_TOSHIMA",
+      "name": "西武豊島線",
+      "operator": "SEIBU",
+      "color": "#FF6600",
+      "code": "SI",
+      "speed": 0.45,
+      "names": {
+        "ja": "西武豊島線",
+        "en": "Seibu Toshima Line",
+        "zh-Hans": "西武丰岛线",
+        "zh-Hant": "西武豐島線",
+        "ko": "세이부 도시마선"
+      }
+    },
+    "西武鉄道::狭山線": {
+      "id": "SEIBU_SAYAMA",
+      "name": "西武狭山線",
+      "operator": "SEIBU",
+      "color": "#FF6600",
+      "code": "SI",
+      "speed": 0.55,
+      "names": {
+        "ja": "西武狭山線",
+        "en": "Seibu Sayama Line",
+        "zh-Hans": "西武狭山线",
+        "zh-Hant": "西武狹山線",
+        "ko": "세이부 사야마선"
+      }
+    },
+    "西武鉄道::西武園線": {
+      "id": "SEIBU_SEIBUEN",
+      "name": "西武西武園線",
+      "operator": "SEIBU",
+      "color": "#0099CC",
+      "code": "SK",
+      "speed": 0.45,
+      "names": {
+        "ja": "西武西武園線",
+        "en": "Seibu Seibuen Line",
+        "zh-Hans": "西武西武园线",
+        "zh-Hant": "西武西武園線",
+        "ko": "세이부 세이부엔선"
+      }
+    },
+    "西武鉄道::山口線": {
+      "id": "SEIBU_YAMAGUCHI",
+      "name": "西武山口線（レオライナー）",
+      "operator": "SEIBU",
+      "color": "#00A650",
+      "code": "SY",
+      "speed": 0.42,
+      "names": {
+        "ja": "西武山口線",
+        "en": "Seibu Yamaguchi Line",
+        "zh-Hans": "西武山口线",
+        "zh-Hant": "西武山口線",
+        "ko": "세이부 야마구치선"
+      }
+    },
+    "西武鉄道::西武秩父線": {
+      "id": "SEIBU_CHICHIBU",
+      "name": "西武秩父線",
+      "operator": "SEIBU",
+      "color": "#FF6600",
+      "code": "SI",
+      "speed": 0.65,
+      "names": {
+        "ja": "西武秩父線",
+        "en": "Seibu Chichibu Line",
+        "zh-Hans": "西武秩父线",
+        "zh-Hant": "西武秩父線",
+        "ko": "세이부 지치부선"
+      }
+    },
+    "東武鉄道::伊勢崎線": {
+      "id": "TOBU_LINES",
+      "name": "東武スカイツリーライン・伊勢崎線",
+      "operator": "TOBU",
+      "color": "#0F4C81",
+      "code": "TS",
+      "speed": 0.7,
+      "names": {
+        "ja": "東武スカイツリーライン・伊勢崎線",
+        "en": "Tobu Skytree / Isesaki Line",
+        "zh-Hans": "东武晴空塔线·伊势崎线",
+        "zh-Hant": "東武晴空塔線·伊勢崎線",
+        "ko": "도부 스카이트리 라인·이세사키선"
+      }
+    },
+    "東武鉄道::東上本線": {
+      "id": "TOBU_TOJO",
+      "name": "東武東上線",
+      "operator": "TOBU",
+      "color": "#004098",
+      "code": "TJ",
+      "speed": 0.72,
+      "names": {
+        "ja": "東武東上線",
+        "en": "Tobu Tojo Line",
+        "zh-Hans": "东武东上线",
+        "zh-Hant": "東武東上線",
+        "ko": "도부 도조선"
+      }
+    },
+    "東武鉄道::野田線": {
+      "id": "TOBU_URBAN_PARK",
+      "name": "東武アーバンパークライン（野田線）",
+      "operator": "TOBU",
+      "color": "#3CB371",
+      "code": "TD",
+      "speed": 0.62,
+      "names": {
+        "ja": "東武アーバンパークライン",
+        "en": "Tobu Urban Park Line",
+        "zh-Hans": "东武都市公园线",
+        "zh-Hant": "東武都市公園線",
+        "ko": "도부 어반파크 라인"
+      }
+    },
+    "東武鉄道::亀戸線": {
+      "id": "TOBU_KAMEIDO",
+      "name": "東武亀戸線",
+      "operator": "TOBU",
+      "color": "#0F4C81",
+      "code": "TS",
+      "speed": 0.45,
+      "names": {
+        "ja": "東武亀戸線",
+        "en": "Tobu Kameido Line",
+        "zh-Hans": "东武龟户线",
+        "zh-Hant": "東武龜戶線",
+        "ko": "도부 가메이도선"
+      }
+    },
+    "東武鉄道::大師線": {
+      "id": "TOBU_DAISHI",
+      "name": "東武大師線",
+      "operator": "TOBU",
+      "color": "#0F4C81",
+      "code": "TS",
+      "speed": 0.45,
+      "names": {
+        "ja": "東武大師線",
+        "en": "Tobu Daishi Line",
+        "zh-Hans": "东武大师线",
+        "zh-Hant": "東武大師線",
+        "ko": "도부 다이시선"
+      }
+    },
+    "東武鉄道::越生線": {
+      "id": "TOBU_OGOSE",
+      "name": "東武越生線",
+      "operator": "TOBU",
+      "color": "#004098",
+      "code": "TJ",
+      "speed": 0.55,
+      "names": {
+        "ja": "東武越生線",
+        "en": "Tobu Ogose Line",
+        "zh-Hans": "东武越生线",
+        "zh-Hant": "東武越生線",
+        "ko": "도부 오고세선"
+      }
+    },
+    "東武鉄道::日光線": {
+      "id": "TOBU_NIKKO",
+      "name": "東武日光線",
+      "operator": "TOBU",
+      "color": "#F59E0B",
+      "code": "TN",
+      "speed": 0.75,
+      "names": {
+        "ja": "東武日光線",
+        "en": "Tobu Nikko Line",
+        "zh-Hans": "东武日光线",
+        "zh-Hant": "東武日光線",
+        "ko": "도부 닛코선"
+      }
+    },
+    "東武鉄道::宇都宮線": {
+      "id": "TOBU_UTSUNOMIYA",
+      "name": "東武宇都宮線",
+      "operator": "TOBU",
+      "color": "#F59E0B",
+      "code": "TN",
+      "speed": 0.6,
+      "names": {
+        "ja": "東武宇都宮線",
+        "en": "Tobu Utsunomiya Line",
+        "zh-Hans": "东武宇都宫线",
+        "zh-Hant": "東武宇都宮線",
+        "ko": "도부 우쓰노미야선"
+      }
+    },
+    "東武鉄道::佐野線": {
+      "id": "TOBU_SANO",
+      "name": "東武佐野線",
+      "operator": "TOBU",
+      "color": "#E11D48",
+      "code": "TI",
+      "speed": 0.55,
+      "names": {
+        "ja": "東武佐野線",
+        "en": "Tobu Sano Line",
+        "zh-Hans": "东武佐野线",
+        "zh-Hant": "東武佐野線",
+        "ko": "도부 사노선"
+      }
+    },
+    "東武鉄道::小泉線": {
+      "id": "TOBU_KOIZUMI",
+      "name": "東武小泉線",
+      "operator": "TOBU",
+      "color": "#E11D48",
+      "code": "TI",
+      "speed": 0.55,
+      "names": {
+        "ja": "東武小泉線",
+        "en": "Tobu Koizumi Line",
+        "zh-Hans": "东武小泉线",
+        "zh-Hant": "東武小泉線",
+        "ko": "도부 고이즈미선"
+      }
+    },
+    "東武鉄道::桐生線": {
+      "id": "TOBU_KIRYU",
+      "name": "東武桐生線",
+      "operator": "TOBU",
+      "color": "#E11D48",
+      "code": "TI",
+      "speed": 0.55,
+      "names": {
+        "ja": "東武桐生線",
+        "en": "Tobu Kiryu Line",
+        "zh-Hans": "东武桐生线",
+        "zh-Hant": "東武桐生線",
+        "ko": "도부 기류선"
+      }
+    },
+    "東急電鉄::東横線": {
+      "id": "TOKYU_TOYOKO",
+      "name": "東急東横線",
+      "operator": "TOKYU",
+      "color": "#DA0442",
+      "code": "TY",
+      "speed": 0.68,
+      "names": {
+        "ja": "東急東横線",
+        "en": "Tokyu Toyoko Line",
+        "zh-Hans": "东急东横线",
+        "zh-Hant": "東急東橫線",
+        "ko": "도큐 도요코선"
+      }
+    },
+    "東急電鉄::目黒線": {
+      "id": "TOKYU_MEGURO",
+      "name": "東急目黒線",
+      "operator": "TOKYU",
+      "color": "#009CD2",
+      "code": "MG",
+      "speed": 0.65,
+      "names": {
+        "ja": "東急目黒線",
+        "en": "Tokyu Meguro Line",
+        "zh-Hans": "东急目黑线",
+        "zh-Hant": "東急目黑線",
+        "ko": "도큐 메구로선"
+      }
+    },
+    "東急電鉄::田園都市線": {
+      "id": "TOKYU_DENENTOSHI",
+      "name": "東急田園都市線",
+      "operator": "TOKYU",
+      "color": "#20A288",
+      "code": "DT",
+      "speed": 0.68,
+      "names": {
+        "ja": "東急田園都市線",
+        "en": "Tokyu Den-en-toshi Line",
+        "zh-Hans": "东急田园都市线",
+        "zh-Hant": "東急田園都市線",
+        "ko": "도큐 덴엔토시선"
+      }
+    },
+    "東急電鉄::大井町線": {
+      "id": "TOKYU_OIMACHI",
+      "name": "東急大井町線",
+      "operator": "TOKYU",
+      "color": "#F18C43",
+      "code": "OM",
+      "speed": 0.55,
+      "names": {
+        "ja": "東急大井町線",
+        "en": "Tokyu Oimachi Line",
+        "zh-Hans": "东急大井町线",
+        "zh-Hant": "東急大井町線",
+        "ko": "도큐 오이마치선"
+      }
+    },
+    "東急電鉄::池上線": {
+      "id": "TOKYU_IKEGAMI",
+      "name": "東急池上線",
+      "operator": "TOKYU",
+      "color": "#EE86A7",
+      "code": "IK",
+      "speed": 0.48,
+      "names": {
+        "ja": "東急池上線",
+        "en": "Tokyu Ikegami Line",
+        "zh-Hans": "东急池上线",
+        "zh-Hant": "東急池上線",
+        "ko": "도큐 이케가미선"
+      }
+    },
+    "東急電鉄::東急多摩川線": {
+      "id": "TOKYU_TAMAGAWA",
+      "name": "東急多摩川線",
+      "operator": "TOKYU",
+      "color": "#AE0378",
+      "code": "TM",
+      "speed": 0.48,
+      "names": {
+        "ja": "東急多摩川線",
+        "en": "Tokyu Tamagawa Line",
+        "zh-Hans": "东急多摩川线",
+        "zh-Hant": "東急多摩川線",
+        "ko": "도큐 다마가와선"
+      }
+    },
+    "東急電鉄::世田谷線": {
+      "id": "TOKYU_SETAGAYA",
+      "name": "東急世田谷線",
+      "operator": "TOKYU",
+      "color": "#FCC70D",
+      "code": "SG",
+      "speed": 0.3,
+      "names": {
+        "ja": "東急世田谷線",
+        "en": "Tokyu Setagaya Line",
+        "zh-Hans": "东急世田谷线",
+        "zh-Hant": "東急世田谷線",
+        "ko": "도큐 세타가야선"
+      }
+    },
+    "東急電鉄::こどもの国線": {
+      "id": "TOKYU_KODOMONOKUNI",
+      "name": "東急こどもの国線",
+      "operator": "TOKYU",
+      "color": "#0068B7",
+      "code": "KD",
+      "speed": 0.45,
+      "names": {
+        "ja": "東急こどもの国線",
+        "en": "Tokyu Kodomonokuni Line",
+        "zh-Hans": "东急儿童之国线",
+        "zh-Hant": "東急兒童之國線",
+        "ko": "도큐 고도모노쿠니선"
+      }
+    },
+    "東急電鉄::東急新横浜線": {
+      "id": "TOKYU_SHIN_YOKOHAMA",
+      "name": "東急新横浜線",
+      "operator": "TOKYU",
+      "color": "#890D84",
+      "code": "SH",
+      "speed": 0.78,
+      "names": {
+        "ja": "東急新横浜線",
+        "en": "Tokyu Shin-Yokohama Line",
+        "zh-Hans": "东急新横滨线",
+        "zh-Hant": "東急新橫濱線",
+        "ko": "도큐 신요코하마선"
+      }
+    },
+    "小田急電鉄::小田原線": {
+      "id": "ODAKYU_MAIN",
+      "name": "小田急小田原線",
+      "operator": "ODAKYU",
+      "color": "#2288CC",
+      "code": "OH",
+      "speed": 0.72,
+      "names": {
+        "ja": "小田急小田原線",
+        "en": "Odakyu Odawara Line",
+        "zh-Hans": "小田急小田原线",
+        "zh-Hant": "小田急小田原線",
+        "ko": "오다큐 오다와라선"
+      }
+    },
+    "小田急電鉄::江ノ島線": {
+      "id": "ODAKYU_ENOSHIMA",
+      "name": "小田急江ノ島線",
+      "operator": "ODAKYU",
+      "color": "#2288CC",
+      "code": "OE",
+      "speed": 0.68,
+      "names": {
+        "ja": "小田急江ノ島線",
+        "en": "Odakyu Enoshima Line",
+        "zh-Hans": "小田急江之岛线",
+        "zh-Hant": "小田急江之島線",
+        "ko": "오다큐 에노시마선"
+      }
+    },
+    "小田急電鉄::多摩線": {
+      "id": "ODAKYU_TAMA",
+      "name": "小田急多摩線",
+      "operator": "ODAKYU",
+      "color": "#2288CC",
+      "code": "OT",
+      "speed": 0.65,
+      "names": {
+        "ja": "小田急多摩線",
+        "en": "Odakyu Tama Line",
+        "zh-Hans": "小田急多摩线",
+        "zh-Hant": "小田急多摩線",
+        "ko": "오다큐 다마선"
+      }
+    },
+    "京浜急行電鉄::本線": {
+      "id": "KEIKYU_MAIN",
+      "name": "京急本線",
+      "operator": "KEIKYU",
+      "color": "#E5002B",
+      "code": "KK",
+      "speed": 0.72,
+      "names": {
+        "ja": "京急本線",
+        "en": "Keikyu Main Line",
+        "zh-Hans": "京急本线",
+        "zh-Hant": "京急本線",
+        "ko": "게이큐 본선"
+      }
+    },
+    "京浜急行電鉄::空港線": {
+      "id": "KEIKYU_AIRPORT",
+      "name": "京急空港線",
+      "operator": "KEIKYU",
+      "color": "#E5002B",
+      "code": "KK",
+      "speed": 0.68,
+      "names": {
+        "ja": "京急空港線",
+        "en": "Keikyu Airport Line",
+        "zh-Hans": "京急机场线",
+        "zh-Hant": "京急機場線",
+        "ko": "게이큐 공항선"
+      }
+    },
+    "京浜急行電鉄::久里浜線": {
+      "id": "KEIKYU_KURIHAMA",
+      "name": "京急久里浜線",
+      "operator": "KEIKYU",
+      "color": "#E5002B",
+      "code": "KK",
+      "speed": 0.65,
+      "names": {
+        "ja": "京急久里浜線",
+        "en": "Keikyu Kurihama Line",
+        "zh-Hans": "京急久里滨线",
+        "zh-Hant": "京急久里濱線",
+        "ko": "게이큐 구리하마선"
+      }
+    },
+    "京浜急行電鉄::逗子線": {
+      "id": "KEIKYU_ZUSHI",
+      "name": "京急逗子線",
+      "operator": "KEIKYU",
+      "color": "#E5002B",
+      "code": "KK",
+      "speed": 0.58,
+      "names": {
+        "ja": "京急逗子線",
+        "en": "Keikyu Zushi Line",
+        "zh-Hans": "京急逗子线",
+        "zh-Hant": "京急逗子線",
+        "ko": "게이큐 즈시선"
+      }
+    },
+    "京浜急行電鉄::大師線": {
+      "id": "KEIKYU_DAISHI",
+      "name": "京急大師線",
+      "operator": "KEIKYU",
+      "color": "#E5002B",
+      "code": "KK",
+      "speed": 0.45,
+      "names": {
+        "ja": "京急大師線",
+        "en": "Keikyu Daishi Line",
+        "zh-Hans": "京急大师线",
+        "zh-Hant": "京急大師線",
+        "ko": "게이큐 다이시선"
+      }
+    },
+    "京成電鉄::本線": {
+      "id": "KEISEI_MAIN",
+      "name": "京成本線",
+      "operator": "KEISEI",
+      "color": "#005AAA",
+      "code": "KS",
+      "speed": 0.72,
+      "names": {
+        "ja": "京成本線",
+        "en": "Keisei Main Line",
+        "zh-Hans": "京成本线",
+        "zh-Hant": "京成本線",
+        "ko": "게이세이 본선"
+      }
+    },
+    "京成電鉄::押上線": {
+      "id": "KEISEI_OSHIAGE",
+      "name": "京成押上線",
+      "operator": "KEISEI",
+      "color": "#005AAA",
+      "code": "KS",
+      "speed": 0.65,
+      "names": {
+        "ja": "京成押上線",
+        "en": "Keisei Oshiage Line",
+        "zh-Hans": "京成押上线",
+        "zh-Hant": "京成押上線",
+        "ko": "게이세이 오시아게선"
+      }
+    },
+    "京成電鉄::成田空港線": {
+      "id": "KEISEI_NARITA_SKY",
+      "name": "成田スカイアクセス線",
+      "operator": "KEISEI",
+      "color": "#F59E0B",
+      "code": "KS",
+      "speed": 0.98,
+      "names": {
+        "ja": "成田スカイアクセス線",
+        "en": "Narita Sky Access Line",
+        "zh-Hans": "成田机场快线",
+        "zh-Hant": "成田機場快線",
+        "ko": "나리타 스카이 액세스선"
+      }
+    },
+    "京成電鉄::千葉線": {
+      "id": "KEISEI_CHIBA",
+      "name": "京成千葉線",
+      "operator": "KEISEI",
+      "color": "#005AAA",
+      "code": "KS",
+      "speed": 0.58,
+      "names": {
+        "ja": "京成千葉線",
+        "en": "Keisei Chiba Line",
+        "zh-Hans": "京成千叶线",
+        "zh-Hant": "京成千葉線",
+        "ko": "게이세이 지바선"
+      }
+    },
+    "京成電鉄::千原線": {
+      "id": "KEISEI_CHIHARA",
+      "name": "京成千原線",
+      "operator": "KEISEI",
+      "color": "#005AAA",
+      "code": "KS",
+      "speed": 0.58,
+      "names": {
+        "ja": "京成千原線",
+        "en": "Keisei Chihara Line",
+        "zh-Hans": "京成千原线",
+        "zh-Hant": "京成千原線",
+        "ko": "게이세이 치하라선"
+      }
+    },
+    "京成電鉄::金町線": {
+      "id": "KEISEI_KANAMACHI",
+      "name": "京成金町線",
+      "operator": "KEISEI",
+      "color": "#005AAA",
+      "code": "KS",
+      "speed": 0.45,
+      "names": {
+        "ja": "京成金町線",
+        "en": "Keisei Kanamachi Line",
+        "zh-Hans": "京成金町线",
+        "zh-Hant": "京成金町線",
+        "ko": "게이세이 가나마치선"
+      }
+    },
+    "京成電鉄::東成田線": {
+      "id": "KEISEI_HIGASHI_NARITA",
+      "name": "京成東成田線",
+      "operator": "KEISEI",
+      "color": "#005AAA",
+      "code": "KS",
+      "speed": 0.6,
+      "names": {
+        "ja": "京成東成田線",
+        "en": "Keisei Higashi-Narita Line",
+        "zh-Hans": "京成东成田线",
+        "zh-Hant": "京成東成田線",
+        "ko": "게이세이 히가시나리타선"
+      }
+    },
+    "京成電鉄::松戸線": {
+      "id": "KEISEI_MATSUDO",
+      "name": "京成松戸線（旧新京成線）",
+      "operator": "KEISEI",
+      "color": "#F472B6",
+      "code": "KS",
+      "speed": 0.56,
+      "names": {
+        "ja": "京成松戸線",
+        "en": "Keisei Matsudo Line",
+        "zh-Hans": "京成松户线",
+        "zh-Hant": "京成松戶線",
+        "ko": "게이세이 마쓰도선"
+      }
+    },
+    "相模鉄道::相鉄本線": {
+      "id": "SOTETSU_MAIN",
+      "name": "相鉄本線",
+      "operator": "SOTETSU",
+      "color": "#003893",
+      "code": "SO",
+      "speed": 0.68,
+      "names": {
+        "ja": "相鉄本線",
+        "en": "Sotetsu Main Line",
+        "zh-Hans": "相铁本线",
+        "zh-Hant": "相鐵本線",
+        "ko": "소테쓰 본선"
+      }
+    },
+    "相模鉄道::相鉄いずみ野線": {
+      "id": "SOTETSU_IZUMINO",
+      "name": "相鉄いずみ野線",
+      "operator": "SOTETSU",
+      "color": "#003893",
+      "code": "SO",
+      "speed": 0.65,
+      "names": {
+        "ja": "相鉄いずみ野線",
+        "en": "Sotetsu Izumino Line",
+        "zh-Hans": "相铁泉野线",
+        "zh-Hant": "相鐵泉野線",
+        "ko": "소테쓰 이즈미노선"
+      }
+    },
+    "相模鉄道::相鉄新横浜線": {
+      "id": "SOTETSU_SHIN_YOKOHAMA",
+      "name": "相鉄新横浜線",
+      "operator": "SOTETSU",
+      "color": "#890D84",
+      "code": "SO",
+      "speed": 0.78,
+      "names": {
+        "ja": "相鉄新横浜線",
+        "en": "Sotetsu Shin-Yokohama Line",
+        "zh-Hans": "相铁新横滨线",
+        "zh-Hant": "相鐵新橫濱線",
+        "ko": "소테쓰 신요코하마선"
+      }
+    },
+    "北総鉄道::北総線": {
+      "id": "HOKUSO_LINE",
+      "name": "北総線",
+      "operator": "HOKUSO",
+      "color": "#0072BC",
+      "code": "HS",
+      "speed": 0.8,
+      "names": {
+        "ja": "北総線",
+        "en": "Hokuso Line",
+        "zh-Hans": "北总线",
+        "zh-Hant": "北總線",
+        "ko": "호쿠소선"
+      }
+    },
+    "東葉高速鉄道::東葉高速線": {
+      "id": "TOYO_RAPID_LINE",
+      "name": "東葉高速線",
+      "operator": "TOYO_RAPID",
+      "color": "#00A650",
+      "code": "TR",
+      "speed": 0.75,
+      "names": {
+        "ja": "東葉高速線",
+        "en": "Toyo Rapid Line",
+        "zh-Hans": "东叶高速线",
+        "zh-Hant": "東葉高速線",
+        "ko": "도요 고속선"
+      }
+    },
+    "埼玉高速鉄道::埼玉高速鉄道線": {
+      "id": "SAITAMA_RAILWAY_LINE",
+      "name": "埼玉高速鉄道線（埼玉スタジアム線）",
+      "operator": "SAITAMA_RAILWAY",
+      "color": "#0080C6",
+      "code": "SR",
+      "speed": 0.65,
+      "names": {
+        "ja": "埼玉高速鉄道線",
+        "en": "Saitama Rapid Railway Line",
+        "zh-Hans": "埼玉高速铁道线",
+        "zh-Hant": "埼玉高速鐵道線",
+        "ko": "사이타마 고속철도선"
+      }
+    },
+    "横浜高速鉄道::みなとみらい21線": {
+      "id": "MINATOMIRAI_LINE",
+      "name": "みなとみらい線",
+      "operator": "MINATOMIRAI",
+      "color": "#09357A",
+      "code": "MM",
+      "speed": 0.58,
+      "names": {
+        "ja": "みなとみらい線",
+        "en": "Minatomirai Line",
+        "zh-Hans": "港未来线",
+        "zh-Hant": "港未來線",
+        "ko": "미나토미라이선"
+      }
+    },
+    "横浜市::1号線": {
+      "id": "YOKOHAMA_BLUE",
+      "name": "横浜市営地下鉄ブルーライン",
+      "operator": "YOKOHAMA_SUBWAY",
+      "color": "#0072BC",
+      "code": "B",
+      "speed": 0.58,
+      "names": {
+        "ja": "横浜市営地下鉄ブルーライン",
+        "en": "Yokohama Subway Blue Line",
+        "zh-Hans": "横滨市营地铁蓝线",
+        "zh-Hant": "橫濱市營地鐵藍線",
+        "ko": "요코하마 시영 지하철 블루라인"
+      }
+    },
+    "横浜市::3号線": {
+      "id": "YOKOHAMA_BLUE",
+      "name": "横浜市営地下鉄ブルーライン",
+      "operator": "YOKOHAMA_SUBWAY",
+      "color": "#0072BC",
+      "code": "B",
+      "speed": 0.58,
+      "names": {
+        "ja": "横浜市営地下鉄ブルーライン",
+        "en": "Yokohama Subway Blue Line",
+        "zh-Hans": "横滨市营地铁蓝线",
+        "zh-Hant": "橫濱市營地鐵藍線",
+        "ko": "요코하마 시영 지하철 블루라인"
+      }
+    },
+    "横浜市::4号線": {
+      "id": "YOKOHAMA_GREEN",
+      "name": "横浜市営地下鉄グリーンライン",
+      "operator": "YOKOHAMA_SUBWAY",
+      "color": "#009944",
+      "code": "G",
+      "speed": 0.58,
+      "names": {
+        "ja": "横浜市営地下鉄グリーンライン",
+        "en": "Yokohama Subway Green Line",
+        "zh-Hans": "横滨市营地铁绿线",
+        "zh-Hant": "橫濱市營地鐵綠線",
+        "ko": "요코하마 시영 지하철 그린라인"
+      }
+    },
+    "江ノ島電鉄::江ノ島電鉄線": {
+      "id": "ENODEN_LINE",
+      "name": "江ノ島電鉄線（江ノ電）",
+      "operator": "ENODEN",
+      "color": "#15803D",
+      "code": "EN",
+      "speed": 0.32,
+      "names": {
+        "ja": "江ノ電",
+        "en": "Enoden Line",
+        "zh-Hans": "江之电",
+        "zh-Hant": "江之電",
+        "ko": "에노덴"
+      }
+    },
+    "湘南モノレール::江の島線": {
+      "id": "SHONAN_MONORAIL_LINE",
+      "name": "湘南モノレール江の島線",
+      "operator": "SHONAN_MONORAIL",
+      "color": "#0369A1",
+      "code": "SM",
+      "speed": 0.48,
+      "names": {
+        "ja": "湘南モノレール",
+        "en": "Shonan Monorail",
+        "zh-Hans": "湘南单轨电车",
+        "zh-Hant": "湘南單軌電車",
+        "ko": "쇼난 모노레일"
+      }
+    },
+    "東京モノレール::東京モノレール羽田空港線": {
+      "id": "TOKYO_MONORAIL_LINE",
+      "name": "東京モノレール羽田空港線",
+      "operator": "TOKYO_MONORAIL",
+      "color": "#0F766E",
+      "code": "MO",
+      "speed": 0.78,
+      "names": {
+        "ja": "東京モノレール",
+        "en": "Tokyo Monorail",
+        "zh-Hans": "东京单轨电车",
+        "zh-Hant": "東京單軌電車",
+        "ko": "도쿄 모노레일"
+      }
+    },
+    "埼玉新都市交通::伊奈線": {
+      "id": "NEW_SHUTTLE_LINE",
+      "name": "ニューシャトル",
+      "operator": "NEW_SHUTTLE",
+      "color": "#0D9488",
+      "code": "NS",
+      "speed": 0.48,
+      "names": {
+        "ja": "ニューシャトル",
+        "en": "New Shuttle",
+        "zh-Hans": "埼玉新都市交通",
+        "zh-Hant": "埼玉新都市交通",
+        "ko": "뉴셔틀"
+      }
+    },
+    "横浜シーサイドライン::金沢シーサイドライン": {
+      "id": "SEASIDE_LINE_MAIN",
+      "name": "金沢シーサイドライン",
+      "operator": "SEASIDE_LINE",
+      "color": "#0284C7",
+      "code": "SL",
+      "speed": 0.46,
+      "names": {
+        "ja": "金沢シーサイドライン",
+        "en": "Kanazawa Seaside Line",
+        "zh-Hans": "金泽海滨线",
+        "zh-Hant": "金澤海濱線",
+        "ko": "가나자와 시사이드라인"
+      }
+    },
+    "千葉都市モノレール::1号線": {
+      "id": "CHIBA_MONORAIL_1",
+      "name": "千葉都市モノレール1号線",
+      "operator": "CHIBA_MONORAIL",
+      "color": "#0369A1",
+      "code": "CM",
+      "speed": 0.45,
+      "names": {
+        "ja": "千葉都市モノレール1号線",
+        "en": "Chiba Urban Monorail Line 1",
+        "zh-Hans": "千叶都市单轨1号线",
+        "zh-Hant": "千葉都市單軌1號線",
+        "ko": "지바 모노레일 1호선"
+      }
+    },
+    "千葉都市モノレール::2号線": {
+      "id": "CHIBA_MONORAIL_2",
+      "name": "千葉都市モノレール2号線",
+      "operator": "CHIBA_MONORAIL",
+      "color": "#0369A1",
+      "code": "CM",
+      "speed": 0.48,
+      "names": {
+        "ja": "千葉都市モノレール2号線",
+        "en": "Chiba Urban Monorail Line 2",
+        "zh-Hans": "千叶都市单轨2号线",
+        "zh-Hant": "千葉都市單軌2號線",
+        "ko": "지바 모노레일 2호선"
+      }
+    },
+    "芝山鉄道::芝山鉄道線": {
+      "id": "SHIBAYAMA_LINE",
+      "name": "芝山鉄道線",
+      "operator": "SHIBAYAMA",
+      "color": "#15803D",
+      "code": "SR",
+      "speed": 0.55,
+      "names": {
+        "ja": "芝山鉄道線",
+        "en": "Shibayama Railway Line",
+        "zh-Hans": "芝山铁道线",
+        "zh-Hant": "芝山鐵道線",
+        "ko": "시바야마 철도선"
+      }
+    },
+    "流鉄::流山線": {
+      "id": "RYUTETSU_LINE",
+      "name": "流鉄流山線",
+      "operator": "RYUTETSU",
+      "color": "#EA580C",
+      "code": "RN",
+      "speed": 0.45,
+      "names": {
+        "ja": "流鉄流山線",
+        "en": "Ryutetsu Nagareyama Line",
+        "zh-Hans": "流铁流山线",
+        "zh-Hant": "流鐵流山線",
+        "ko": "류테쓰 나가레야마선"
+      }
+    },
+    "舞浜リゾートライン::ディズニーリゾートライン": {
+      "id": "DISNEY_RESORT_LINE",
+      "name": "ディズニーリゾートライン",
+      "operator": "DISNEY_RESORT",
+      "color": "#DB2777",
+      "code": "DR",
+      "speed": 0.38,
+      "names": {
+        "ja": "ディズニーリゾートライン",
+        "en": "Disney Resort Line",
+        "zh-Hans": "迪士尼度假区线",
+        "zh-Hant": "迪士尼度假區線",
+        "ko": "디즈니 리조트 라인"
+      }
+    },
+    "山万::ユーカリが丘線": {
+      "id": "YAMAMAN_LINE",
+      "name": "山万ユーカリが丘線",
+      "operator": "YAMAMAN",
+      "color": "#0891B2",
+      "code": "YM",
+      "speed": 0.38,
+      "names": {
+        "ja": "山万ユーカリが丘線",
+        "en": "Yamaman Yukarigaoka Line",
+        "zh-Hans": "山万尤加利丘线",
+        "zh-Hant": "山萬尤加利丘線",
+        "ko": "야마만 유카리가오카선"
+      }
+    },
+    "小田急箱根::鉄道線": {
+      "id": "HAKONE_TOZAN_RAIL",
+      "name": "箱根登山電車",
+      "operator": "HAKONE_TOZAN",
+      "color": "#DC2626",
+      "code": "OH",
+      "speed": 0.32,
+      "names": {
+        "ja": "箱根登山電車",
+        "en": "Hakone Tozan Train",
+        "zh-Hans": "箱根登山电车",
+        "zh-Hant": "箱根登山電車",
+        "ko": "하코네 등산전차"
+      }
+    },
+    "小田急箱根::鋼索線": {
+      "id": "HAKONE_CABLE",
+      "name": "箱根登山ケーブルカー",
+      "operator": "HAKONE_TOZAN",
+      "color": "#DC2626",
+      "code": "OH",
+      "speed": 0.2,
+      "names": {
+        "ja": "箱根登山ケーブルカー",
+        "en": "Hakone Tozan Cable Car",
+        "zh-Hans": "箱根登山缆车",
+        "zh-Hant": "箱根登山纜車",
+        "ko": "하코네 등산 케이블카"
+      }
+    }
+  }
+}

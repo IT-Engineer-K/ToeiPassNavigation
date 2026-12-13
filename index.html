@@ -755,6 +755,9 @@
       <a href="./privacypolicy.html">プライバシーポリシー（Google Play / Web版）</a>
       <span aria-hidden="true">｜</span>
       <a href="./tokushoho.html">特定商取引法に基づく表記</a>
+      <div style="margin-top:6px; font-size:0.72rem; opacity:0.9;">
+        出典：国土交通省「国土数値情報（鉄道データ N02）」を加工して作成（CC BY 4.0）・ODPT
+      </div>
     </footer>
   </div>
 
@@ -866,12 +869,13 @@
           suggestEl.classList.add("open");
           return;
         }
-        suggestEl.innerHTML = currentMatches.map(st => `
+        const displayMatches = currentMatches.slice(0, 60);
+        suggestEl.innerHTML = displayMatches.map(st => `
           <div class="suggest-item" role="option" data-id="${escapeHtml(st.id)}">
             <span>${escapeHtml(st.name)}</span>
             <span class="suggest-area">${escapeHtml(st.area || "")}</span>
           </div>
-        `).join("");
+        `).join("") + (currentMatches.length > 60 ? `<div class="suggest-item" style="color:var(--muted); cursor:default; font-size:0.76rem;">全${currentMatches.length}件中 上位60件を表示中（駅名入力で絞り込み）</div>` : "");
         suggestEl.classList.add("open");
 
         suggestEl.querySelectorAll(".suggest-item[data-id]").forEach(item => {
@@ -1230,11 +1234,27 @@
     bindToggleStyle(accessibleTransferEl, "labelAccessible");
     bindToggleStyle(includeToeiBusEl, "labelToeiBus");
 
-    // 初期表示
+    // 初期表示（Web配信時は首都圏全駅データ transit-data.json を非同期読込して差し替え）
     setNowTime();
     syncInputsFromState();
     renderPresets();
     runSearch();
+
+    if (window.location.protocol !== "file:") {
+      fetch("./transit-data.json")
+        .then(res => (res.ok ? res.json() : null))
+        .then(bundle => {
+          if (bundle && bundle.operators && bundle.lines && Array.isArray(bundle.stations) && Array.isArray(bundle.edges)) {
+            OPERATORS = bundle.operators;
+            LINES = bundle.lines;
+            STATIONS = bundle.stations;
+            EDGES = bundle.edges;
+            syncInputsFromState();
+            runSearch();
+          }
+        })
+        .catch(() => {});
+    }
   </script>
 </body>
 </html>

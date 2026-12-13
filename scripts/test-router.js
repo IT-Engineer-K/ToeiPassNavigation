@@ -265,9 +265,41 @@ function testI18nPreservation() {
     }
   }
   const stBundle = JSON.parse(fs.readFileSync(apiStationsPath, "utf-8"));
-  assert.strictEqual(stBundle.count, 200);
+  assert(stBundle.count >= 1200, `Expected >= 1200 Kanto stations, got ${stBundle.count}`);
   assert(stBundle.stations[0].names && stBundle.stations[0].names.en, "api/v1/stations.json must retain 5-language names");
-  console.log("✅ 5言語マップ (names / areas / barrierFrees / dirHints) 保持検証 PASS");
+  console.log(`✅ 5言語マップ (names / areas / barrierFrees / dirHints) 保持検証 PASS (${stBundle.count}駅)`);
+}
+
+function testKantoStationsAndKanda() {
+  const transitPath = path.join(rootDir, "transit-data.json");
+  const bundle = JSON.parse(fs.readFileSync(transitPath, "utf-8"));
+  assert(bundle.stations.length >= 1200 && bundle.stations.length <= 2000, `Unexpected station count: ${bundle.stations.length}`);
+  assert(Object.keys(bundle.operators).length >= 30, "Expected >= 30 operators");
+  assert(Object.keys(bundle.lines).length >= 100, "Expected >= 100 lines");
+
+  const dataCode = `
+    const OPERATORS = ${JSON.stringify(bundle.operators)};
+    const LINES = ${JSON.stringify(bundle.lines)};
+    const STATIONS = ${JSON.stringify(bundle.stations)};
+    const EDGES = ${JSON.stringify(bundle.edges)};
+  `;
+  const api = createRouterContext(dataCode);
+
+  const kanda = bundle.stations.find((s) => s.id === "kanda" || s.name === "神田");
+  assert(kanda, "Kanda station (神田) must exist");
+  assert.strictEqual(kanda.names.en, "Kanda");
+
+  const musashiToKanda = api.searchRoutes("musashi_koganei", kanda.id, { useToeiFreePass: true, includeToeiBus: true });
+  assert(musashiToKanda.length > 0, "musashi_koganei -> kanda must find routes");
+
+  const kandaToRoppongi = api.searchRoutes(kanda.id, "roppongi", { useToeiFreePass: true, includeToeiBus: true });
+  assert(kandaToRoppongi.length > 0, "kanda -> roppongi must find routes");
+  assert(kandaToRoppongi[0].totalFare < 300, "kanda -> roppongi should leverage Toei pass savings");
+
+  const shibuyaToKanda = api.searchRoutes("shibuya", kanda.id, { useToeiFreePass: false, includeToeiBus: false });
+  assert(shibuyaToKanda.length > 0, "shibuya -> kanda must find routes");
+
+  console.log(`✅ 首都圏全駅＆神田駅経路探索テスト PASS (${bundle.stations.length}駅 / ${bundle.edges.length}区間)`);
 }
 
 testExistingDatasetAndParity();
@@ -276,4 +308,5 @@ benchmarkScale(1500, 500);
 benchmarkScale(9000, 2000);
 benchmarkRealisticRailNetwork(100, 90);
 testI18nPreservation();
+testKantoStationsAndKanda();
 console.log("🎉 全 JS ルーター＆データパイプラインテスト PASS");
