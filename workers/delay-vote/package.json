@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Cloudflare Workers edge cache and rate-limited delay vote proxy for ToeiPassNavigation",
   "scripts": {
-    "test": "node --test test/index.test.js",
+    "test": "node --test test/index.test.js test/rtdb-auth.test.js",
     "dev": "npx wrangler dev",
     "deploy": "npx wrangler deploy"
   }

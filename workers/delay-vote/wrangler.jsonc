@@ -22,12 +22,15 @@
     "STATUS_CACHE_TTL_SEC": "60",
     "VOTE_COOLDOWN_SEC": "1800",
     "MIN_DELAY_THRESHOLD": "3",
-    "BUCKET_RETENTION_HOURS": "24"
+    "BUCKET_RETENTION_HOURS": "24",
+    "FIREBASE_WORKER_UID": "toei-delay-vote-worker"
   },
   "triggers": {
     "crons": ["0 3 * * *"]
   }
-  // Secrets (configure with `wrangler secret put` before production deploy; never commit values):
+  // Secrets (configure with `wrangler secret put` / `--secrets-file` before production deploy; never commit values):
   // - RATE_LIMIT_SALT (required secret used to derive daily SHA-256 rate-limit hashes)
-  // - RTDB_AUTH_TOKEN (optional Firebase RTDB auth token if database rules require auth)
+  // - GCP_SA_KEY (recommended: Service Account JSON used to sign RS256 Firebase Custom Tokens for uid=FIREBASE_WORKER_UID)
+  // - FIREBASE_WEB_API_KEY (required with GCP_SA_KEY to exchange Custom Token -> Firebase ID Token via Identity Toolkit)
+  // - RTDB_AUTH_TOKEN (optional legacy Firebase RTDB auth token fallback when GCP_SA_KEY is not used)
 }

@@ -1,0 +1,33 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "googleSubs": {
+      ".read": false,
+      ".write": false
+    },
+    "users": {
+      ".read": false,
+      ".write": false
+    },
+    "delay_buckets": {
+      ".read": "auth != null && auth.uid === 'toei-delay-vote-worker'",
+      ".write": "auth != null && auth.uid === 'toei-delay-vote-worker'",
+      "$bucketKey": {
+        ".validate": "$bucketKey.length === 13 && $bucketKey.matches(/^[0-9]+_[0-9]+$/)",
+        "$lineId": {
+          ".validate": "$lineId.matches(/^[A-Z0-9_]+$/)",
+          "delay": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+          },
+          "normal": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

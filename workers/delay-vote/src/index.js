@@ -1,4 +1,9 @@
 import { ALLOWED_LINE_IDS } from "./allowed-lines.js";
+import {
+  RtdbAuthConfigError,
+  fetchRtdb,
+  resolveRtdbAuthToken
+} from "./rtdb-auth.js";
 
 const BUCKET_INTERVAL_MS = 15 * 60 * 1000;
 const DEFAULT_STATUS_CACHE_TTL_SEC = 60;
@@ -142,13 +147,6 @@ function getClientIp(request) {
   return "unknown";
 }
 
-function buildRtdbUrl(env, path) {
-  const base = String(env?.RTDB_BASE_URL ?? "").trim().replace(/\/+$/, "");
-  if (!base) return null;
-  const auth = env?.RTDB_AUTH_TOKEN ? `?auth=${encodeURIComponent(env.RTDB_AUTH_TOKEN)}` : "";
-  return `${base}${path}${auth}`;
-}
-
 function getDefaultCache() {
   if (typeof caches !== "undefined" && caches && caches.default) {
     return caches.default;
@@ -190,11 +188,16 @@ async function handleGetStatus(request, env, ctx, nowMs) {
     );
   }
 
+  // Warm isolate auth token once before fanning out bucket reads.
+  await resolveRtdbAuthToken(env, nowMs);
+
   const buckets = getRecentBucketKeys(nowMs, 2);
   const bucketPayloads = await Promise.all(
     buckets.map(async (bucketKey) => {
-      const targetUrl = buildRtdbUrl(env, `/delay_buckets/${bucketKey}.json`);
-      const res = await fetch(targetUrl, { method: "GET" });
+      const res = await fetchRtdb(env, `/delay_buckets/${bucketKey}.json`, {
+        init: { method: "GET" },
+        nowMs
+      });
       if (!res.ok) {
         throw new Error(`RTDB read failed with status ${res.status}`);
       }
@@ -290,6 +293,9 @@ async function handlePostVote(request, env, ctx, nowMs) {
     });
   }
 
+  // Fail closed on missing/invalid RTDB auth config before recording rate limits.
+  await resolveRtdbAuthToken(env, nowMs);
+
   const cooldownSec = parsePositiveInt(env?.VOTE_COOLDOWN_SEC, DEFAULT_VOTE_COOLDOWN_SEC);
   const dailySalt = `${saltSecret}:${getUtcDateString(nowMs)}`;
   const voterHash = await computeVoterHash({
@@ -314,14 +320,20 @@ async function handlePostVote(request, env, ctx, nowMs) {
   }
 
   const bucketKey = getBucketKey(nowMs);
-  const targetUrl = buildRtdbUrl(env, `/delay_buckets/${bucketKey}/${encodeURIComponent(lineId)}.json`);
-  const patchRes = await fetch(targetUrl, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      [status]: { ".sv": { increment: 1 } }
-    })
-  });
+  const patchRes = await fetchRtdb(
+    env,
+    `/delay_buckets/${bucketKey}/${encodeURIComponent(lineId)}.json`,
+    {
+      init: {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          [status]: { ".sv": { increment: 1 } }
+        })
+      },
+      nowMs
+    }
+  );
 
   if (!patchRes.ok) {
     throw new Error(`RTDB write failed with status ${patchRes.status}`);
@@ -369,10 +381,13 @@ export async function cleanupOldBuckets(env, nowMs = Date.now()) {
 
   const retentionHours = parsePositiveInt(env?.BUCKET_RETENTION_HOURS, DEFAULT_RETENTION_HOURS);
   const cutoffMs = nowMs - retentionHours * 60 * 60 * 1000;
-  const auth = env?.RTDB_AUTH_TOKEN ? `&auth=${encodeURIComponent(env.RTDB_AUTH_TOKEN)}` : "";
-  const shallowUrl = `${baseUrl.replace(/\/+$/, "")}/delay_buckets.json?shallow=true${auth}`;
+  await resolveRtdbAuthToken(env, nowMs);
 
-  const res = await fetch(shallowUrl, { method: "GET" });
+  const res = await fetchRtdb(env, "/delay_buckets.json", {
+    queryParams: { shallow: "true" },
+    init: { method: "GET" },
+    nowMs
+  });
   if (!res.ok) {
     throw new Error(`RTDB shallow list failed with status ${res.status}`);
   }
@@ -388,8 +403,10 @@ export async function cleanupOldBuckets(env, nowMs = Date.now()) {
 
   await Promise.all(
     staleKeys.map(async (key) => {
-      const delUrl = buildRtdbUrl(env, `/delay_buckets/${encodeURIComponent(key)}.json`);
-      const delRes = await fetch(delUrl, { method: "DELETE" });
+      const delRes = await fetchRtdb(env, `/delay_buckets/${encodeURIComponent(key)}.json`, {
+        init: { method: "DELETE" },
+        nowMs
+      });
       if (!delRes.ok) {
         throw new Error(`RTDB delete failed for ${key}: ${delRes.status}`);
       }
@@ -432,6 +449,17 @@ export async function handleRequest(request, env, ctx, nowMs = Date.now()) {
       "Cache-Control": "no-store"
     });
   } catch (err) {
+    if (err instanceof RtdbAuthConfigError) {
+      console.error(JSON.stringify({
+        event: "worker_config_error",
+        path: url.pathname,
+        method: request.method,
+        error: err.code
+      }));
+      return jsonResponse({ ok: false, error: err.code }, 503, request, env, {
+        "Cache-Control": "no-store"
+      });
+    }
     const message = err instanceof Error ? err.message : String(err);
     console.error(JSON.stringify({
       event: "worker_error",

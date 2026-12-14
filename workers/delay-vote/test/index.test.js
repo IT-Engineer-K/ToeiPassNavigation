@@ -20,6 +20,7 @@ const repoRoot = path.resolve(__dirname, "../../..");
 function createMockEnv(overrides = {}) {
   return {
     RTDB_BASE_URL: "https://konju-c33df-default-rtdb.firebaseio.com",
+    RTDB_AUTH_TOKEN: "mock-rtdb-token",
     ALLOWED_ORIGINS: "https://toei-pass-navi.web.app,https://toei-pass-navi.firebaseapp.com",
     STATUS_CACHE_TTL_SEC: "60",
     VOTE_COOLDOWN_SEC: "1800",
@@ -240,7 +241,7 @@ test("POST /api/v1/delay-vote validates lineId/status, increments RTDB atomicall
     assert.equal(rtdbWrites[0].method, "PATCH");
     assert.equal(
       rtdbWrites[0].url,
-      "https://konju-c33df-default-rtdb.firebaseio.com/delay_buckets/20261213_0615/TOEI_OEDO.json"
+      "https://konju-c33df-default-rtdb.firebaseio.com/delay_buckets/20261213_0615/TOEI_OEDO.json?auth=mock-rtdb-token"
     );
     assert.deepEqual(rtdbWrites[0].body, { delay: { ".sv": { increment: 1 } } });
 
@@ -337,7 +338,7 @@ test("OPTIONS preflight and cleanupOldBuckets behave as expected", async () => {
     const res = await cleanupOldBuckets(env, Date.UTC(2026, 11, 13, 6, 0, 0));
     assert.equal(res.deleted, 1);
     assert.equal(deletedUrls.length, 1);
-    assert.match(deletedUrls[0], /20261211_0000\.json$/);
+    assert.match(deletedUrls[0], /20261211_0000\.json\?auth=mock-rtdb-token$/);
   } finally {
     globalThis.fetch = origFetch;
   }

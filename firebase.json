@@ -1,10 +1,14 @@
 {
+  "database": {
+    "rules": "database.rules.json"
+  },
   "hosting": {
     "target": "toei-pass-navi",
     "public": ".",
     "ignore": [
       "firebase.json",
       ".firebaserc",
+      "database.rules.json",
       "**/.*",
       "**/node_modules/**",
       "scripts/**",
