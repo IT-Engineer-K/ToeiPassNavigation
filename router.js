@@ -517,9 +517,9 @@ function searchRoutes(fromId, toId, options = {}) {
   const graph = buildCompiledGraph(includeToeiBus);
 
   const modes = [
-    { key: "cheapest", badge: "安", badgeBg: "#16a34a", label: "最安（都営無料区間を優先）" },
-    { key: "fastest", badge: "早", badgeBg: "#ea580c", label: "最速（所要時間を優先）" },
-    { key: "easiest", badge: "楽", badgeBg: "#0284c7", label: "乗換少（移動負担を軽減）" },
+    { key: "cheapest", badge: "安", badgeBg: "#15803d", label: "最安（都営無料区間を優先）" },
+    { key: "fastest", badge: "早", badgeBg: "#c2410c", label: "最速（所要時間を優先）" },
+    { key: "easiest", badge: "楽", badgeBg: "#0369a1", label: "乗換少（移動負担を軽減）" },
     { key: "balanced", badge: "標準", badgeBg: "#475569", label: "時間・運賃バランス" }
   ];
 
