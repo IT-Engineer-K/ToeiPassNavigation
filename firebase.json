@@ -43,6 +43,15 @@
         ]
       },
       {
+        "source": "/api/v1/@(transit-data|stations|lines|operators).json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400"
+          }
+        ]
+      },
+      {
         "source": "/transit-data.json",
         "headers": [
           {
@@ -55,11 +64,29 @@
           },
           {
             "key": "Cache-Control",
-            "value": "public, max-age=300, s-maxage=900"
+            "value": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400"
           },
           {
             "key": "Content-Type",
             "value": "application/json; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400"
+          }
+        ]
+      },
+      {
+        "source": "/index.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300, s-maxage=300"
           }
         ]
       },

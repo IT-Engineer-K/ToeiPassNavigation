@@ -125,6 +125,26 @@ const EXPLICIT_TRANSFER_PAIRS = [
   ["三越前", "日本橋"]
 ];
 
+// N02 で東海道線・東北線側に寄るため欠落する山手線東側・中央線・常磐線の補完区間
+const SUPPLEMENTAL_RAIL_EDGES = [
+  { from: "tokyo", to: "kanda", line: "JR_YAMANOTE", minutes: 2, km: 0.9 },
+  { from: "kanda", to: "akihabara", line: "JR_YAMANOTE", minutes: 1, km: 0.6 },
+  { from: "akihabara", to: "okachimachi", line: "JR_YAMANOTE", minutes: 1, km: 0.8 },
+  { from: "okachimachi", to: "ueno", line: "JR_YAMANOTE", minutes: 1, km: 0.4 },
+  { from: "ueno", to: "uguisudani", line: "JR_YAMANOTE", minutes: 1, km: 0.8 },
+  { from: "uguisudani", to: "nippori", line: "JR_YAMANOTE", minutes: 1, km: 0.7 },
+  { from: "nippori", to: "nishi_nippori", line: "JR_YAMANOTE", minutes: 1, km: 0.4 },
+  { from: "nishi_nippori", to: "tabata", line: "JR_YAMANOTE", minutes: 1, km: 0.5 },
+  { from: "shinagawa", to: "takanawa_gateway", line: "JR_YAMANOTE", minutes: 1, km: 0.6 },
+  { from: "takanawa_gateway", to: "tamachi", line: "JR_YAMANOTE", minutes: 2, km: 1.2 },
+  { from: "tamachi", to: "hamamatsuch", line: "JR_YAMANOTE", minutes: 2, km: 1.3 },
+  { from: "hamamatsuch", to: "shimbashi", line: "JR_YAMANOTE", minutes: 2, km: 1.1 },
+  { from: "shimbashi", to: "yurakucho", line: "JR_YAMANOTE", minutes: 2, km: 0.9 },
+  { from: "yurakucho", to: "tokyo", line: "JR_YAMANOTE", minutes: 1, km: 0.5 },
+  { from: "tokyo", to: "kanda", line: "JR_CHUO", minutes: 2, km: 0.9 },
+  { from: "ueno", to: "nippori", line: "JR_JOBAN", minutes: 3, km: 1.6 }
+];
+
 function normName(s) {
   return String(s || "")
     .replace(/（.*?）/g, "")
@@ -568,6 +588,36 @@ async function main() {
     "odpt.Railway:MIR.TsukubaExpress": "MIR_TX",
     "odpt.Railway:TamaMonorail.TamaMonorail": "TAMA_MONORAIL_LINE"
   };
+  const resolveOdptStationId = (opData, orderItem) => {
+    const rawTitle = String(orderItem?.["odpt:stationTitle"]?.ja || "")
+      .replace(/〈.*?〉/g, "")
+      .replace(/\u9EB9/g, "麹");
+    const n = normName(rawTitle);
+    const ids = stationIdsByNormName.get(n) || [];
+    if (ids.length === 1) return ids[0];
+    if (ids.length > 1) {
+      const stObj = (opData.stations || []).find((s) => s["owl:sameAs"] === orderItem["odpt:station"]);
+      const geo =
+        stObj && typeof stObj["geo:long"] === "number" && typeof stObj["geo:lat"] === "number"
+          ? [stObj["geo:long"], stObj["geo:lat"]]
+          : null;
+      if (geo) {
+        let bestId = null;
+        let bestDist = Infinity;
+        for (const id of ids) {
+          const c = coordsByStationId.get(id);
+          if (!c) continue;
+          const d = haversineKm(geo, c);
+          if (d < bestDist) {
+            bestDist = d;
+            bestId = id;
+          }
+        }
+        if (bestId && bestDist <= 1.0) return bestId;
+      }
+    }
+    return null;
+  };
   for (const opKey of ["TokyoMetro", "Yurikamome", "TWR", "MIR", "TamaMonorail"]) {
     const opData = odpt6[opKey];
     if (!opData) continue;
@@ -576,12 +626,10 @@ async function main() {
       if (!lineId) continue;
       const order = (r["odpt:stationOrder"] || []).slice().sort((a, b) => a["odpt:index"] - b["odpt:index"]);
       for (let i = 1; i < order.length; i++) {
-        const nA = normName(order[i - 1]["odpt:stationTitle"]?.ja);
-        const nB = normName(order[i]["odpt:stationTitle"]?.ja);
-        const idsA = stationIdsByNormName.get(nA) || [];
-        const idsB = stationIdsByNormName.get(nB) || [];
-        if (idsA.length !== 1 || idsB.length !== 1) continue;
-        const [a, b] = idsA[0] < idsB[0] ? [idsA[0], idsB[0]] : [idsB[0], idsA[0]];
+        const idA = resolveOdptStationId(opData, order[i - 1]);
+        const idB = resolveOdptStationId(opData, order[i]);
+        if (!idA || !idB || idA === idB) continue;
+        const [a, b] = idA < idB ? [idA, idB] : [idB, idA];
         const key = `${a}|${b}|${lineId}`;
         if (!edgeMap.has(key)) {
           const cA = coordsByStationId.get(a);
@@ -591,6 +639,11 @@ async function main() {
         }
       }
     }
+  }
+
+  // 3b. Supplement JR Yamanote / Chuo / Joban missing N02 track segments
+  for (const e of SUPPLEMENTAL_RAIL_EDGES) {
+    addUndirectedEdge(e.from, e.to, e.line, e.minutes, e.km);
   }
 
   // 4. Add TRANSFER_WALK_LINE edges for curated hubs + proximity (<= 0.35km without existing rail link)

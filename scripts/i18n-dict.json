@@ -3307,11 +3307,11 @@
     },
     "magome": {
       "names": {
-        "ja": "西馬込（馬込）",
-        "en": "Nishi-magome (Magome)",
-        "zh-Hans": "西马込（马込）",
-        "zh-Hant": "西馬込（馬込）",
-        "ko": "니시마고메(마고메)"
+        "ja": "馬込",
+        "en": "Magome",
+        "zh-Hans": "马込",
+        "zh-Hant": "馬込",
+        "ko": "마고메"
       },
       "areas": {
         "ja": "品川・五反田・目黒",
@@ -3321,11 +3321,11 @@
         "ko": "시나가와·고탄다·메구로"
       },
       "barrierFrees": {
-        "ja": "エレベーター完備（都営浅草線始発）",
-        "en": "Elevator (Toei Asakusa Line terminal)",
-        "zh-Hans": "配备电梯（都营浅草线始发站）",
-        "zh-Hant": "配備電梯（都營淺草線起點站）",
-        "ko": "엘리베이터 완비(도에이 아사쿠사선 시발역)"
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
       }
     },
     "kamata": {
@@ -28043,6 +28043,52 @@
         "zh-Hans": "千叶",
         "zh-Hant": "千葉",
         "ko": "지바"
+      }
+    },
+    "nishi_magome": {
+      "names": {
+        "ja": "西馬込",
+        "en": "Nishi-magome",
+        "zh-Hans": "西马込",
+        "zh-Hant": "西馬込",
+        "ko": "니시마고메"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（都営浅草線始発）",
+        "en": "Elevator (Toei Asakusa Line terminal)",
+        "zh-Hans": "配备电梯（都营浅草线始发站）",
+        "zh-Hant": "配備電梯（都營浅草線起點站）",
+        "ko": "엘리베이터 완비(도에이 아사쿠사선 시발역)"
+      }
+    },
+    "shin_takashimadaira": {
+      "names": {
+        "ja": "新高島平",
+        "en": "Shin-takashimadaira",
+        "zh-Hans": "新高岛平",
+        "zh-Hant": "新高島平",
+        "ko": "신타카시마다이라"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
       }
     }
   }

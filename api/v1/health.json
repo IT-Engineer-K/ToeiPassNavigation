@@ -3,12 +3,12 @@
   "service": "toei-pass-navi-api",
   "hosting": "firebase",
   "baseUrl": "https://toei-pass-navi.web.app",
-  "updatedAt": "2026-12-13T05:30:13.122Z",
+  "updatedAt": "2026-12-20T15:28:41.905Z",
   "counts": {
-    "operators": 34,
-    "lines": 123,
-    "stations": 1568,
-    "edges": 1996
+    "operators": 179,
+    "lines": 595,
+    "stations": 9043,
+    "edges": 10110
   },
   "endpoints": {
     "health": "/api/v1/health.json",

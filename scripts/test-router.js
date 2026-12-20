@@ -265,17 +265,27 @@ function testI18nPreservation() {
     }
   }
   const stBundle = JSON.parse(fs.readFileSync(apiStationsPath, "utf-8"));
-  assert(stBundle.count >= 1200, `Expected >= 1200 Kanto stations, got ${stBundle.count}`);
+  assert(stBundle.count >= 9000, `Expected >= 9000 nationwide stations, got ${stBundle.count}`);
   assert(stBundle.stations[0].names && stBundle.stations[0].names.en, "api/v1/stations.json must retain 5-language names");
   console.log(`✅ 5言語マップ (names / areas / barrierFrees / dirHints) 保持検証 PASS (${stBundle.count}駅)`);
 }
 
-function testKantoStationsAndKanda() {
+function testKantoAndNationwideData() {
   const transitPath = path.join(rootDir, "transit-data.json");
   const bundle = JSON.parse(fs.readFileSync(transitPath, "utf-8"));
-  assert(bundle.stations.length >= 1200 && bundle.stations.length <= 2000, `Unexpected station count: ${bundle.stations.length}`);
-  assert(Object.keys(bundle.operators).length >= 30, "Expected >= 30 operators");
-  assert(Object.keys(bundle.lines).length >= 100, "Expected >= 100 lines");
+  assert(bundle.stations.length >= 9000 && bundle.stations.length <= 9200, `Unexpected nationwide station count: ${bundle.stations.length}`);
+  assert(Object.keys(bundle.operators).length >= 175, `Expected >= 175 operators, got ${Object.keys(bundle.operators).length}`);
+  assert(Object.keys(bundle.lines).length >= 590, `Expected >= 590 lines, got ${Object.keys(bundle.lines).length}`);
+
+  const seenIds = new Set();
+  const seenNames = new Set();
+  for (const st of bundle.stations) {
+    assert(st.kana && st.kana.trim().length > 0, `Station ${st.id} missing kana`);
+    assert(!seenIds.has(st.id), `Duplicate station id: ${st.id}`);
+    assert(!seenNames.has(st.name), `Duplicate station name: ${st.name}`);
+    seenIds.add(st.id);
+    seenNames.add(st.name);
+  }
 
   const dataCode = `
     const OPERATORS = ${JSON.stringify(bundle.operators)};
@@ -299,7 +309,66 @@ function testKantoStationsAndKanda() {
   const shibuyaToKanda = api.searchRoutes("shibuya", kanda.id, { useToeiFreePass: false, includeToeiBus: false });
   assert(shibuyaToKanda.length > 0, "shibuya -> kanda must find routes");
 
-  console.log(`✅ 首都圏全駅＆神田駅経路探索テスト PASS (${bundle.stations.length}駅 / ${bundle.edges.length}区間)`);
+  // 1. TOEI_MITA 新高島平
+  const shinTakashimadaira = bundle.stations.find((s) => s.id === "shin_takashimadaira");
+  assert(shinTakashimadaira && shinTakashimadaira.name === "新高島平", "shin_takashimadaira must exist");
+  const mitaEdges = bundle.edges.filter((e) => e.line === "TOEI_MITA");
+  const hasMita = (a, b) => mitaEdges.some((e) => (e.from === a && e.to === b) || (e.from === b && e.to === a));
+  assert(hasMita("nishidai", "takashimadaira"), "nishidai-takashimadaira on TOEI_MITA");
+  assert(hasMita("takashimadaira", "shin_takashimadaira"), "takashimadaira-shin_takashimadaira on TOEI_MITA");
+  assert(hasMita("shin_takashimadaira", "nishi_takashimadaira"), "shin_takashimadaira-nishi_takashimadaira on TOEI_MITA");
+  assert(!hasMita("takashimadaira", "nishi_takashimadaira"), "direct takashimadaira-nishi_takashimadaira must not exist");
+
+  // 2. TOEI_ASAKUSA 西馬込・馬込分離 & TOEI_ARAKAWA 西巣鴨混入解消
+  const nishiMagome = bundle.stations.find((s) => s.id === "nishi_magome");
+  const magome = bundle.stations.find((s) => s.id === "magome");
+  assert(nishiMagome && nishiMagome.name === "西馬込", "nishi_magome must exist");
+  assert(magome && magome.name === "馬込", "magome must be separated from 西馬込");
+  const asakusaEdges = bundle.edges.filter((e) => e.line === "TOEI_ASAKUSA");
+  const hasAsakusa = (a, b) => asakusaEdges.some((e) => (e.from === a && e.to === b) || (e.from === b && e.to === a));
+  assert(hasAsakusa("nishi_magome", "magome"), "nishi_magome-magome on TOEI_ASAKUSA");
+  assert(hasAsakusa("magome", "nakanobu"), "magome-nakanobu on TOEI_ASAKUSA");
+  const arakawaEdges = bundle.edges.filter((e) => e.line === "TOEI_ARAKAWA");
+  assert(
+    !arakawaEdges.some((e) => (e.from === "nishi_sugamo" && e.to === "shin_koshinzuka") || (e.from === "shin_koshinzuka" && e.to === "nishi_sugamo")),
+    "nishi_sugamo must not be on TOEI_ARAKAWA"
+  );
+
+  // 3. METRO_FUKUTOSHIN 平和台接続
+  const fukuEdges = bundle.edges.filter((e) => e.line === "METRO_FUKUTOSHIN");
+  const hasFuku = (a, b) => fukuEdges.some((e) => (e.from === a && e.to === b) || (e.from === b && e.to === a));
+  assert(hasFuku("chikatetsu_akatsuka", "heiwadai_2"), "chikatetsu_akatsuka-heiwadai_2 on METRO_FUKUTOSHIN");
+  assert(hasFuku("heiwadai_2", "hikawadai"), "heiwadai_2-hikawadai on METRO_FUKUTOSHIN");
+
+  // 4. 全駅連結（孤立駅0）＆JR補完16区間
+  const connected = new Set();
+  for (const e of bundle.edges) {
+    connected.add(e.from);
+    connected.add(e.to);
+  }
+  assert.strictEqual(connected.size, bundle.stations.length, "All stations must be connected (0 isolated)");
+  assert.strictEqual(bundle.edges.filter((e) => e.line === "JR_YAMANOTE").length, 31, "JR_YAMANOTE should have 31 edges");
+
+  // 5. 全国代表経路・同名異駅・新幹線テスト
+  const byName = new Map(bundle.stations.map((s) => [s.name, s]));
+  for (const [fromName, toName] of [
+    ["東京", "新大阪"],
+    ["東京", "博多"],
+    ["東京", "札幌"],
+    ["那覇空港", "首里"],
+    ["高田（新潟）", "東京"],
+    ["市役所前（長野）", "長野"]
+  ]) {
+    const f = byName.get(fromName);
+    const t = byName.get(toName);
+    assert(f && t, `Nationwide station pair missing: ${fromName} -> ${toName}`);
+    const routes = api.searchRoutes(f.id, t.id, { useToeiFreePass: true, includeToeiBus: true });
+    assert(routes.length > 0, `Nationwide route failed: ${fromName} -> ${toName}`);
+  }
+  const nagasakiKanda = byName.get("神田（長崎）");
+  assert(nagasakiKanda && nagasakiKanda.area === "長崎県", "神田（長崎） must be disambiguated to 長崎県");
+
+  console.log(`✅ 首都圏互換＆全国9,043駅経路探索テスト PASS (${bundle.stations.length}駅 / ${bundle.edges.length}区間)`);
 }
 
 testExistingDatasetAndParity();
@@ -308,5 +377,5 @@ benchmarkScale(1500, 500);
 benchmarkScale(9000, 2000);
 benchmarkRealisticRailNetwork(100, 90);
 testI18nPreservation();
-testKantoStationsAndKanda();
+testKantoAndNationwideData();
 console.log("🎉 全 JS ルーター＆データパイプラインテスト PASS");

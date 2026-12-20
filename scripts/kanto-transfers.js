@@ -1,0 +1,123 @@
+/**
+ * 首都圏固有の乗換連絡ペア・JR補完区間・ODPT路線IDマップ (kanto-transfers.js)
+ */
+
+const TOEI_PRESERVED_LINE_IDS = new Set([
+  "TOEI_ASAKUSA",
+  "TOEI_MITA",
+  "TOEI_SHINJUKU",
+  "TOEI_OEDO",
+  "TOEI_ARAKAWA",
+  "TOEI_TONERI",
+  "TOEI_BUS_MAIN",
+  "KEIO_BUS_LINE"
+]);
+
+const EXPLICIT_TRANSFER_PAIRS = [
+  ["大手町（東京駅丸の内口）", "東京"],
+  ["宝町（京橋・東京駅八重洲口）", "東京"],
+  ["宝町（京橋・東京駅八重洲口）", "京橋"],
+  ["岩本町（秋葉原）", "秋葉原"],
+  ["汐留（新橋）", "新橋"],
+  ["東銀座（銀座）", "銀座"],
+  ["小川町（淡路町・新御茶ノ水・御茶ノ水）", "淡路町"],
+  ["小川町（淡路町・新御茶ノ水・御茶ノ水）", "新御茶ノ水"],
+  ["淡路町", "新御茶ノ水"],
+  ["新御茶ノ水", "御茶ノ水"],
+  ["大門（浜松町）", "浜松町"],
+  ["大門（浜松町）", "モノレール浜松町"],
+  ["浜松町", "モノレール浜松町"],
+  ["三田（田町）", "田町"],
+  ["泉岳寺（高輪ゲートウェイ）", "高輪ゲートウェイ"],
+  ["馬喰横山（東日本橋・馬喰町）", "東日本橋"],
+  ["馬喰横山（東日本橋・馬喰町）", "馬喰町"],
+  ["東日本橋", "馬喰町"],
+  ["人形町（水天宮前）", "水天宮前"],
+  ["春日（後楽園）", "後楽園"],
+  ["日比谷（有楽町）", "有楽町"],
+  ["有楽町", "銀座"],
+  ["赤坂見附（永田町）", "永田町"],
+  ["内幸町（霞ケ関）", "霞ヶ関"],
+  ["溜池山王", "国会議事堂前"],
+  ["築地市場（築地）", "築地"],
+  ["築地", "新富町"],
+  ["新宿", "新宿西口"],
+  ["新宿", "西武新宿"],
+  ["新宿西口", "西武新宿"],
+  ["上野御徒町（上野・御徒町・仲御徒町）", "上野広小路"],
+  ["上野御徒町（上野・御徒町・仲御徒町）", "御徒町"],
+  ["上野御徒町（上野・御徒町・仲御徒町）", "仲御徒町"],
+  ["上野御徒町（上野・御徒町・仲御徒町）", "京成上野"],
+  ["上野", "京成上野"],
+  ["上野", "上野御徒町（上野・御徒町・仲御徒町）"],
+  ["大久保（新大久保）", "新大久保"],
+  ["原宿（明治神宮前）", "明治神宮前"],
+  ["国立競技場（千駄ケ谷）", "千駄ヶ谷"],
+  ["牛込神楽坂（神楽坂）", "神楽坂"],
+  ["お台場海浜公園（東京テレポート）", "東京テレポート"],
+  ["青海", "東京テレポート"],
+  ["大塚駅前（大塚）", "大塚"],
+  ["王子駅前（王子）", "王子"],
+  ["町屋駅前（町屋）", "町屋"],
+  ["三ノ輪橋（三ノ輪）", "三ノ輪"],
+  ["東池袋四丁目（東池袋・サンシャイン前）", "東池袋"],
+  ["鬼子母神前（雑司が谷）", "雑司が谷"],
+  ["新庚申塚（西巣鴨）", "西巣鴨"],
+  ["浅草", "浅草（TX）"],
+  ["両国", "両国（JR）"],
+  ["早稲田", "早稲田（東京メトロ）"],
+  ["蒲田（京急蒲田）", "京急蒲田"],
+  ["新板橋（板橋）", "板橋"],
+  ["戸越（戸越銀座）", "戸越銀座"],
+  ["羽田空港第1・第2ターミナル", "羽田空港第1ターミナル"],
+  ["羽田空港第1・第2ターミナル", "羽田空港第2ターミナル"],
+  ["本八幡", "京成八幡"],
+  ["船橋", "京成船橋"],
+  ["千葉", "京成千葉"],
+  ["弘明寺", "弘明寺（京急）"],
+  ["三越前", "新日本橋"],
+  ["三越前", "日本橋"]
+];
+
+const SUPPLEMENTAL_RAIL_EDGES = [
+  { from: "tokyo", to: "kanda", line: "JR_YAMANOTE", minutes: 2, km: 0.9 },
+  { from: "kanda", to: "akihabara", line: "JR_YAMANOTE", minutes: 1, km: 0.6 },
+  { from: "akihabara", to: "okachimachi", line: "JR_YAMANOTE", minutes: 1, km: 0.8 },
+  { from: "okachimachi", to: "ueno", line: "JR_YAMANOTE", minutes: 1, km: 0.4 },
+  { from: "ueno", to: "uguisudani", line: "JR_YAMANOTE", minutes: 1, km: 0.8 },
+  { from: "uguisudani", to: "nippori", line: "JR_YAMANOTE", minutes: 1, km: 0.7 },
+  { from: "nippori", to: "nishi_nippori", line: "JR_YAMANOTE", minutes: 1, km: 0.4 },
+  { from: "nishi_nippori", to: "tabata", line: "JR_YAMANOTE", minutes: 1, km: 0.5 },
+  { from: "shinagawa", to: "takanawa_gateway", line: "JR_YAMANOTE", minutes: 1, km: 0.6 },
+  { from: "takanawa_gateway", to: "tamachi", line: "JR_YAMANOTE", minutes: 2, km: 1.2 },
+  { from: "tamachi", to: "hamamatsuch", line: "JR_YAMANOTE", minutes: 2, km: 1.3 },
+  { from: "hamamatsuch", to: "shimbashi", line: "JR_YAMANOTE", minutes: 2, km: 1.1 },
+  { from: "shimbashi", to: "yurakucho", line: "JR_YAMANOTE", minutes: 2, km: 0.9 },
+  { from: "yurakucho", to: "tokyo", line: "JR_YAMANOTE", minutes: 1, km: 0.5 },
+  { from: "tokyo", to: "kanda", line: "JR_CHUO", minutes: 2, km: 0.9 },
+  { from: "ueno", to: "nippori", line: "JR_JOBAN", minutes: 3, km: 1.6 }
+];
+
+const ODPT_LINE_ID_MAP = {
+  "odpt.Railway:TokyoMetro.Ginza": "METRO_GINZA",
+  "odpt.Railway:TokyoMetro.Marunouchi": "METRO_MARUNOUCHI",
+  "odpt.Railway:TokyoMetro.MarunouchiBranch": "METRO_MARUNOUCHI_BRANCH",
+  "odpt.Railway:TokyoMetro.Hibiya": "METRO_HIBIYA",
+  "odpt.Railway:TokyoMetro.Tozai": "METRO_TOZAI",
+  "odpt.Railway:TokyoMetro.Chiyoda": "METRO_CHIYODA",
+  "odpt.Railway:TokyoMetro.Yurakucho": "METRO_YURAKUCHO",
+  "odpt.Railway:TokyoMetro.Hanzomon": "METRO_HANZOMON",
+  "odpt.Railway:TokyoMetro.Namboku": "METRO_NAMBOKU",
+  "odpt.Railway:TokyoMetro.Fukutoshin": "METRO_FUKUTOSHIN",
+  "odpt.Railway:Yurikamome.Yurikamome": "YURIKAMOME_LINE",
+  "odpt.Railway:TWR.Rinkai": "TWR_RINKAI",
+  "odpt.Railway:MIR.TsukubaExpress": "MIR_TX",
+  "odpt.Railway:TamaMonorail.TamaMonorail": "TAMA_MONORAIL_LINE"
+};
+
+module.exports = {
+  TOEI_PRESERVED_LINE_IDS,
+  EXPLICIT_TRANSFER_PAIRS,
+  SUPPLEMENTAL_RAIL_EDGES,
+  ODPT_LINE_ID_MAP
+};

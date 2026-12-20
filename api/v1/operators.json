@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-13T05:30:13.122Z",
-  "count": 34,
+  "updatedAt": "2026-12-20T15:28:41.905Z",
+  "count": 179,
   "operators": {
     "TOEI": {
       "id": "TOEI",
@@ -13,7 +13,8 @@
         "zh-Hans": "都营地铁·舍人线·都电",
         "zh-Hant": "都營地鐵·舍人線·都電",
         "ko": "도에이 지하철·도네리·도덴"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "TOEI_BUS": {
       "id": "TOEI_BUS",
@@ -27,7 +28,8 @@
         "zh-Hans": "都营巴士",
         "zh-Hant": "都營巴士",
         "ko": "도에이 버스"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "METRO": {
       "id": "METRO",
@@ -67,7 +69,8 @@
         "zh-Hans": "东京Metro",
         "zh-Hant": "東京Metro",
         "ko": "도쿄 메트로"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "JR": {
       "id": "JR",
@@ -144,6 +147,56 @@
           "maxKm": 200,
           "ic": 2310,
           "ticket": 2310
+        },
+        {
+          "maxKm": 260,
+          "ic": 4070,
+          "ticket": 4070
+        },
+        {
+          "maxKm": 300,
+          "ic": 4840,
+          "ticket": 4840
+        },
+        {
+          "maxKm": 340,
+          "ic": 5610,
+          "ticket": 5610
+        },
+        {
+          "maxKm": 400,
+          "ic": 6600,
+          "ticket": 6600
+        },
+        {
+          "maxKm": 500,
+          "ic": 8250,
+          "ticket": 8250
+        },
+        {
+          "maxKm": 600,
+          "ic": 9680,
+          "ticket": 9680
+        },
+        {
+          "maxKm": 700,
+          "ic": 10560,
+          "ticket": 10560
+        },
+        {
+          "maxKm": 800,
+          "ic": 11330,
+          "ticket": 11330
+        },
+        {
+          "maxKm": 1000,
+          "ic": 12980,
+          "ticket": 12980
+        },
+        {
+          "maxKm": 1200,
+          "ic": 14520,
+          "ticket": 14520
         }
       ],
       "names": {
@@ -152,7 +205,8 @@
         "zh-Hans": "JR东日本",
         "zh-Hant": "JR東日本",
         "ko": "JR 동일본"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "KEIO": {
       "id": "KEIO",
@@ -207,7 +261,8 @@
         "zh-Hans": "京王电铁",
         "zh-Hant": "京王電鐵",
         "ko": "게이오 전철"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "KEIO_BUS": {
       "id": "KEIO_BUS",
@@ -221,7 +276,8 @@
         "zh-Hans": "京王巴士",
         "zh-Hant": "京王巴士",
         "ko": "게이오 버스"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "SEIBU": {
       "id": "SEIBU",
@@ -276,7 +332,8 @@
         "zh-Hans": "西武铁道",
         "zh-Hant": "西武鐵道",
         "ko": "세이부 철도"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "TOBU": {
       "id": "TOBU",
@@ -336,7 +393,8 @@
         "zh-Hans": "东武铁道",
         "zh-Hant": "東武鐵道",
         "ko": "도부 철도"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "TOKYU": {
       "id": "TOKYU",
@@ -386,7 +444,8 @@
         "zh-Hans": "东急电铁",
         "zh-Hant": "東急電鐵",
         "ko": "도큐 전철"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "ODAKYU": {
       "id": "ODAKYU",
@@ -446,7 +505,8 @@
         "zh-Hans": "小田急电铁",
         "zh-Hant": "小田急電鐵",
         "ko": "오다큐 전철"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "KEIKYU": {
       "id": "KEIKYU",
@@ -496,7 +556,8 @@
         "zh-Hans": "京急电铁",
         "zh-Hant": "京急電鐵",
         "ko": "게이큐 전철"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "KEISEI": {
       "id": "KEISEI",
@@ -551,7 +612,8 @@
         "zh-Hans": "京成电铁",
         "zh-Hant": "京成電鐵",
         "ko": "게이세이 전철"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "YURIKAMOME": {
       "id": "YURIKAMOME",
@@ -586,7 +648,8 @@
         "zh-Hans": "百合海鸥线",
         "zh-Hant": "百合海鷗線",
         "ko": "유리카모메"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "TWR": {
       "id": "TWR",
@@ -621,7 +684,8 @@
         "zh-Hans": "临海线（东京临海高速铁道）",
         "zh-Hant": "臨海線（東京臨海高速鐵道）",
         "ko": "린카이선(도쿄 임해고속철도)"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "MIR": {
       "id": "MIR",
@@ -691,7 +755,8 @@
         "zh-Hans": "筑波快线",
         "zh-Hant": "筑波快線",
         "ko": "쓰쿠바 익스프레스"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "TAMA_MONORAIL": {
       "id": "TAMA_MONORAIL",
@@ -736,7 +801,8 @@
         "zh-Hans": "多摩单轨电车",
         "zh-Hant": "多摩單軌電車",
         "ko": "다마 모노레일"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "SOTETSU": {
       "id": "SOTETSU",
@@ -781,7 +847,8 @@
         "zh-Hans": "相模铁道（相铁）",
         "zh-Hant": "相模鐵道（相鐵）",
         "ko": "사가미 철도(소테쓰)"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "HOKUSO": {
       "id": "HOKUSO",
@@ -836,7 +903,8 @@
         "zh-Hans": "北总铁道",
         "zh-Hant": "北總鐵道",
         "ko": "호쿠소 철도"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "TOYO_RAPID": {
       "id": "TOYO_RAPID",
@@ -886,7 +954,8 @@
         "zh-Hans": "东叶高速铁道",
         "zh-Hant": "東葉高速鐵道",
         "ko": "도요 고속철도"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "SAITAMA_RAILWAY": {
       "id": "SAITAMA_RAILWAY",
@@ -926,7 +995,8 @@
         "zh-Hans": "埼玉高速铁道",
         "zh-Hant": "埼玉高速鐵道",
         "ko": "사이타마 고속철도"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "MINATOMIRAI": {
       "id": "MINATOMIRAI",
@@ -951,7 +1021,8 @@
         "zh-Hans": "港未来线（横滨高速铁道）",
         "zh-Hant": "港未來線（橫濱高速鐵道）",
         "ko": "미나토미라이선"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "YOKOHAMA_SUBWAY": {
       "id": "YOKOHAMA_SUBWAY",
@@ -996,7 +1067,8 @@
         "zh-Hans": "横滨市营地铁",
         "zh-Hant": "橫濱市營地鐵",
         "ko": "요코하마 시영 지하철"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "ENODEN": {
       "id": "ENODEN",
@@ -1031,7 +1103,8 @@
         "zh-Hans": "江之岛电铁",
         "zh-Hant": "江之島電鐵",
         "ko": "에노시마 전철(에노덴)"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "SHONAN_MONORAIL": {
       "id": "SHONAN_MONORAIL",
@@ -1066,7 +1139,8 @@
         "zh-Hans": "湘南单轨电车",
         "zh-Hant": "湘南單軌電車",
         "ko": "쇼난 모노레일"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "TOKYO_MONORAIL": {
       "id": "TOKYO_MONORAIL",
@@ -1111,7 +1185,8 @@
         "zh-Hans": "东京单轨电车",
         "zh-Hant": "東京單軌電車",
         "ko": "도쿄 모노레일"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "NEW_SHUTTLE": {
       "id": "NEW_SHUTTLE",
@@ -1146,7 +1221,8 @@
         "zh-Hans": "埼玉新都市交通",
         "zh-Hant": "埼玉新都市交通",
         "ko": "뉴셔틀(사이타마 신도시교통)"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "SEASIDE_LINE": {
       "id": "SEASIDE_LINE",
@@ -1181,7 +1257,8 @@
         "zh-Hans": "横滨海滨线",
         "zh-Hant": "橫濱海濱線",
         "ko": "요코하마 시사이드라인"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "CHIBA_MONORAIL": {
       "id": "CHIBA_MONORAIL",
@@ -1226,7 +1303,8 @@
         "zh-Hans": "千叶都市单轨电车",
         "zh-Hant": "千葉都市單軌電車",
         "ko": "지바 도시 모노레일"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "SHIBAYAMA": {
       "id": "SHIBAYAMA",
@@ -1246,7 +1324,8 @@
         "zh-Hans": "芝山铁道",
         "zh-Hant": "芝山鐵道",
         "ko": "시바야마 철도"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "RYUTETSU": {
       "id": "RYUTETSU",
@@ -1276,7 +1355,8 @@
         "zh-Hans": "流铁流山线",
         "zh-Hant": "流鐵流山線",
         "ko": "류테쓰 나가레야마선"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "DISNEY_RESORT": {
       "id": "DISNEY_RESORT",
@@ -1296,7 +1376,8 @@
         "zh-Hans": "迪士尼度假区线",
         "zh-Hant": "迪士尼度假區線",
         "ko": "디즈니 리조트 라인"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "YAMAMAN": {
       "id": "YAMAMAN",
@@ -1316,7 +1397,8 @@
         "zh-Hans": "山万尤加利丘线",
         "zh-Hant": "山萬尤加利丘線",
         "ko": "야마만 유카리가오카선"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "HAKONE_TOZAN": {
       "id": "HAKONE_TOZAN",
@@ -1351,7 +1433,8 @@
         "zh-Hans": "箱根登山铁道",
         "zh-Hant": "箱根登山鐵道",
         "ko": "하코네 등산철도"
-      }
+      },
+      "fareAccuracy": "exact"
     },
     "TRANSFER_WALK": {
       "id": "TRANSFER_WALK",
@@ -1365,6 +1448,8701 @@
         "zh-Hans": "步行换乘",
         "zh-Hant": "步行轉乘",
         "ko": "도보 환승"
+      }
+    },
+    "KEIHAN": {
+      "id": "KEIHAN",
+      "name": "京阪電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#166534",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 170,
+          "ticket": 170
+        },
+        {
+          "maxKm": 7,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 12,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 17,
+          "ic": 330,
+          "ticket": 330
+        },
+        {
+          "maxKm": 24,
+          "ic": 380,
+          "ticket": 380
+        },
+        {
+          "maxKm": 32,
+          "ic": 420,
+          "ticket": 420
+        },
+        {
+          "maxKm": 45,
+          "ic": 460,
+          "ticket": 460
+        },
+        {
+          "maxKm": 60,
+          "ic": 510,
+          "ticket": 510
+        }
+      ],
+      "names": {
+        "ja": "京阪電車",
+        "en": "Keihan Electric Railway",
+        "zh-Hans": "京阪电铁",
+        "zh-Hant": "京阪電鐵",
+        "ko": "게이한 전철"
+      }
+    },
+    "KYOTO_SUBWAY": {
+      "id": "KYOTO_SUBWAY",
+      "name": "京都市営地下鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#15803d",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 7,
+          "ic": 260,
+          "ticket": 260
+        },
+        {
+          "maxKm": 11,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 330,
+          "ticket": 330
+        },
+        {
+          "maxKm": 20,
+          "ic": 360,
+          "ticket": 360
+        }
+      ],
+      "names": {
+        "ja": "京都市営地下鉄",
+        "en": "Kyoto Municipal Subway",
+        "zh-Hans": "京都市营地铁",
+        "zh-Hant": "京都市營地鐵",
+        "ko": "교토 시영 지하철"
+      }
+    },
+    "OP_KEIFUKUDENKITETSUDOU": {
+      "id": "OP_KEIFUKUDENKITETSUDOU",
+      "name": "京福電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "京福電気鉄道",
+        "en": "Keifukudenkitetsudou",
+        "zh-Hans": "京福电气铁道",
+        "zh-Hant": "京福電氣鐵道",
+        "ko": "케이후쿠덴키테쓰도우"
+      }
+    },
+    "KINTETSU": {
+      "id": "KINTETSU",
+      "name": "近畿日本鉄道（近鉄）",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#dc2626",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 350,
+          "ticket": 350
+        },
+        {
+          "maxKm": 20,
+          "ic": 420,
+          "ticket": 420
+        },
+        {
+          "maxKm": 25,
+          "ic": 490,
+          "ticket": 490
+        },
+        {
+          "maxKm": 35,
+          "ic": 620,
+          "ticket": 620
+        },
+        {
+          "maxKm": 50,
+          "ic": 820,
+          "ticket": 820
+        },
+        {
+          "maxKm": 80,
+          "ic": 1260,
+          "ticket": 1260
+        },
+        {
+          "maxKm": 120,
+          "ic": 1790,
+          "ticket": 1790
+        },
+        {
+          "maxKm": 200,
+          "ic": 2560,
+          "ticket": 2560
+        }
+      ],
+      "names": {
+        "ja": "近鉄",
+        "en": "Kintetsu Railway",
+        "zh-Hans": "近铁",
+        "zh-Hant": "近鐵",
+        "ko": "긴테쓰"
+      }
+    },
+    "JR_KYUSHU": {
+      "id": "JR_KYUSHU",
+      "name": "JR九州",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#dc2626",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 170,
+          "ticket": 170
+        },
+        {
+          "maxKm": 6,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 10,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 15,
+          "ic": 280,
+          "ticket": 280
+        },
+        {
+          "maxKm": 20,
+          "ic": 380,
+          "ticket": 380
+        },
+        {
+          "maxKm": 25,
+          "ic": 480,
+          "ticket": 480
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 35,
+          "ic": 660,
+          "ticket": 660
+        },
+        {
+          "maxKm": 40,
+          "ic": 760,
+          "ticket": 760
+        },
+        {
+          "maxKm": 45,
+          "ic": 860,
+          "ticket": 860
+        },
+        {
+          "maxKm": 50,
+          "ic": 950,
+          "ticket": 950
+        },
+        {
+          "maxKm": 60,
+          "ic": 1130,
+          "ticket": 1130
+        },
+        {
+          "maxKm": 70,
+          "ic": 1310,
+          "ticket": 1310
+        },
+        {
+          "maxKm": 80,
+          "ic": 1500,
+          "ticket": 1500
+        },
+        {
+          "maxKm": 100,
+          "ic": 1850,
+          "ticket": 1850
+        },
+        {
+          "maxKm": 140,
+          "ic": 2530,
+          "ticket": 2530
+        },
+        {
+          "maxKm": 200,
+          "ic": 3740,
+          "ticket": 3740
+        },
+        {
+          "maxKm": 260,
+          "ic": 4840,
+          "ticket": 4840
+        },
+        {
+          "maxKm": 320,
+          "ic": 5940,
+          "ticket": 5940
+        },
+        {
+          "maxKm": 400,
+          "ic": 7480,
+          "ticket": 7480
+        }
+      ],
+      "names": {
+        "ja": "JR九州",
+        "en": "JR Kyushu",
+        "zh-Hans": "JR九州",
+        "zh-Hant": "JR九州",
+        "ko": "JR 규슈"
+      }
+    },
+    "OP_HIROSHIMAKOUSOKUKOUTSUU": {
+      "id": "OP_HIROSHIMAKOUSOKUKOUTSUU",
+      "name": "広島高速交通",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "広島高速交通",
+        "en": "Hiroshimakousokukoutsuu",
+        "zh-Hans": "广岛高速交通",
+        "zh-Hant": "廣島高速交通",
+        "ko": "히로시마코우소쿠코우쓰우"
+      }
+    },
+    "HIROSHIMA_TRAM": {
+      "id": "HIROSHIMA_TRAM",
+      "name": "広島電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#16a34a",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 6,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "広島電鉄",
+        "en": "Hiroshima Electric Railway",
+        "zh-Hans": "广岛电铁",
+        "zh-Hant": "廣島電鐵",
+        "ko": "히로시마 전철"
+      }
+    },
+    "OP_HIROMINAMITETSUDOU": {
+      "id": "OP_HIROMINAMITETSUDOU",
+      "name": "弘南鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "弘南鉄道",
+        "en": "Hirominamitetsudou",
+        "zh-Hans": "弘南铁道",
+        "zh-Hant": "弘南鐵道",
+        "ko": "히로미나미테쓰도우"
+      }
+    },
+    "HANKYU": {
+      "id": "HANKYU",
+      "name": "阪急電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7f1d1d",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 4,
+          "ic": 170,
+          "ticket": 170
+        },
+        {
+          "maxKm": 8,
+          "ic": 210,
+          "ticket": 210
+        },
+        {
+          "maxKm": 12,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 18,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 24,
+          "ic": 330,
+          "ticket": 330
+        },
+        {
+          "maxKm": 32,
+          "ic": 380,
+          "ticket": 380
+        },
+        {
+          "maxKm": 45,
+          "ic": 480,
+          "ticket": 480
+        },
+        {
+          "maxKm": 60,
+          "ic": 550,
+          "ticket": 550
+        }
+      ],
+      "names": {
+        "ja": "阪急電鉄",
+        "en": "Hankyu Railway",
+        "zh-Hans": "阪急电铁",
+        "zh-Hant": "阪急電鐵",
+        "ko": "한큐 전철"
+      }
+    },
+    "HANSHIN": {
+      "id": "HANSHIN",
+      "name": "阪神電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#1d4ed8",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 4,
+          "ic": 160,
+          "ticket": 160
+        },
+        {
+          "maxKm": 8,
+          "ic": 200,
+          "ticket": 200
+        },
+        {
+          "maxKm": 12,
+          "ic": 250,
+          "ticket": 250
+        },
+        {
+          "maxKm": 18,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 25,
+          "ic": 310,
+          "ticket": 310
+        },
+        {
+          "maxKm": 35,
+          "ic": 330,
+          "ticket": 330
+        }
+      ],
+      "names": {
+        "ja": "阪神電車",
+        "en": "Hanshin Electric Railway",
+        "zh-Hans": "阪神电铁",
+        "zh-Hant": "阪神電鐵",
+        "ko": "한신 전철"
+      }
+    },
+    "SAPPORO_SUBWAY": {
+      "id": "SAPPORO_SUBWAY",
+      "name": "札幌市営地下鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 210,
+          "ticket": 210
+        },
+        {
+          "maxKm": 7,
+          "ic": 250,
+          "ticket": 250
+        },
+        {
+          "maxKm": 11,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 330,
+          "ticket": 330
+        },
+        {
+          "maxKm": 20,
+          "ic": 380,
+          "ticket": 380
+        }
+      ],
+      "names": {
+        "ja": "札幌市営地下鉄",
+        "en": "Sapporo Municipal Subway",
+        "zh-Hans": "札幌市营地铁",
+        "zh-Hant": "札幌市營地鐵",
+        "ko": "삿포로 시영 지하철"
+      }
+    },
+    "OP_KAGOSHIMASHI": {
+      "id": "OP_KAGOSHIMASHI",
+      "name": "鹿児島市",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "鹿児島市",
+        "en": "Kagoshimashi",
+        "zh-Hans": "鹿儿岛市",
+        "zh-Hant": "鹿兒島市",
+        "ko": "카고시마시"
+      }
+    },
+    "OP_ARUPIKOKOUTSUU": {
+      "id": "OP_ARUPIKOKOUTSUU",
+      "name": "アルピコ交通",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "アルピコ交通",
+        "en": "Arupikokoutsuu",
+        "zh-Hans": "アルピコ交通",
+        "zh-Hant": "アルピコ交通",
+        "ko": "아루피코코우쓰우"
+      }
+    },
+    "KOBE_SUBWAY": {
+      "id": "KOBE_SUBWAY",
+      "name": "神戸市営地下鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#16a34a",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 210,
+          "ticket": 210
+        },
+        {
+          "maxKm": 7,
+          "ic": 250,
+          "ticket": 250
+        },
+        {
+          "maxKm": 11,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 340,
+          "ticket": 340
+        },
+        {
+          "maxKm": 20,
+          "ic": 380,
+          "ticket": 380
+        },
+        {
+          "maxKm": 28,
+          "ic": 410,
+          "ticket": 410
+        }
+      ],
+      "names": {
+        "ja": "神戸市営地下鉄",
+        "en": "Kobe Municipal Subway",
+        "zh-Hans": "神户市营地铁",
+        "zh-Hant": "神戶市營地鐵",
+        "ko": "고베 시영 지하철"
+      }
+    },
+    "OP_KOUBESHINKOUTSUU": {
+      "id": "OP_KOUBESHINKOUTSUU",
+      "name": "神戸新交通",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "神戸新交通",
+        "en": "Koubeshinkoutsuu",
+        "zh-Hans": "神戸新交通",
+        "zh-Hant": "神戸新交通",
+        "ko": "코우베신코우쓰우"
+      }
+    },
+    "OP_KOUBEDENTETSU": {
+      "id": "OP_KOUBEDENTETSU",
+      "name": "神戸電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "神戸電鉄",
+        "en": "Koubedentetsu",
+        "zh-Hans": "神戸电铁",
+        "zh-Hant": "神戸電鐵",
+        "ko": "코우베덴테쓰"
+      }
+    },
+    "JR_WEST": {
+      "id": "JR_WEST",
+      "name": "JR西日本",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0284c7",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 150,
+          "ticket": 150
+        },
+        {
+          "maxKm": 6,
+          "ic": 190,
+          "ticket": 190
+        },
+        {
+          "maxKm": 10,
+          "ic": 200,
+          "ticket": 200
+        },
+        {
+          "maxKm": 15,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 20,
+          "ic": 330,
+          "ticket": 330
+        },
+        {
+          "maxKm": 25,
+          "ic": 420,
+          "ticket": 420
+        },
+        {
+          "maxKm": 30,
+          "ic": 510,
+          "ticket": 510
+        },
+        {
+          "maxKm": 35,
+          "ic": 590,
+          "ticket": 590
+        },
+        {
+          "maxKm": 40,
+          "ic": 680,
+          "ticket": 680
+        },
+        {
+          "maxKm": 45,
+          "ic": 770,
+          "ticket": 770
+        },
+        {
+          "maxKm": 50,
+          "ic": 860,
+          "ticket": 860
+        },
+        {
+          "maxKm": 60,
+          "ic": 990,
+          "ticket": 990
+        },
+        {
+          "maxKm": 70,
+          "ic": 1170,
+          "ticket": 1170
+        },
+        {
+          "maxKm": 80,
+          "ic": 1340,
+          "ticket": 1340
+        },
+        {
+          "maxKm": 90,
+          "ic": 1520,
+          "ticket": 1520
+        },
+        {
+          "maxKm": 100,
+          "ic": 1690,
+          "ticket": 1690
+        },
+        {
+          "maxKm": 120,
+          "ic": 1980,
+          "ticket": 1980
+        },
+        {
+          "maxKm": 140,
+          "ic": 2310,
+          "ticket": 2310
+        },
+        {
+          "maxKm": 160,
+          "ic": 2640,
+          "ticket": 2640
+        },
+        {
+          "maxKm": 180,
+          "ic": 3080,
+          "ticket": 3080
+        },
+        {
+          "maxKm": 200,
+          "ic": 3410,
+          "ticket": 3410
+        },
+        {
+          "maxKm": 260,
+          "ic": 4510,
+          "ticket": 4510
+        },
+        {
+          "maxKm": 300,
+          "ic": 5170,
+          "ticket": 5170
+        },
+        {
+          "maxKm": 340,
+          "ic": 5720,
+          "ticket": 5720
+        },
+        {
+          "maxKm": 400,
+          "ic": 6600,
+          "ticket": 6600
+        },
+        {
+          "maxKm": 500,
+          "ic": 8250,
+          "ticket": 8250
+        },
+        {
+          "maxKm": 600,
+          "ic": 9680,
+          "ticket": 9680
+        },
+        {
+          "maxKm": 800,
+          "ic": 11330,
+          "ticket": 11330
+        },
+        {
+          "maxKm": 1000,
+          "ic": 12980,
+          "ticket": 12980
+        }
+      ],
+      "names": {
+        "ja": "JR西日本",
+        "en": "JR West",
+        "zh-Hans": "JR西日本",
+        "zh-Hant": "JR西日本",
+        "ko": "JR 서일본"
+      }
+    },
+    "OP_IRISHIKAWATETSUDOU": {
+      "id": "OP_IRISHIKAWATETSUDOU",
+      "name": "IRいしかわ鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "IRいしかわ鉄道",
+        "en": "IRishikawatetsudou",
+        "zh-Hans": "IRいしかわ铁道",
+        "zh-Hant": "IRいしかわ鐵道",
+        "ko": "IR이시카와테쓰도우"
+      }
+    },
+    "OP_AINOKAZETOYAMATETSUDOU": {
+      "id": "OP_AINOKAZETOYAMATETSUDOU",
+      "name": "あいの風とやま鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "あいの風とやま鉄道",
+        "en": "Ainokazetoyamatetsudou",
+        "zh-Hans": "あいの風とやま铁道",
+        "zh-Hant": "あいの風とやま鐵道",
+        "ko": "아이노카제토야마테쓰도우"
+      }
+    },
+    "OP_SHIZUOKATETSUDOU": {
+      "id": "OP_SHIZUOKATETSUDOU",
+      "name": "静岡鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "静岡鉄道",
+        "en": "Shizuokatetsudou",
+        "zh-Hans": "静冈铁道",
+        "zh-Hant": "靜岡鐵道",
+        "ko": "시즈오카테쓰도우"
+      }
+    },
+    "OP_OOSAKAMONORERU": {
+      "id": "OP_OOSAKAMONORERU",
+      "name": "大阪モノレール",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "大阪モノレール",
+        "en": "Oosakamonoreru",
+        "zh-Hans": "大阪モ之レール",
+        "zh-Hant": "大阪モ之レール",
+        "ko": "오오사카모노레루"
+      }
+    },
+    "OSAKA_METRO": {
+      "id": "OSAKA_METRO",
+      "name": "Osaka Metro",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0284c7",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 190,
+          "ticket": 190
+        },
+        {
+          "maxKm": 7,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 13,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 19,
+          "ic": 340,
+          "ticket": 340
+        },
+        {
+          "maxKm": 30,
+          "ic": 390,
+          "ticket": 390
+        }
+      ],
+      "names": {
+        "ja": "Osaka Metro",
+        "en": "Osaka Metro",
+        "zh-Hans": "大阪Metro",
+        "zh-Hant": "大阪Metro",
+        "ko": "오사카 메트로"
+      }
+    },
+    "OP_SHIMABARATETSUDOU": {
+      "id": "OP_SHIMABARATETSUDOU",
+      "name": "島原鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "島原鉄道",
+        "en": "Shimabaratetsudou",
+        "zh-Hans": "岛原铁道",
+        "zh-Hant": "島原鐵道",
+        "ko": "시마바라테쓰도우"
+      }
+    },
+    "OP_JRTOUKAIKOUTSUUJIGYOU": {
+      "id": "OP_JRTOUKAIKOUTSUUJIGYOU",
+      "name": "JR東海交通事業",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "JR東海交通事業",
+        "en": "JRtoukaikoutsuujigyou",
+        "zh-Hans": "JR东海交通事業",
+        "zh-Hant": "JR東海交通事業",
+        "ko": "JR토우카이코우쓰우지교우"
+      }
+    },
+    "JR_CENTRAL": {
+      "id": "JR_CENTRAL",
+      "name": "JR東海",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#f97316",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 150,
+          "ticket": 150
+        },
+        {
+          "maxKm": 6,
+          "ic": 190,
+          "ticket": 190
+        },
+        {
+          "maxKm": 10,
+          "ic": 200,
+          "ticket": 200
+        },
+        {
+          "maxKm": 15,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 20,
+          "ic": 330,
+          "ticket": 330
+        },
+        {
+          "maxKm": 25,
+          "ic": 420,
+          "ticket": 420
+        },
+        {
+          "maxKm": 30,
+          "ic": 510,
+          "ticket": 510
+        },
+        {
+          "maxKm": 35,
+          "ic": 590,
+          "ticket": 590
+        },
+        {
+          "maxKm": 40,
+          "ic": 680,
+          "ticket": 680
+        },
+        {
+          "maxKm": 45,
+          "ic": 770,
+          "ticket": 770
+        },
+        {
+          "maxKm": 50,
+          "ic": 860,
+          "ticket": 860
+        },
+        {
+          "maxKm": 60,
+          "ic": 990,
+          "ticket": 990
+        },
+        {
+          "maxKm": 70,
+          "ic": 1170,
+          "ticket": 1170
+        },
+        {
+          "maxKm": 80,
+          "ic": 1340,
+          "ticket": 1340
+        },
+        {
+          "maxKm": 90,
+          "ic": 1520,
+          "ticket": 1520
+        },
+        {
+          "maxKm": 100,
+          "ic": 1690,
+          "ticket": 1690
+        },
+        {
+          "maxKm": 120,
+          "ic": 1980,
+          "ticket": 1980
+        },
+        {
+          "maxKm": 140,
+          "ic": 2310,
+          "ticket": 2310
+        },
+        {
+          "maxKm": 160,
+          "ic": 2640,
+          "ticket": 2640
+        },
+        {
+          "maxKm": 180,
+          "ic": 3080,
+          "ticket": 3080
+        },
+        {
+          "maxKm": 200,
+          "ic": 3410,
+          "ticket": 3410
+        },
+        {
+          "maxKm": 260,
+          "ic": 4510,
+          "ticket": 4510
+        },
+        {
+          "maxKm": 300,
+          "ic": 5170,
+          "ticket": 5170
+        },
+        {
+          "maxKm": 340,
+          "ic": 5720,
+          "ticket": 5720
+        },
+        {
+          "maxKm": 400,
+          "ic": 6600,
+          "ticket": 6600
+        },
+        {
+          "maxKm": 500,
+          "ic": 8250,
+          "ticket": 8250
+        },
+        {
+          "maxKm": 600,
+          "ic": 9680,
+          "ticket": 9680
+        },
+        {
+          "maxKm": 800,
+          "ic": 11330,
+          "ticket": 11330
+        },
+        {
+          "maxKm": 1000,
+          "ic": 12980,
+          "ticket": 12980
+        }
+      ],
+      "names": {
+        "ja": "JR東海",
+        "en": "JR Central",
+        "zh-Hans": "JR东海",
+        "zh-Hant": "JR東海",
+        "ko": "JR 도카이"
+      }
+    },
+    "NANKAI": {
+      "id": "NANKAI",
+      "name": "南海電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#f97316",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 280,
+          "ticket": 280
+        },
+        {
+          "maxKm": 15,
+          "ic": 350,
+          "ticket": 350
+        },
+        {
+          "maxKm": 20,
+          "ic": 420,
+          "ticket": 420
+        },
+        {
+          "maxKm": 25,
+          "ic": 490,
+          "ticket": 490
+        },
+        {
+          "maxKm": 35,
+          "ic": 610,
+          "ticket": 610
+        },
+        {
+          "maxKm": 50,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 75,
+          "ic": 970,
+          "ticket": 970
+        }
+      ],
+      "names": {
+        "ja": "南海電鉄",
+        "en": "Nankai Electric Railway",
+        "zh-Hans": "南海电铁",
+        "zh-Hant": "南海電鐵",
+        "ko": "난카이 전철"
+      }
+    },
+    "OP_TOYAMACHIHOUTETSUDOU": {
+      "id": "OP_TOYAMACHIHOUTETSUDOU",
+      "name": "富山地方鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "富山地方鉄道",
+        "en": "Toyamachihoutetsudou",
+        "zh-Hans": "富山地方铁道",
+        "zh-Hant": "富山地方鐵道",
+        "ko": "토야마치호우테쓰도우"
+      }
+    },
+    "OP_FUKUSHIMAKOUTSUU": {
+      "id": "OP_FUKUSHIMAKOUTSUU",
+      "name": "福島交通",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "福島交通",
+        "en": "Fukushimakoutsuu",
+        "zh-Hans": "福岛交通",
+        "zh-Hant": "福島交通",
+        "ko": "후쿠시마코우쓰우"
+      }
+    },
+    "OP_TOYOHASHITETSUDOU": {
+      "id": "OP_TOYOHASHITETSUDOU",
+      "name": "豊橋鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "豊橋鉄道",
+        "en": "Toyohashitetsudou",
+        "zh-Hans": "丰桥铁道",
+        "zh-Hant": "豐橋鐵道",
+        "ko": "토요하시테쓰도우"
+      }
+    },
+    "JR_HOKKAIDO": {
+      "id": "JR_HOKKAIDO",
+      "name": "JR北海道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#16a34a",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 200,
+          "ticket": 200
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 250,
+          "ticket": 250
+        },
+        {
+          "maxKm": 15,
+          "ic": 300,
+          "ticket": 300
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 25,
+          "ic": 540,
+          "ticket": 540
+        },
+        {
+          "maxKm": 30,
+          "ic": 640,
+          "ticket": 640
+        },
+        {
+          "maxKm": 35,
+          "ic": 750,
+          "ticket": 750
+        },
+        {
+          "maxKm": 40,
+          "ic": 840,
+          "ticket": 840
+        },
+        {
+          "maxKm": 45,
+          "ic": 970,
+          "ticket": 970
+        },
+        {
+          "maxKm": 50,
+          "ic": 1070,
+          "ticket": 1070
+        },
+        {
+          "maxKm": 60,
+          "ic": 1290,
+          "ticket": 1290
+        },
+        {
+          "maxKm": 80,
+          "ic": 1650,
+          "ticket": 1650
+        },
+        {
+          "maxKm": 100,
+          "ic": 2100,
+          "ticket": 2100
+        },
+        {
+          "maxKm": 140,
+          "ic": 2860,
+          "ticket": 2860
+        },
+        {
+          "maxKm": 200,
+          "ic": 4070,
+          "ticket": 4070
+        },
+        {
+          "maxKm": 280,
+          "ic": 5720,
+          "ticket": 5720
+        },
+        {
+          "maxKm": 360,
+          "ic": 7150,
+          "ticket": 7150
+        },
+        {
+          "maxKm": 520,
+          "ic": 9790,
+          "ticket": 9790
+        }
+      ],
+      "names": {
+        "ja": "JR北海道",
+        "en": "JR Hokkaido",
+        "zh-Hans": "JR北海道",
+        "zh-Hant": "JR北海道",
+        "ko": "JR 홋카이도"
+      }
+    },
+    "OP_KITAKYUUSHUUKOUSOKUTETSUDOU": {
+      "id": "OP_KITAKYUUSHUUKOUSOKUTETSUDOU",
+      "name": "北九州高速鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "北九州高速鉄道",
+        "en": "Kitakyuushuukousokutetsudou",
+        "zh-Hans": "北九州高速铁道",
+        "zh-Hant": "北九州高速鐵道",
+        "ko": "키타큐우슈우코우소쿠테쓰도우"
+      }
+    },
+    "OP_KITAOOSAKAKYUUKOUDENTETSU": {
+      "id": "OP_KITAOOSAKAKYUUKOUDENTETSU",
+      "name": "北大阪急行電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "北大阪急行電鉄",
+        "en": "Kitaoosakakyuukoudentetsu",
+        "zh-Hans": "北大阪急行电铁",
+        "zh-Hant": "北大阪急行電鐵",
+        "ko": "키타오오사카큐우코우덴테쓰"
+      }
+    },
+    "OP_HOKURIKUTETSUDOU": {
+      "id": "OP_HOKURIKUTETSUDOU",
+      "name": "北陸鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "北陸鉄道",
+        "en": "Hokurikutetsudou",
+        "zh-Hans": "北陆铁道",
+        "zh-Hant": "北陸鐵道",
+        "ko": "호쿠리쿠테쓰도우"
+      }
+    },
+    "OP_NAGOYAGAIDOWEIBASU": {
+      "id": "OP_NAGOYAGAIDOWEIBASU",
+      "name": "名古屋ガイドウェイバス",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "名古屋ガイドウェイバス",
+        "en": "Nagoyagaidoweibasu",
+        "zh-Hans": "名古屋ガイドウェイバス",
+        "zh-Hant": "名古屋ガイドウェイバス",
+        "ko": "나고야가이도우이바스"
+      }
+    },
+    "NAGOYA_SUBWAY": {
+      "id": "NAGOYA_SUBWAY",
+      "name": "名古屋市営地下鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 210,
+          "ticket": 210
+        },
+        {
+          "maxKm": 7,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 11,
+          "ic": 270,
+          "ticket": 270
+        },
+        {
+          "maxKm": 15,
+          "ic": 310,
+          "ticket": 310
+        },
+        {
+          "maxKm": 25,
+          "ic": 340,
+          "ticket": 340
+        }
+      ],
+      "names": {
+        "ja": "名古屋市営地下鉄",
+        "en": "Nagoya Municipal Subway",
+        "zh-Hans": "名古屋市营地铁",
+        "zh-Hant": "名古屋市營地鐵",
+        "ko": "나고야 시영 지하철"
+      }
+    },
+    "MEITETSU": {
+      "id": "MEITETSU",
+      "name": "名古屋鉄道（名鉄）",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#dc2626",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 4,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 7,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 10,
+          "ic": 310,
+          "ticket": 310
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 420,
+          "ticket": 420
+        },
+        {
+          "maxKm": 25,
+          "ic": 520,
+          "ticket": 520
+        },
+        {
+          "maxKm": 32,
+          "ic": 620,
+          "ticket": 620
+        },
+        {
+          "maxKm": 40,
+          "ic": 750,
+          "ticket": 750
+        },
+        {
+          "maxKm": 55,
+          "ic": 950,
+          "ticket": 950
+        },
+        {
+          "maxKm": 75,
+          "ic": 1230,
+          "ticket": 1230
+        },
+        {
+          "maxKm": 100,
+          "ic": 1520,
+          "ticket": 1520
+        }
+      ],
+      "names": {
+        "ja": "名鉄",
+        "en": "Meitetsu (Nagoya Railroad)",
+        "zh-Hans": "名铁",
+        "zh-Hant": "名鐵",
+        "ko": "메이테쓰"
+      }
+    },
+    "OP_MEICHITETSUDOU": {
+      "id": "OP_MEICHITETSUDOU",
+      "name": "明知鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "明知鉄道",
+        "en": "Meichitetsudou",
+        "zh-Hans": "明知铁道",
+        "zh-Hant": "明知鐵道",
+        "ko": "메이치테쓰도우"
+      }
+    },
+    "OP_YURIKOUGENTETSUDOU": {
+      "id": "OP_YURIKOUGENTETSUDOU",
+      "name": "由利高原鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "由利高原鉄道",
+        "en": "Yurikougentetsudou",
+        "zh-Hans": "由利高原铁道",
+        "zh-Hant": "由利高原鐵道",
+        "ko": "유리코우겐테쓰도우"
+      }
+    },
+    "OKINAWA_MONORAIL": {
+      "id": "OKINAWA_MONORAIL",
+      "name": "ゆいレール（沖縄都市モノレール）",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#e11d48",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 5,
+          "ic": 270,
+          "ticket": 270
+        },
+        {
+          "maxKm": 7,
+          "ic": 300,
+          "ticket": 300
+        },
+        {
+          "maxKm": 11,
+          "ic": 340,
+          "ticket": 340
+        },
+        {
+          "maxKm": 15,
+          "ic": 370,
+          "ticket": 370
+        },
+        {
+          "maxKm": 20,
+          "ic": 390,
+          "ticket": 390
+        }
+      ],
+      "names": {
+        "ja": "ゆいレール",
+        "en": "Yui Rail (Okinawa Monorail)",
+        "zh-Hans": "冲绳都市单轨电车",
+        "zh-Hant": "沖繩都市單軌電車",
+        "ko": "유이 레일"
+      }
+    },
+    "OP_AIJIARUYUWATEGINGATETSUDOU": {
+      "id": "OP_AIJIARUYUWATEGINGATETSUDOU",
+      "name": "アイジーアールいわて銀河鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "アイジーアールいわて銀河鉄道",
+        "en": "Aijiaruyuwategingatetsudou",
+        "zh-Hans": "アイジーアールいわて银河铁道",
+        "zh-Hant": "アイジーアールいわて銀河鐵道",
+        "ko": "아이지아루유와테긴가테쓰도우"
+      }
+    },
+    "OP_ISUMITETSUDOU": {
+      "id": "OP_ISUMITETSUDOU",
+      "name": "いすみ鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "いすみ鉄道",
+        "en": "Isumitetsudou",
+        "zh-Hans": "いすみ铁道",
+        "zh-Hant": "いすみ鐵道",
+        "ko": "이스미테쓰도우"
+      }
+    },
+    "OP_ECHIZENTETSUDOU": {
+      "id": "OP_ECHIZENTETSUDOU",
+      "name": "えちぜん鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "えちぜん鉄道",
+        "en": "Echizentetsudou",
+        "zh-Hans": "えちぜん铁道",
+        "zh-Hant": "えちぜん鐵道",
+        "ko": "에치젠테쓰도우"
+      }
+    },
+    "OP_KUMAGAWATETSUDOU": {
+      "id": "OP_KUMAGAWATETSUDOU",
+      "name": "くま川鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "くま川鉄道",
+        "en": "Kumagawatetsudou",
+        "zh-Hans": "くま川铁道",
+        "zh-Hant": "くま川鐵道",
+        "ko": "쿠마가와테쓰도우"
+      }
+    },
+    "OP_SHINANOTETSUDOU": {
+      "id": "OP_SHINANOTETSUDOU",
+      "name": "しなの鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "しなの鉄道",
+        "en": "Shinanotetsudou",
+        "zh-Hans": "しなの铁道",
+        "zh-Hant": "しなの鐵道",
+        "ko": "시나노테쓰도우"
+      }
+    },
+    "OP_NOTOTETSUDOU": {
+      "id": "OP_NOTOTETSUDOU",
+      "name": "のと鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "のと鉄道",
+        "en": "Nototetsudou",
+        "zh-Hans": "のと铁道",
+        "zh-Hant": "のと鐵道",
+        "ko": "노토테쓰도우"
+      }
+    },
+    "OP_WATARASEKEIKOKUTETSUDOU": {
+      "id": "OP_WATARASEKEIKOKUTETSUDOU",
+      "name": "わたらせ渓谷鐵道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "わたらせ渓谷鐵道",
+        "en": "Watarasekeikokutetsudou",
+        "zh-Hans": "わたらせ渓谷铁道",
+        "zh-Hant": "わたらせ渓谷鐵道",
+        "ko": "와타라세케이코쿠테쓰도우"
+      }
+    },
+    "OP_ASAKAIGANTETSUDOU": {
+      "id": "OP_ASAKAIGANTETSUDOU",
+      "name": "阿佐海岸鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "阿佐海岸鉄道",
+        "en": "Asakaigantetsudou",
+        "zh-Hans": "阿佐海岸铁道",
+        "zh-Hant": "阿佐海岸鐵道",
+        "ko": "아사카이간테쓰도우"
+      }
+    },
+    "OP_ABUKUMAKYUUKOU": {
+      "id": "OP_ABUKUMAKYUUKOU",
+      "name": "阿武隈急行",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "阿武隈急行",
+        "en": "Abukumakyuukou",
+        "zh-Hans": "阿武隈急行",
+        "zh-Hant": "阿武隈急行",
+        "ko": "아부쿠마큐우코우"
+      }
+    },
+    "OP_AICHIKANJOUTETSUDOU": {
+      "id": "OP_AICHIKANJOUTETSUDOU",
+      "name": "愛知環状鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "愛知環状鉄道",
+        "en": "Aichikanjoutetsudou",
+        "zh-Hans": "愛知環状铁道",
+        "zh-Hant": "愛知環状鐵道",
+        "ko": "아이치칸조우테쓰도우"
+      }
+    },
+    "OP_AICHIKOUSOKUKOUTSUU": {
+      "id": "OP_AICHIKOUSOKUKOUTSUU",
+      "name": "愛知高速交通",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "愛知高速交通",
+        "en": "Aichikousokukoutsuu",
+        "zh-Hans": "愛知高速交通",
+        "zh-Hant": "愛知高速交通",
+        "ko": "아이치코우소쿠코우쓰우"
+      }
+    },
+    "OP_AMBATERA": {
+      "id": "OP_AMBATERA",
+      "name": "鞍馬寺",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "鞍馬寺",
+        "en": "Ambatera",
+        "zh-Hans": "鞍马寺",
+        "zh-Hant": "鞍馬寺",
+        "ko": "안바테라"
+      }
+    },
+    "OP_ISETETSUDOU": {
+      "id": "OP_ISETETSUDOU",
+      "name": "伊勢鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "伊勢鉄道",
+        "en": "Isetetsudou",
+        "zh-Hans": "伊勢铁道",
+        "zh-Hant": "伊勢鐵道",
+        "ko": "이세테쓰도우"
+      }
+    },
+    "OP_IZUKYUUKOU": {
+      "id": "OP_IZUKYUUKOU",
+      "name": "伊豆急行",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "伊豆急行",
+        "en": "Izukyuukou",
+        "zh-Hans": "伊豆急行",
+        "zh-Hant": "伊豆急行",
+        "ko": "이즈큐우코우"
+      }
+    },
+    "OP_JUKKOKUTOUGE": {
+      "id": "OP_JUKKOKUTOUGE",
+      "name": "十国峠",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "十国峠",
+        "en": "Jukkokutouge",
+        "zh-Hans": "十国峠",
+        "zh-Hant": "十國峠",
+        "ko": "줏코쿠토우게"
+      }
+    },
+    "OP_IZUHAKONETETSUDOU": {
+      "id": "OP_IZUHAKONETETSUDOU",
+      "name": "伊豆箱根鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "伊豆箱根鉄道",
+        "en": "Izuhakonetetsudou",
+        "zh-Hans": "伊豆箱根铁道",
+        "zh-Hant": "伊豆箱根鐵道",
+        "ko": "이즈하코네테쓰도우"
+      }
+    },
+    "OP_IYOTETSUDOU": {
+      "id": "OP_IYOTETSUDOU",
+      "name": "伊予鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "伊予鉄道",
+        "en": "Iyotetsudou",
+        "zh-Hans": "伊予铁道",
+        "zh-Hant": "伊予鐵道",
+        "ko": "이요테쓰도우"
+      }
+    },
+    "OP_IHARATETSUDOU": {
+      "id": "OP_IHARATETSUDOU",
+      "name": "井原鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "井原鉄道",
+        "en": "Iharatetsudou",
+        "zh-Hans": "井原铁道",
+        "zh-Hant": "井原鐵道",
+        "ko": "이하라테쓰도우"
+      }
+    },
+    "OP_ICHIHATADENSHA": {
+      "id": "OP_ICHIHATADENSHA",
+      "name": "一畑電車",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "一畑電車",
+        "en": "Ichihatadensha",
+        "zh-Hans": "一畑电车",
+        "zh-Hant": "一畑電車",
+        "ko": "이치하타덴샤"
+      }
+    },
+    "OP_EIZANDENTETSU": {
+      "id": "OP_EIZANDENTETSU",
+      "name": "叡山電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "叡山電鉄",
+        "en": "Eizandentetsu",
+        "zh-Hans": "叡山电铁",
+        "zh-Hant": "叡山電鐵",
+        "ko": "에이잔덴테쓰"
+      }
+    },
+    "OP_ENSHUUTETSUDOU": {
+      "id": "OP_ENSHUUTETSUDOU",
+      "name": "遠州鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "遠州鉄道",
+        "en": "Enshuutetsudou",
+        "zh-Hans": "遠州铁道",
+        "zh-Hant": "遠州鐵道",
+        "ko": "엔슈우테쓰도우"
+      }
+    },
+    "OP_OKAYAMADENKIKIDOU": {
+      "id": "OP_OKAYAMADENKIKIDOU",
+      "name": "岡山電気軌道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 8,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "岡山電気軌道",
+        "en": "Okayamadenkikidou",
+        "zh-Hans": "冈山电气軌道",
+        "zh-Hant": "岡山電氣軌道",
+        "ko": "오카야마덴키키도우"
+      }
+    },
+    "OP_AIZUTETSUDOU": {
+      "id": "OP_AIZUTETSUDOU",
+      "name": "会津鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "会津鉄道",
+        "en": "Aizutetsudou",
+        "zh-Hans": "会津铁道",
+        "zh-Hant": "会津鐵道",
+        "ko": "아이즈테쓰도우"
+      }
+    },
+    "OP_TAKEMINAMIDENSHA": {
+      "id": "OP_TAKEMINAMIDENSHA",
+      "name": "岳南電車",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "岳南電車",
+        "en": "Takeminamidensha",
+        "zh-Hans": "岳南电车",
+        "zh-Hant": "岳南電車",
+        "ko": "타케미나미덴샤"
+      }
+    },
+    "OP_AMAGITETSUDOU": {
+      "id": "OP_AMAGITETSUDOU",
+      "name": "甘木鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "甘木鉄道",
+        "en": "Amagitetsudou",
+        "zh-Hans": "甘木铁道",
+        "zh-Hant": "甘木鐵道",
+        "ko": "아마기테쓰도우"
+      }
+    },
+    "OP_KANTOUTETSUDOU": {
+      "id": "OP_KANTOUTETSUDOU",
+      "name": "関東鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "関東鉄道",
+        "en": "Kantoutetsudou",
+        "zh-Hans": "关东铁道",
+        "zh-Hant": "關東鐵道",
+        "ko": "칸토우테쓰도우"
+      }
+    },
+    "OP_KISHUUTETSUDOU": {
+      "id": "OP_KISHUUTETSUDOU",
+      "name": "紀州鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "紀州鉄道",
+        "en": "Kishuutetsudou",
+        "zh-Hans": "紀州铁道",
+        "zh-Hant": "紀州鐵道",
+        "ko": "키슈우테쓰도우"
+      }
+    },
+    "OP_NISHIKIGAWATETSUDOU": {
+      "id": "OP_NISHIKIGAWATETSUDOU",
+      "name": "錦川鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "錦川鉄道",
+        "en": "Nishikigawatetsudou",
+        "zh-Hans": "錦川铁道",
+        "zh-Hant": "錦川鐵道",
+        "ko": "니시키가와테쓰도우"
+      }
+    },
+    "OP_YOKKAICHIASUNAROUTETSUDOU": {
+      "id": "OP_YOKKAICHIASUNAROUTETSUDOU",
+      "name": "四日市あすなろう鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "四日市あすなろう鉄道",
+        "en": "Yokkaichiasunaroutetsudou",
+        "zh-Hans": "四日市あすなろう铁道",
+        "zh-Hant": "四日市あすなろう鐵道",
+        "ko": "욧카이치아스나로우테쓰도우"
+      }
+    },
+    "OP_OUMITETSUDOU": {
+      "id": "OP_OUMITETSUDOU",
+      "name": "近江鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "近江鉄道",
+        "en": "Oumitetsudou",
+        "zh-Hans": "近江铁道",
+        "zh-Hant": "近江鐵道",
+        "ko": "오우미테쓰도우"
+      }
+    },
+    "OP_KUMAMOTOSHI": {
+      "id": "OP_KUMAMOTOSHI",
+      "name": "熊本市",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 8,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "熊本市",
+        "en": "Kumamotoshi",
+        "zh-Hans": "熊本市",
+        "zh-Hant": "熊本市",
+        "ko": "쿠마모토시"
+      }
+    },
+    "OP_KUMAMOTODENKITETSUDOU": {
+      "id": "OP_KUMAMOTODENKITETSUDOU",
+      "name": "熊本電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "熊本電気鉄道",
+        "en": "Kumamotodenkitetsudou",
+        "zh-Hans": "熊本电气铁道",
+        "zh-Hant": "熊本電氣鐵道",
+        "ko": "쿠마모토덴키테쓰도우"
+      }
+    },
+    "OP_ONTAKETOZANTETSUDOU": {
+      "id": "OP_ONTAKETOZANTETSUDOU",
+      "name": "御岳登山鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "御岳登山鉄道",
+        "en": "Ontaketozantetsudou",
+        "zh-Hans": "御岳登山铁道",
+        "zh-Hant": "御岳登山鐵道",
+        "ko": "온타케토잔테쓰도우"
+      }
+    },
+    "OP_TAKAMATSUKOTOHIRADENKITETSUDOU": {
+      "id": "OP_TAKAMATSUKOTOHIRADENKITETSUDOU",
+      "name": "高松琴平電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "高松琴平電気鉄道",
+        "en": "Takamatsukotohiradenkitetsudou",
+        "zh-Hans": "高松琴平电气铁道",
+        "zh-Hant": "高松琴平電氣鐵道",
+        "ko": "타카마쓰코토히라덴키테쓰도우"
+      }
+    },
+    "OP_TAKAOTOZANDENTETSU": {
+      "id": "OP_TAKAOTOZANDENTETSU",
+      "name": "高尾登山電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "高尾登山電鉄",
+        "en": "Takaotozandentetsu",
+        "zh-Hans": "高尾登山电铁",
+        "zh-Hant": "高尾登山電鐵",
+        "ko": "타카오토잔덴테쓰"
+      }
+    },
+    "OP_KUROBEKYOUKOKUTETSUDOU": {
+      "id": "OP_KUROBEKYOUKOKUTETSUDOU",
+      "name": "黒部峡谷鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "黒部峡谷鉄道",
+        "en": "Kurobekyoukokutetsudou",
+        "zh-Hans": "黑部峡谷铁道",
+        "zh-Hant": "黒部峡谷鐵道",
+        "ko": "쿠로베쿄우코쿠테쓰도우"
+      }
+    },
+    "OP_SAGANOKANKOUTETSUDOU": {
+      "id": "OP_SAGANOKANKOUTETSUDOU",
+      "name": "嵯峨野観光鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "嵯峨野観光鉄道",
+        "en": "Saganokankoutetsudou",
+        "zh-Hans": "嵯峨野观光铁道",
+        "zh-Hant": "嵯峨野觀光鐵道",
+        "ko": "사가노칸코우테쓰도우"
+      }
+    },
+    "OP_BANSAKAIDENKIKIDOU": {
+      "id": "OP_BANSAKAIDENKIKIDOU",
+      "name": "阪堺電気軌道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 8,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "阪堺電気軌道",
+        "en": "Bansakaidenkikidou",
+        "zh-Hans": "阪堺电气軌道",
+        "zh-Hant": "阪堺電氣軌道",
+        "ko": "반사카이덴키키도우"
+      }
+    },
+    "OP_IPPANSHADANHOUJINSAPPOROSHIKOUTSUUJI": {
+      "id": "OP_IPPANSHADANHOUJINSAPPOROSHIKOUTSUUJI",
+      "name": "札幌市交通事業振興公社",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 8,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "札幌市交通事業振興公社",
+        "en": "Ippanshadanhoujinsapporoshikoutsuujigyoushinkoukousha",
+        "zh-Hans": "札幌市交通事業振興公社",
+        "zh-Hant": "札幌市交通事業振興公社",
+        "ko": "잇판샤단호우진삿포로시코우쓰우지교우신코우코우샤"
+      }
+    },
+    "OP_SAN": {
+      "id": "OP_SAN",
+      "name": "三岐鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "三岐鉄道",
+        "en": "San",
+        "zh-Hans": "三岐铁道",
+        "zh-Hant": "三岐鐵道",
+        "ko": "산"
+      }
+    },
+    "OP_SANRIKUTETSUDOU": {
+      "id": "OP_SANRIKUTETSUDOU",
+      "name": "三陸鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "三陸鉄道",
+        "en": "Sanrikutetsudou",
+        "zh-Hans": "三陆铁道",
+        "zh-Hant": "三陸鐵道",
+        "ko": "산리쿠테쓰도우"
+      }
+    },
+    "OP_YAMAGATATETSUDOU": {
+      "id": "OP_YAMAGATATETSUDOU",
+      "name": "山形鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "山形鉄道",
+        "en": "Yamagatatetsudou",
+        "zh-Hans": "山形铁道",
+        "zh-Hant": "山形鐵道",
+        "ko": "야마가타테쓰도우"
+      }
+    },
+    "OP_SANYOUDENKITETSUDOU": {
+      "id": "OP_SANYOUDENKITETSUDOU",
+      "name": "山陽電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "山陽電気鉄道",
+        "en": "Sanyoudenkitetsudou",
+        "zh-Hans": "山阳电气铁道",
+        "zh-Hant": "山陽電氣鐵道",
+        "ko": "산요우덴키테쓰도우"
+      }
+    },
+    "OP_SHIKOKUKEBURU": {
+      "id": "OP_SHIKOKUKEBURU",
+      "name": "四国ケーブル",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "四国ケーブル",
+        "en": "Shikokukeburu",
+        "zh-Hans": "四国ケーブル",
+        "zh-Hant": "四國ケーブル",
+        "ko": "시코쿠케부루"
+      }
+    },
+    "JR_SHIKOKU": {
+      "id": "JR_SHIKOKU",
+      "name": "JR四国",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0ea5e9",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 190,
+          "ticket": 190
+        },
+        {
+          "maxKm": 6,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 10,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 15,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 20,
+          "ic": 410,
+          "ticket": 410
+        },
+        {
+          "maxKm": 25,
+          "ic": 510,
+          "ticket": 510
+        },
+        {
+          "maxKm": 30,
+          "ic": 610,
+          "ticket": 610
+        },
+        {
+          "maxKm": 40,
+          "ic": 800,
+          "ticket": 800
+        },
+        {
+          "maxKm": 50,
+          "ic": 1010,
+          "ticket": 1010
+        },
+        {
+          "maxKm": 60,
+          "ic": 1200,
+          "ticket": 1200
+        },
+        {
+          "maxKm": 80,
+          "ic": 1580,
+          "ticket": 1580
+        },
+        {
+          "maxKm": 100,
+          "ic": 1960,
+          "ticket": 1960
+        },
+        {
+          "maxKm": 140,
+          "ic": 2660,
+          "ticket": 2660
+        },
+        {
+          "maxKm": 200,
+          "ic": 3850,
+          "ticket": 3850
+        },
+        {
+          "maxKm": 300,
+          "ic": 5720,
+          "ticket": 5720
+        }
+      ],
+      "names": {
+        "ja": "JR四国",
+        "en": "JR Shikoku",
+        "zh-Hans": "JR四国",
+        "zh-Hant": "JR四國",
+        "ko": "JR 시코쿠"
+      }
+    },
+    "OP_KASHIMARINKAITETSUDOU": {
+      "id": "OP_KASHIMARINKAITETSUDOU",
+      "name": "鹿島臨海鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "鹿島臨海鉄道",
+        "en": "Kashimarinkaitetsudou",
+        "zh-Hans": "鹿岛臨海铁道",
+        "zh-Hant": "鹿島臨海鐵道",
+        "ko": "카시마린카이테쓰도우"
+      }
+    },
+    "OP_WAKASATETSUDOU": {
+      "id": "OP_WAKASATETSUDOU",
+      "name": "若桜鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "若桜鉄道",
+        "en": "Wakasatetsudou",
+        "zh-Hans": "若樱铁道",
+        "zh-Hant": "若櫻鐵道",
+        "ko": "와카사테쓰도우"
+      }
+    },
+    "OP_AKITANAIRIKUJUUKANTETSUDOU": {
+      "id": "OP_AKITANAIRIKUJUUKANTETSUDOU",
+      "name": "秋田内陸縦貫鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "秋田内陸縦貫鉄道",
+        "en": "Akitanairikujuukantetsudou",
+        "zh-Hans": "秋田内陆縦貫铁道",
+        "zh-Hant": "秋田内陸縦貫鐵道",
+        "ko": "아키타나이리쿠주우칸테쓰도우"
+      }
+    },
+    "OP_KOMINATOTETSUDOU": {
+      "id": "OP_KOMINATOTETSUDOU",
+      "name": "小湊鐵道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "小湊鐵道",
+        "en": "Kominatotetsudou",
+        "zh-Hans": "小湊铁道",
+        "zh-Hant": "小湊鐵道",
+        "ko": "코미나토테쓰도우"
+      }
+    },
+    "OP_MATSUURATETSUDOU": {
+      "id": "OP_MATSUURATETSUDOU",
+      "name": "松浦鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "松浦鉄道",
+        "en": "Matsuuratetsudou",
+        "zh-Hans": "松浦铁道",
+        "zh-Hant": "松浦鐵道",
+        "ko": "마쓰우라테쓰도우"
+      }
+    },
+    "OP_UESHINDENTETSU": {
+      "id": "OP_UESHINDENTETSU",
+      "name": "上信電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "上信電鉄",
+        "en": "Ueshindentetsu",
+        "zh-Hans": "上信电铁",
+        "zh-Hant": "上信電鐵",
+        "ko": "우에신덴테쓰"
+      }
+    },
+    "OP_UEDADENTETSU": {
+      "id": "OP_UEDADENTETSU",
+      "name": "上田電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "上田電鉄",
+        "en": "Uedadentetsu",
+        "zh-Hans": "上田电铁",
+        "zh-Hant": "上田電鐵",
+        "ko": "우에다덴테쓰"
+      }
+    },
+    "OP_UEKEDENKITETSUDOU": {
+      "id": "OP_UEKEDENKITETSUDOU",
+      "name": "上毛電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "上毛電気鉄道",
+        "en": "Uekedenkitetsudou",
+        "zh-Hans": "上毛电气铁道",
+        "zh-Hant": "上毛電氣鐵道",
+        "ko": "우에케덴키테쓰도우"
+      }
+    },
+    "OP_SHIGARAKITAKAHARATETSUDOU": {
+      "id": "OP_SHIGARAKITAKAHARATETSUDOU",
+      "name": "信楽高原鐵道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "信楽高原鐵道",
+        "en": "Shigarakitakaharatetsudou",
+        "zh-Hans": "信乐高原铁道",
+        "zh-Hant": "信樂高原鐵道",
+        "ko": "시가라키타카하라테쓰도우"
+      }
+    },
+    "OP_MOOKATETSUDOU": {
+      "id": "OP_MOOKATETSUDOU",
+      "name": "真岡鐵道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "真岡鐵道",
+        "en": "Mookatetsudou",
+        "zh-Hans": "真冈铁道",
+        "zh-Hant": "真岡鐵道",
+        "ko": "모오카테쓰도우"
+      }
+    },
+    "OP_KOUBEMIRAITOSHIKIKOU": {
+      "id": "OP_KOUBEMIRAITOSHIKIKOU",
+      "name": "こうべ未来都市機構",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "こうべ未来都市機構",
+        "en": "Koubemiraitoshikikou",
+        "zh-Hans": "こうべ未来都市機構",
+        "zh-Hant": "こうべ未来都市機構",
+        "ko": "코우베미라이토시키코우"
+      }
+    },
+    "OP_MIZUMATETSUDOU": {
+      "id": "OP_MIZUMATETSUDOU",
+      "name": "水間鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "水間鉄道",
+        "en": "Mizumatetsudou",
+        "zh-Hans": "水间铁道",
+        "zh-Hant": "水間鐵道",
+        "ko": "미즈마테쓰도우"
+      }
+    },
+    "OP_MIZUSHIMARINKAITETSUDOU": {
+      "id": "OP_MIZUSHIMARINKAITETSUDOU",
+      "name": "水島臨海鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "水島臨海鉄道",
+        "en": "Mizushimarinkaitetsudou",
+        "zh-Hans": "水岛臨海铁道",
+        "zh-Hant": "水島臨海鐵道",
+        "ko": "미즈시마린카이테쓰도우"
+      }
+    },
+    "NISHITETSU": {
+      "id": "NISHITETSU",
+      "name": "西日本鉄道（西鉄）",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0284c7",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 170,
+          "ticket": 170
+        },
+        {
+          "maxKm": 6,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 10,
+          "ic": 260,
+          "ticket": 260
+        },
+        {
+          "maxKm": 15,
+          "ic": 310,
+          "ticket": 310
+        },
+        {
+          "maxKm": 22,
+          "ic": 380,
+          "ticket": 380
+        },
+        {
+          "maxKm": 30,
+          "ic": 460,
+          "ticket": 460
+        },
+        {
+          "maxKm": 45,
+          "ic": 600,
+          "ticket": 600
+        },
+        {
+          "maxKm": 65,
+          "ic": 810,
+          "ticket": 810
+        },
+        {
+          "maxKm": 85,
+          "ic": 1050,
+          "ticket": 1050
+        }
+      ],
+      "names": {
+        "ja": "西鉄",
+        "en": "Nishitetsu",
+        "zh-Hans": "西铁",
+        "zh-Hant": "西鐵",
+        "ko": "니시테쓰"
+      }
+    },
+    "OP_ECHIGOTOKIMEKITETSUDOU": {
+      "id": "OP_ECHIGOTOKIMEKITETSUDOU",
+      "name": "えちごトキめき鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "えちごトキめき鉄道",
+        "en": "Echigotokimekitetsudou",
+        "zh-Hans": "えちごトキめき铁道",
+        "zh-Hant": "えちごトキめき鐵道",
+        "ko": "에치고토키메키테쓰도우"
+      }
+    },
+    "OP_HAPIRAINFUKUI": {
+      "id": "OP_HAPIRAINFUKUI",
+      "name": "ハピラインふくい",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "ハピラインふくい",
+        "en": "Hapirainfukui",
+        "zh-Hans": "ハピラインふくい",
+        "zh-Hant": "ハピラインふくい",
+        "ko": "하피라인후쿠이"
+      }
+    },
+    "OP_AOIMORITETSUDOU": {
+      "id": "OP_AOIMORITETSUDOU",
+      "name": "青い森鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "青い森鉄道",
+        "en": "Aoimoritetsudou",
+        "zh-Hans": "青い森铁道",
+        "zh-Hant": "青い森鐵道",
+        "ko": "아오이모리테쓰도우"
+      }
+    },
+    "SENDAI_SUBWAY": {
+      "id": "SENDAI_SUBWAY",
+      "name": "仙台市地下鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0f766e",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 210,
+          "ticket": 210
+        },
+        {
+          "maxKm": 6,
+          "ic": 250,
+          "ticket": 250
+        },
+        {
+          "maxKm": 9,
+          "ic": 300,
+          "ticket": 300
+        },
+        {
+          "maxKm": 13,
+          "ic": 340,
+          "ticket": 340
+        },
+        {
+          "maxKm": 18,
+          "ic": 370,
+          "ticket": 370
+        }
+      ],
+      "names": {
+        "ja": "仙台市地下鉄",
+        "en": "Sendai Subway",
+        "zh-Hans": "仙台市地铁",
+        "zh-Hant": "仙台市地鐵",
+        "ko": "센다이시 지하철"
+      }
+    },
+    "OP_OOIGAWATETSUDOU": {
+      "id": "OP_OOIGAWATETSUDOU",
+      "name": "大井川鐵道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "大井川鐵道",
+        "en": "Ooigawatetsudou",
+        "zh-Hans": "大井川铁道",
+        "zh-Hant": "大井川鐵道",
+        "ko": "오오이가와테쓰도우"
+      }
+    },
+    "OP_OOYAMAKANKOUDENTETSU": {
+      "id": "OP_OOYAMAKANKOUDENTETSU",
+      "name": "大山観光電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "大山観光電鉄",
+        "en": "Ooyamakankoudentetsu",
+        "zh-Hans": "大山观光电铁",
+        "zh-Hant": "大山觀光電鐵",
+        "ko": "오오야마칸코우덴테쓰"
+      }
+    },
+    "OP_TARUMITETSUDOU": {
+      "id": "OP_TARUMITETSUDOU",
+      "name": "樽見鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "樽見鉄道",
+        "en": "Tarumitetsudou",
+        "zh-Hans": "樽见铁道",
+        "zh-Hant": "樽見鐵道",
+        "ko": "타루미테쓰도우"
+      }
+    },
+    "OP_TANGOKAIRIKUKOUTSUU": {
+      "id": "OP_TANGOKAIRIKUKOUTSUU",
+      "name": "丹後海陸交通",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "丹後海陸交通",
+        "en": "Tangokairikukoutsuu",
+        "zh-Hans": "丹後海陆交通",
+        "zh-Hant": "丹後海陸交通",
+        "ko": "탄고카이리쿠코우쓰우"
+      }
+    },
+    "OP_CHIZUKYUUKOU": {
+      "id": "OP_CHIZUKYUUKOU",
+      "name": "智頭急行",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "智頭急行",
+        "en": "Chizukyuukou",
+        "zh-Hans": "智头急行",
+        "zh-Hant": "智頭急行",
+        "ko": "치즈큐우코우"
+      }
+    },
+    "OP_TSUKUBAKANKOUTETSUDOU": {
+      "id": "OP_TSUKUBAKANKOUTETSUDOU",
+      "name": "筑波観光鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "筑波観光鉄道",
+        "en": "Tsukubakankoutetsudou",
+        "zh-Hans": "筑波观光铁道",
+        "zh-Hant": "筑波觀光鐵道",
+        "ko": "쓰쿠바칸코우테쓰도우"
+      }
+    },
+    "OP_CHIKUHOUDENKITETSUDOU": {
+      "id": "OP_CHIKUHOUDENKITETSUDOU",
+      "name": "筑豊電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "筑豊電気鉄道",
+        "en": "Chikuhoudenkitetsudou",
+        "zh-Hans": "筑丰电气铁道",
+        "zh-Hant": "筑豐電氣鐵道",
+        "ko": "치쿠호우덴키테쓰도우"
+      }
+    },
+    "OP_CHICHIBUTETSUDOU": {
+      "id": "OP_CHICHIBUTETSUDOU",
+      "name": "秩父鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "秩父鉄道",
+        "en": "Chichibutetsudou",
+        "zh-Hans": "秩父铁道",
+        "zh-Hant": "秩父鐵道",
+        "ko": "치치부테쓰도우"
+      }
+    },
+    "OP_CHOUSHIDENKITETSUDOU": {
+      "id": "OP_CHOUSHIDENKITETSUDOU",
+      "name": "銚子電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "銚子電気鉄道",
+        "en": "Choushidenkitetsudou",
+        "zh-Hans": "銚子电气铁道",
+        "zh-Hant": "銚子電氣鐵道",
+        "ko": "초우시덴키테쓰도우"
+      }
+    },
+    "OP_NAGASAKIDENKIKIDOU": {
+      "id": "OP_NAGASAKIDENKIKIDOU",
+      "name": "長崎電気軌道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 8,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "長崎電気軌道",
+        "en": "Nagasakidenkikidou",
+        "zh-Hans": "长崎电气軌道",
+        "zh-Hant": "長崎電氣軌道",
+        "ko": "나가사키덴키키도우"
+      }
+    },
+    "OP_NAGANODENTETSU": {
+      "id": "OP_NAGANODENTETSU",
+      "name": "長野電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "長野電鉄",
+        "en": "Naganodentetsu",
+        "zh-Hans": "长野电铁",
+        "zh-Hant": "長野電鐵",
+        "ko": "나가노덴테쓰"
+      }
+    },
+    "OP_NAGARAGAWATETSUDOU": {
+      "id": "OP_NAGARAGAWATETSUDOU",
+      "name": "長良川鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "長良川鉄道",
+        "en": "Nagaragawatetsudou",
+        "zh-Hans": "长良川铁道",
+        "zh-Hant": "長良川鐵道",
+        "ko": "나가라가와테쓰도우"
+      }
+    },
+    "OP_TSUGARUTETSUDOU": {
+      "id": "OP_TSUGARUTETSUDOU",
+      "name": "津軽鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "津軽鉄道",
+        "en": "Tsugarutetsudou",
+        "zh-Hans": "津軽铁道",
+        "zh-Hant": "津軽鐵道",
+        "ko": "쓰가루테쓰도우"
+      }
+    },
+    "OP_TENRYUUHAMANAKOTETSUDOU": {
+      "id": "OP_TENRYUUHAMANAKOTETSUDOU",
+      "name": "天竜浜名湖鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "天竜浜名湖鉄道",
+        "en": "Tenryuuhamanakotetsudou",
+        "zh-Hans": "天龙滨名湖铁道",
+        "zh-Hant": "天龍濱名湖鐵道",
+        "ko": "텐류우하마나코테쓰도우"
+      }
+    },
+    "OP_TOSAKUROSHIOTETSUDOU": {
+      "id": "OP_TOSAKUROSHIOTETSUDOU",
+      "name": "土佐くろしお鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "土佐くろしお鉄道",
+        "en": "Tosakuroshiotetsudou",
+        "zh-Hans": "土佐くろしお铁道",
+        "zh-Hant": "土佐くろしお鐵道",
+        "ko": "토사쿠로시오테쓰도우"
+      }
+    },
+    "OP_TOSADENKOUTSUU": {
+      "id": "OP_TOSADENKOUTSUU",
+      "name": "とさでん交通",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 8,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "とさでん交通",
+        "en": "Tosadenkoutsuu",
+        "zh-Hans": "とさでん交通",
+        "zh-Hant": "とさでん交通",
+        "ko": "토사덴코우쓰우"
+      }
+    },
+    "OP_MINAMIASOTETSUDOU": {
+      "id": "OP_MINAMIASOTETSUDOU",
+      "name": "南阿蘇鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "南阿蘇鉄道",
+        "en": "Minamiasotetsudou",
+        "zh-Hans": "南阿蘇铁道",
+        "zh-Hant": "南阿蘇鐵道",
+        "ko": "미나미아소테쓰도우"
+      }
+    },
+    "OP_NOSEDENTETSU": {
+      "id": "OP_NOSEDENTETSU",
+      "name": "能勢電鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "能勢電鉄",
+        "en": "Nosedentetsu",
+        "zh-Hans": "能勢电铁",
+        "zh-Hant": "能勢電鐵",
+        "ko": "노세덴테쓰"
+      }
+    },
+    "OP_HAKODATESHI": {
+      "id": "OP_HAKODATESHI",
+      "name": "函館市",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 8,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "函館市",
+        "en": "Hakodateshi",
+        "zh-Hans": "函馆市",
+        "zh-Hant": "函館市",
+        "ko": "하코다테시"
+      }
+    },
+    "OP_SARAKURATOZANTETSUDOU": {
+      "id": "OP_SARAKURATOZANTETSUDOU",
+      "name": "皿倉登山鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "皿倉登山鉄道",
+        "en": "Sarakuratozantetsudou",
+        "zh-Hans": "皿倉登山铁道",
+        "zh-Hant": "皿倉登山鐵道",
+        "ko": "사라쿠라토잔테쓰도우"
+      }
+    },
+    "OP_HIEIZANTETSUDOU": {
+      "id": "OP_HIEIZANTETSUDOU",
+      "name": "比叡山鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "比叡山鉄道",
+        "en": "Hieizantetsudou",
+        "zh-Hans": "比叡山铁道",
+        "zh-Hant": "比叡山鐵道",
+        "ko": "히에이잔테쓰도우"
+      }
+    },
+    "OP_KOEORENJITETSUDOU": {
+      "id": "OP_KOEORENJITETSUDOU",
+      "name": "肥薩おれんじ鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "肥薩おれんじ鉄道",
+        "en": "Koeorenjitetsudou",
+        "zh-Hans": "肥薩おれんじ铁道",
+        "zh-Hant": "肥薩おれんじ鐵道",
+        "ko": "코에오렌지테쓰도우"
+      }
+    },
+    "OP_FUJISANROKUDENKITETSUDOU": {
+      "id": "OP_FUJISANROKUDENKITETSUDOU",
+      "name": "富士山麓電気鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "富士山麓電気鉄道",
+        "en": "Fujisanrokudenkitetsudou",
+        "zh-Hans": "富士山麓电气铁道",
+        "zh-Hant": "富士山麓電氣鐵道",
+        "ko": "후지산로쿠덴키테쓰도우"
+      }
+    },
+    "OP_FUKUITETSUDOU": {
+      "id": "OP_FUKUITETSUDOU",
+      "name": "福井鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "福井鉄道",
+        "en": "Fukuitetsudou",
+        "zh-Hans": "福井铁道",
+        "zh-Hant": "福井鐵道",
+        "ko": "후쿠이테쓰도우"
+      }
+    },
+    "FUKUOKA_SUBWAY": {
+      "id": "FUKUOKA_SUBWAY",
+      "name": "福岡市地下鉄",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0284c7",
+      "fareAccuracy": "exact",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 210,
+          "ticket": 210
+        },
+        {
+          "maxKm": 7,
+          "ic": 260,
+          "ticket": 260
+        },
+        {
+          "maxKm": 11,
+          "ic": 300,
+          "ticket": 300
+        },
+        {
+          "maxKm": 15,
+          "ic": 340,
+          "ticket": 340
+        },
+        {
+          "maxKm": 20,
+          "ic": 380,
+          "ticket": 380
+        }
+      ],
+      "names": {
+        "ja": "福岡市地下鉄",
+        "en": "Fukuoka City Subway",
+        "zh-Hans": "福冈市地铁",
+        "zh-Hant": "福岡市地鐵",
+        "ko": "후쿠오카시 지하철"
+      }
+    },
+    "OP_HEISEICHIKUHOUTETSUDOU": {
+      "id": "OP_HEISEICHIKUHOUTETSUDOU",
+      "name": "平成筑豊鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "平成筑豊鉄道",
+        "en": "Heiseichikuhoutetsudou",
+        "zh-Hans": "平成筑丰铁道",
+        "zh-Hant": "平成筑豐鐵道",
+        "ko": "헤이세이치쿠호우테쓰도우"
+      }
+    },
+    "OP_HOKUETSUKYUUKOU": {
+      "id": "OP_HOKUETSUKYUUKOU",
+      "name": "北越急行",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "北越急行",
+        "en": "Hokuetsukyuukou",
+        "zh-Hans": "北越急行",
+        "zh-Hant": "北越急行",
+        "ko": "호쿠에쓰큐우코우"
+      }
+    },
+    "OP_MICHIMINAMIISARIBITETSUDOU": {
+      "id": "OP_MICHIMINAMIISARIBITETSUDOU",
+      "name": "道南いさりび鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "道南いさりび鉄道",
+        "en": "Michiminamiisaribitetsudou",
+        "zh-Hans": "道南いさりび铁道",
+        "zh-Hant": "道南いさりび鐵道",
+        "ko": "미치미나미이사리비테쓰도우"
+      }
+    },
+    "OP_WILLERTRAINS": {
+      "id": "OP_WILLERTRAINS",
+      "name": "WILLER TRAINS",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "WILLER TRAINS",
+        "en": "WILLER TRAINS",
+        "zh-Hans": "WILLER TRAINS",
+        "zh-Hant": "WILLER TRAINS",
+        "ko": "WILLERTRAINS"
+      }
+    },
+    "OP_HOUJOUTETSUDOU": {
+      "id": "OP_HOUJOUTETSUDOU",
+      "name": "北条鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "北条鉄道",
+        "en": "Houjoutetsudou",
+        "zh-Hans": "北条铁道",
+        "zh-Hant": "北条鐵道",
+        "ko": "호우조우테쓰도우"
+      }
+    },
+    "OP_MANYOUSEN": {
+      "id": "OP_MANYOUSEN",
+      "name": "万葉線",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 8,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "万葉線",
+        "en": "Manyousen",
+        "zh-Hans": "万叶线",
+        "zh-Hant": "万葉線",
+        "ko": "만요우센"
+      }
+    },
+    "OP_NAGOYARINKAIKOUSOKUTETSUDOU": {
+      "id": "OP_NAGOYARINKAIKOUSOKUTETSUDOU",
+      "name": "名古屋臨海高速鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "名古屋臨海高速鉄道",
+        "en": "Nagoyarinkaikousokutetsudou",
+        "zh-Hans": "名古屋臨海高速铁道",
+        "zh-Hant": "名古屋臨海高速鐵道",
+        "ko": "나고야린카이코우소쿠테쓰도우"
+      }
+    },
+    "OP_NOIWATETSUDOU": {
+      "id": "OP_NOIWATETSUDOU",
+      "name": "野岩鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "野岩鉄道",
+        "en": "Noiwatetsudou",
+        "zh-Hans": "野岩铁道",
+        "zh-Hant": "野岩鐵道",
+        "ko": "노이와테쓰도우"
+      }
+    },
+    "OP_TATEYAMAKUROBEKANKOU": {
+      "id": "OP_TATEYAMAKUROBEKANKOU",
+      "name": "立山黒部貫光",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "立山黒部貫光",
+        "en": "Tateyamakurobekankou",
+        "zh-Hans": "立山黑部貫光",
+        "zh-Hant": "立山黒部貫光",
+        "ko": "타테야마쿠로베칸코우"
+      }
+    },
+    "OP_KOUBEROKKOUTETSUDOU": {
+      "id": "OP_KOUBEROKKOUTETSUDOU",
+      "name": "神戸六甲鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "神戸六甲鉄道",
+        "en": "Kouberokkoutetsudou",
+        "zh-Hans": "神戸六甲铁道",
+        "zh-Hant": "神戸六甲鐵道",
+        "ko": "코우베롯코우테쓰도우"
+      }
+    },
+    "OP_WAKAYAMADENTETSU": {
+      "id": "OP_WAKAYAMADENTETSU",
+      "name": "和歌山電鐵",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "和歌山電鐵",
+        "en": "Wakayamadentetsu",
+        "zh-Hans": "和歌山电铁",
+        "zh-Hant": "和歌山電鐵",
+        "ko": "와카야마덴테쓰"
+      }
+    },
+    "OP_SENDAIKUUKOUTETSUDOU": {
+      "id": "OP_SENDAIKUUKOUTETSUDOU",
+      "name": "仙台空港鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "仙台空港鉄道",
+        "en": "Sendaikuukoutetsudou",
+        "zh-Hans": "仙台空港铁道",
+        "zh-Hant": "仙台空港鐵道",
+        "ko": "센다이쿠우코우테쓰도우"
+      }
+    },
+    "OP_HITACHINAKAKAIHINTETSUDOU": {
+      "id": "OP_HITACHINAKAKAIHINTETSUDOU",
+      "name": "ひたちなか海浜鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "ひたちなか海浜鉄道",
+        "en": "Hitachinakakaihintetsudou",
+        "zh-Hans": "ひたちなか海滨铁道",
+        "zh-Hant": "ひたちなか海濱鐵道",
+        "ko": "히타치나카카이힌테쓰도우"
+      }
+    },
+    "OP_YOUROUTETSUDOU": {
+      "id": "OP_YOUROUTETSUDOU",
+      "name": "養老鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#475569",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "養老鉄道",
+        "en": "Youroutetsudou",
+        "zh-Hans": "养老铁道",
+        "zh-Hant": "養老鐵道",
+        "ko": "요우로우테쓰도우"
+      }
+    },
+    "OP_RAKUTENCHI": {
+      "id": "OP_RAKUTENCHI",
+      "name": "ラクテンチ",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "ラクテンチ",
+        "en": "Rakutenchi",
+        "zh-Hans": "ラクテンチ",
+        "zh-Hant": "ラクテンチ",
+        "ko": "라쿠텐치"
+      }
+    },
+    "OP_IGATETSUDOU": {
+      "id": "OP_IGATETSUDOU",
+      "name": "伊賀鉄道",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0369a1",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 6,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 10,
+          "ic": 290,
+          "ticket": 290
+        },
+        {
+          "maxKm": 15,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 20,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 30,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 45,
+          "ic": 790,
+          "ticket": 790
+        },
+        {
+          "maxKm": 65,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 90,
+          "ic": 1420,
+          "ticket": 1420
+        },
+        {
+          "maxKm": 130,
+          "ic": 1880,
+          "ticket": 1880
+        }
+      ],
+      "names": {
+        "ja": "伊賀鉄道",
+        "en": "Igatetsudou",
+        "zh-Hans": "伊贺铁道",
+        "zh-Hant": "伊賀鐵道",
+        "ko": "이가테쓰도우"
+      }
+    },
+    "OP_IPPANZAIDANHOUJINSEIKANTONNERUKINENK": {
+      "id": "OP_IPPANZAIDANHOUJINSEIKANTONNERUKINENK",
+      "name": "青函トンネル記念館",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#7c3aed",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 2,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 6,
+          "ic": 800,
+          "ticket": 800
+        }
+      ],
+      "names": {
+        "ja": "青函トンネル記念館",
+        "en": "Ippanzaidanhoujinseikantonnerukinenkan",
+        "zh-Hans": "青函トンネル記念馆",
+        "zh-Hant": "青函トンネル記念館",
+        "ko": "잇판자이단호우진세이칸톤네루키넨칸"
+      }
+    },
+    "OP_UTSUNOMIYARAITORERU": {
+      "id": "OP_UTSUNOMIYARAITORERU",
+      "name": "宇都宮ライトレール",
+      "isFreeWithToeiPass": false,
+      "badgeColor": "#0d9488",
+      "fareAccuracy": "estimated",
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 8,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 20,
+          "ic": 270,
+          "ticket": 270
+        }
+      ],
+      "names": {
+        "ja": "宇都宮ライトレール",
+        "en": "Utsunomiyaraitoreru",
+        "zh-Hans": "宇都宫ライトレール",
+        "zh-Hant": "宇都宮ライトレール",
+        "ko": "우쓰노미야라이토레루"
       }
     }
   }

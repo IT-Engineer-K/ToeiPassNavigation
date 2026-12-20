@@ -3,10 +3,14 @@
  */
 
 const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
 const {
   DISCLAIMER_JA,
   STATUS_TTL_MS,
   VOTE_COOLDOWN_MS,
+  DELAY_VOTE_ALLOWED_LINE_IDS,
+  isLineSupported,
   sanitizeApiBaseUrl,
   createDelayVoteClient
 } = require("../delay-vote.js");
@@ -134,6 +138,22 @@ async function runTests() {
   // Same line allowed after 30 min cooldown
   const afterCooldown = await client.submitVote("TOEI_OEDO", "normal", t0 + VOTE_COOLDOWN_MS + 1000);
   assert.strictEqual(afterCooldown.ok, true);
+
+  // 5) 122 Kanto lines allowlist parity with workers/delay-vote/src/allowed-lines.js
+  assert.strictEqual(DELAY_VOTE_ALLOWED_LINE_IDS.size, 122);
+  assert.strictEqual(isLineSupported("TOEI_OEDO"), true);
+  assert.strictEqual(isLineSupported("JR_CENTRAL_TOUKAIDOUSHINKANSEN"), false);
+  assert.strictEqual(isLineSupported("TRANSFER_WALK_LINE"), false);
+
+  const workerAllowedSrc = fs.readFileSync(
+    path.join(__dirname, "..", "workers", "delay-vote", "src", "allowed-lines.js"),
+    "utf-8"
+  );
+  const workerIds = [...workerAllowedSrc.matchAll(/"([A-Z0-9_]+)"/g)].map((m) => m[1]);
+  assert.strictEqual(workerIds.length, 122);
+  for (const id of workerIds) {
+    assert.strictEqual(DELAY_VOTE_ALLOWED_LINE_IDS.has(id), true, `Missing in delay-vote.js: ${id}`);
+  }
 
   console.log("✅ delay-vote.js クライアントキャッシュ・クールダウン単体テスト PASS");
 }

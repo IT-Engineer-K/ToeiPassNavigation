@@ -23,12 +23,51 @@
   const accessibleTransferEl = document.getElementById("accessibleTransfer");
   const includeToeiBusEl = document.getElementById("includeToeiBus");
 
+  const rootScope = typeof globalThis !== "undefined" ? globalThis : window;
+  if (!rootScope.OPERATORS) rootScope.OPERATORS = {};
+  if (!rootScope.LINES) rootScope.LINES = {};
+  if (!Array.isArray(rootScope.STATIONS)) rootScope.STATIONS = [];
+  if (!Array.isArray(rootScope.EDGES)) rootScope.EDGES = [];
+
+  const DEFAULT_PRESET_QUERIES = [
+    { from: "musashi_koganei", to: "roppongi", label: "武蔵小金井 → 六本木" },
+    { from: "musashi_koganei", to: "higashi_ginza", label: "武蔵小金井 → 東銀座" },
+    { from: "musashi_koganei", to: "asakusa", label: "武蔵小金井 → 浅草" },
+    { from: "musashi_koganei", to: "otemachi", label: "武蔵小金井 → 大手町" },
+    { from: "musashi_koganei", to: "daiba", label: "武蔵小金井 → お台場" },
+    { from: "musashi_koganei", to: "haneda_airport", label: "武蔵小金井 → 羽田空港" }
+  ];
+
+  const INITIAL_STATION_LABELS = {
+    musashi_koganei: "武蔵小金井",
+    roppongi: "六本木"
+  };
+
   let selectedFromId = "musashi_koganei";
   let selectedToId = "roppongi";
   let timeMode = "departure";
   let currentRoutes = [];
   let currentOptions = null;
   let activeRouteIndex = 0;
+  let isDataReady = rootScope.STATIONS.length > 0 && rootScope.EDGES.length > 0;
+  let isDataLoading = false;
+  let stationByIdMap = new Map();
+
+  function rebuildStationIndex() {
+    const stations = Array.isArray(rootScope.STATIONS) ? rootScope.STATIONS : [];
+    const nextMap = new Map();
+    for (let i = 0; i < stations.length; i++) {
+      const st = stations[i];
+      if (st && st.id) {
+        nextMap.set(st.id, st);
+      }
+    }
+    stationByIdMap = nextMap;
+  }
+
+  function getPresetQueries() {
+    return Array.isArray(rootScope.PRESET_QUERIES) ? rootScope.PRESET_QUERIES : DEFAULT_PRESET_QUERIES;
+  }
 
   const historyManager = window.RouteHistoryManagerFactory
     ? window.RouteHistoryManagerFactory.createRouteHistoryManager({
@@ -52,12 +91,13 @@
   }
 
   function getStationById(id) {
-    return STATIONS.find((s) => s.id === id) || null;
+    return stationByIdMap.get(id) || null;
   }
 
   function getStationName(id) {
     const st = getStationById(id);
-    return st ? st.name : id;
+    if (st) return st.name;
+    return INITIAL_STATION_LABELS[id] || id;
   }
 
   function getStationBarrierFree(id) {
@@ -90,9 +130,10 @@
   }
 
   function filterStations(query) {
+    const stations = Array.isArray(rootScope.STATIONS) ? rootScope.STATIONS : [];
     const q = (query || "").trim().toLowerCase();
-    if (!q) return STATIONS;
-    return STATIONS.filter((st) =>
+    if (!q) return stations;
+    return stations.filter((st) =>
       st.name.toLowerCase().includes(q) ||
       (st.kana && st.kana.toLowerCase().includes(q)) ||
       (st.area && st.area.toLowerCase().includes(q))
@@ -104,8 +145,8 @@
     if (!typed) {
       return { ok: true, id: currentId };
     }
-    const exactExisting = STATIONS.find((s) => s.id === currentId && s.name === typed);
-    if (exactExisting) {
+    const exactExisting = getStationById(currentId);
+    if (exactExisting && exactExisting.name === typed) {
       return { ok: true, id: exactExisting.id };
     }
     const matches = filterStations(typed);
@@ -140,6 +181,13 @@
     }
 
     function renderList(query) {
+      if (!isDataReady) {
+        currentMatches = [];
+        focusedIdx = -1;
+        suggestEl.innerHTML = `<div class="suggest-item" style="color:var(--muted); cursor:default;">路線データを読み込み中です...</div>`;
+        suggestEl.classList.add("open");
+        return;
+      }
       currentMatches = filterStations(query);
       focusedIdx = -1;
       if (currentMatches.length === 0) {
@@ -188,17 +236,19 @@
     });
 
     inputEl.addEventListener("keydown", (e) => {
+      const visibleCount = Math.min(currentMatches.length, 60);
       if (e.key === "ArrowDown") {
         if (!suggestEl.classList.contains("open")) renderList(inputEl.value);
-        if (currentMatches.length > 0) {
+        const count = Math.min(currentMatches.length, 60);
+        if (count > 0) {
           e.preventDefault();
-          focusedIdx = (focusedIdx + 1) % currentMatches.length;
+          focusedIdx = (focusedIdx + 1) % count;
           updateFocusHighlight();
         }
       } else if (e.key === "ArrowUp") {
-        if (currentMatches.length > 0) {
+        if (visibleCount > 0) {
           e.preventDefault();
-          focusedIdx = focusedIdx <= 0 ? currentMatches.length - 1 : focusedIdx - 1;
+          focusedIdx = focusedIdx <= 0 ? visibleCount - 1 : focusedIdx - 1;
           updateFocusHighlight();
         }
       } else if (e.key === "Enter") {
@@ -217,6 +267,7 @@
       setTimeout(() => {
         suggestEl.classList.remove("open");
         focusedIdx = -1;
+        if (!isDataReady) return;
         const typed = inputEl.value.trim();
         if (!typed) {
           inputEl.value = getStationName(getSelectedId());
@@ -245,9 +296,10 @@
 
   function renderPresets() {
     presetContainer.textContent = "";
-    const items = historyManager
-      ? historyManager.buildQuickQueries(PRESET_QUERIES, getStationName)
-      : PRESET_QUERIES.map((p) => ({ ...p, isHistory: false }));
+    const presets = getPresetQueries();
+    const items = isDataReady && historyManager
+      ? historyManager.buildQuickQueries(presets, getStationName)
+      : presets.map((p) => ({ ...p, isHistory: false }));
 
     const hasHistory = items.some((item) => item.isHistory);
     if (clearHistoryBtn) {
@@ -302,7 +354,41 @@
     resultsContainer.appendChild(card);
   }
 
+  function showLoadingState() {
+    routeTabsContainer.textContent = "";
+    resultsContainer.innerHTML = `
+      <div class="route-card loading-card" role="status" aria-live="polite">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <div class="loading-title">全国路線データを読み込み中...</div>
+        <div class="loading-sub">初回のみデータの取得に数秒かかる場合があります</div>
+      </div>
+    `;
+  }
+
+  function showLoadErrorState() {
+    routeTabsContainer.textContent = "";
+    resultsContainer.innerHTML = `
+      <div class="route-card loading-card" role="alert">
+        <div class="loading-title">路線データの読み込みに失敗しました</div>
+        <div class="loading-sub">通信環境をご確認の上、再読み込みしてください</div>
+        <button type="button" id="retryLoadBtn" class="retry-load-btn">再読み込み</button>
+      </div>
+    `;
+    const retryBtn = document.getElementById("retryLoadBtn");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => loadTransitData());
+    }
+  }
+
   function runSearch(opts = {}) {
+    if (!isDataReady) {
+      if (!isDataLoading) {
+        loadTransitData();
+      } else {
+        showLoadingState();
+      }
+      return;
+    }
     const recordHistory = Boolean(opts.recordHistory);
     const fromCheck = resolveTypedStation(fromInput, selectedFromId);
     if (!fromCheck.ok) {
@@ -335,7 +421,58 @@
 
     renderRouteTabs();
     renderActiveRoute(currentOptions);
-    refreshDelayStatusAsync();
+    if (hasSupportedDelayLine(currentRoutes)) {
+      refreshDelayStatusAsync();
+    }
+  }
+
+  function hasSupportedDelayLine(routes) {
+    if (!window.DelayVoteManager || typeof DelayVoteManager.isLineSupported !== "function") {
+      return true;
+    }
+    for (const route of routes || []) {
+      for (const seg of route.segments || []) {
+        if (DelayVoteManager.isLineSupported(seg.lineId)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function getSegmentFareFlags(seg, options) {
+    const lineObj = rootScope.LINES ? rootScope.LINES[seg.lineId] : null;
+    const opObj = rootScope.OPERATORS ? rootScope.OPERATORS[seg.operatorId] : null;
+    const isToeiFree = Boolean(seg.isToeiFree && options && options.useToeiFreePass);
+    const isApproxFare = !isToeiFree && Boolean(opObj && opObj.fareAccuracy === "estimated");
+    const isShinkansen = Boolean(lineObj && (lineObj.isShinkansen || lineObj.requiresExpressSurcharge));
+    return { isApproxFare, isShinkansen };
+  }
+
+  function getRouteFareNotes(route, options) {
+    let hasApproxFare = false;
+    let hasShinkansen = false;
+    for (const seg of (route && route.segments) || []) {
+      const flags = getSegmentFareFlags(seg, options);
+      if (flags.isApproxFare) hasApproxFare = true;
+      if (flags.isShinkansen) hasShinkansen = true;
+    }
+    const notices = [];
+    if (hasApproxFare) {
+      notices.push("地方私鉄・第三セクター等の区間は、営業キロに基づく標準距離制の概算運賃を表示しています。実際の運賃とは異なる場合があります。");
+    }
+    if (hasShinkansen) {
+      notices.push("新幹線区間の表示金額は乗車券（運賃）のみです。特急料金（指定席・自由席等）は別途必要です。");
+    }
+    let headlineNote = "";
+    if (hasApproxFare && hasShinkansen) {
+      headlineNote = "概算運賃含む・新幹線特急料金別";
+    } else if (hasApproxFare) {
+      headlineNote = "概算運賃を含む目安です";
+    } else if (hasShinkansen) {
+      headlineNote = "乗車券のみ（新幹線特急料金別）";
+    }
+    return { hasApproxFare, hasShinkansen, headlineNote, notices };
   }
 
   function refreshDelayStatusAsync() {
@@ -356,6 +493,9 @@
       return "";
     }
     if (!seg.lineId || seg.lineId === "TRANSFER_WALK_LINE") {
+      return "";
+    }
+    if (typeof DelayVoteManager.isLineSupported === "function" && !DelayVoteManager.isLineSupported(seg.lineId)) {
       return "";
     }
     const delayInfo = DelayVoteManager.getDelayInfo(seg.lineId);
@@ -389,6 +529,9 @@
           .map((b) => `<span class="badge" style="background:${escapeHtml(b.color)}">${escapeHtml(b.text)}</span>`)
           .join("");
         const isActive = idx === activeRouteIndex;
+        const notes = getRouteFareNotes(route, currentOptions || {});
+        const approxTag = notes.hasApproxFare ? '<span class="tab-approx-tag">概算</span>' : "";
+        const surchargeTag = notes.hasShinkansen ? " ・ 特急別" : "";
 
         return `
           <button type="button" class="route-tab ${isActive ? "active" : ""}" data-idx="${idx}" aria-pressed="${isActive}">
@@ -396,8 +539,8 @@
               <span class="tab-num">ルート${idx + 1}</span>
               <span class="tab-badges">${badgesHtml}</span>
             </div>
-            <div class="tab-fare">${route.totalFare}円</div>
-            <div class="tab-sub">${route.totalMinutes}分 ・ 乗換${route.transferCount}回</div>
+            <div class="tab-fare">${route.totalFare}円${approxTag}</div>
+            <div class="tab-sub">${route.totalMinutes}分 ・ 乗換${route.transferCount}回${surchargeTag}</div>
           </button>
         `;
       })
@@ -423,6 +566,7 @@
     }
 
     const route = currentRoutes[activeRouteIndex] || currentRoutes[0];
+    const routeNotes = getRouteFareNotes(route, options);
     const badgesHtml = route.badges
       .map((b) => `<span class="badge" style="background:${escapeHtml(b.color)}">${escapeHtml(b.text)}</span>`)
       .join("");
@@ -467,6 +611,10 @@
       const subText = isWalk
         ? `${escapeHtml(seg.dirHint || "徒歩乗換")} ・ 徒歩${seg.minutes}分 (${seg.km}km)`
         : `${escapeHtml(seg.dirHint)} ・ 乗車${seg.minutes}分 (${seg.km}km)`;
+      const segFlags = getSegmentFareFlags(seg, options);
+      const segBadgesHtml =
+        (segFlags.isApproxFare ? '<span class="segment-fare-badge is-approx">概算運賃</span>' : "") +
+        (segFlags.isShinkansen ? '<span class="segment-fare-badge is-surcharge">新幹線・特急料金別</span>' : "");
 
       timelineHtml += `
         <div class="segment-bar" style="border-left-color: ${safeLineColor};">
@@ -487,6 +635,7 @@
           <div class="segment-fare">
             ${fareDisplay}
             <span class="segment-note">${escapeHtml(seg.fareLabel)}</span>
+            ${segBadgesHtml}
           </div>
         </div>
         <div class="station-node">
@@ -515,7 +664,8 @@
             </div>
           </div>
           <div class="fare-headline">
-            <div class="total-fare-value">${route.totalFare}円</div>
+            <div class="total-fare-value">${routeNotes.hasApproxFare ? "約" : ""}${route.totalFare}円</div>
+            ${routeNotes.headlineNote ? `<div class="fare-headline-note">${escapeHtml(routeNotes.headlineNote)}</div>` : ""}
           </div>
         </div>
         <div class="route-meta-bar">
@@ -523,6 +673,8 @@
           <span>乗換 <strong>${route.transferCount}回</strong>（1回${route.transferMargin}分換算）</span>
           <span>距離 <strong>${route.totalKm}km</strong></span>
         </div>
+        <div class="route-time-notice" role="note">発着時刻・所要時間は標準目安であり実ダイヤとは異なります</div>
+        ${routeNotes.notices.length > 0 ? `<div class="route-fare-notice" role="note">${routeNotes.notices.map((n) => `<div>${escapeHtml(n)}</div>`).join("")}</div>` : ""}
         <div class="timeline">
           ${timelineHtml}
         </div>
@@ -626,26 +778,66 @@
   bindToggleStyle(accessibleTransferEl, "labelAccessible");
   bindToggleStyle(includeToeiBusEl, "labelToeiBus");
 
-  // 初期表示（Web配信時は首都圏全駅データ transit-data.json を非同期読込して差し替え）
+  function applyTransitBundle(bundle) {
+    if (!bundle || !bundle.operators || !bundle.lines || !Array.isArray(bundle.stations) || !Array.isArray(bundle.edges)) {
+      return false;
+    }
+    rootScope.OPERATORS = bundle.operators;
+    rootScope.LINES = bundle.lines;
+    rootScope.STATIONS = bundle.stations;
+    rootScope.EDGES = bundle.edges;
+    isDataReady = rootScope.STATIONS.length > 0 && rootScope.EDGES.length > 0;
+    rebuildStationIndex();
+    return isDataReady;
+  }
+
+  function loadTransitData() {
+    if (isDataLoading || typeof fetch !== "function") {
+      if (!isDataReady) showLoadErrorState();
+      return Promise.resolve(false);
+    }
+    isDataLoading = true;
+    if (!isDataReady) {
+      if (searchBtn) searchBtn.disabled = true;
+      showLoadingState();
+    }
+    return fetch("./transit-data.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((bundle) => {
+        if (!applyTransitBundle(bundle)) {
+          throw new Error("Invalid transit bundle");
+        }
+        isDataLoading = false;
+        if (searchBtn) searchBtn.disabled = false;
+        syncInputsFromState();
+        renderPresets();
+        runSearch({ recordHistory: false });
+        return true;
+      })
+      .catch(() => {
+        isDataLoading = false;
+        if (searchBtn) searchBtn.disabled = false;
+        if (!isDataReady) {
+          showLoadErrorState();
+        }
+        return false;
+      });
+  }
+
+  // 初期表示（全国9,043駅データ transit-data.json を非同期読込）
   setNowTime();
   syncInputsFromState();
   renderPresets();
-  runSearch({ recordHistory: false });
-
-  if (window.location.protocol !== "file:") {
-    fetch("./transit-data.json")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((bundle) => {
-        if (bundle && bundle.operators && bundle.lines && Array.isArray(bundle.stations) && Array.isArray(bundle.edges)) {
-          OPERATORS = bundle.operators;
-          LINES = bundle.lines;
-          STATIONS = bundle.stations;
-          EDGES = bundle.edges;
-          syncInputsFromState();
-          renderPresets();
-          runSearch({ recordHistory: false });
-        }
-      })
-      .catch(() => {});
+  if (isDataReady) {
+    rebuildStationIndex();
+    runSearch({ recordHistory: false });
+    if (window.location.protocol !== "file:") {
+      loadTransitData();
+    }
+  } else {
+    loadTransitData();
   }
 })();

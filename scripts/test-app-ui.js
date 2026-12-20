@@ -200,4 +200,178 @@ function runUiIntegrationTest() {
   console.log("✅ app.js UI統合・履歴更新・バリデーションテスト PASS");
 }
 
-runUiIntegrationTest();
+async function runAsyncNationwideUiTest() {
+  const ids = [
+    "fromInput", "toInput", "fromSuggest", "toSuggest",
+    "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
+    "timeInput", "depModeBtn", "arrModeBtn", "nowTimeBtn",
+    "searchBtn", "routeTabsContainer", "resultsContainer",
+    "presetContainer", "clearHistoryBtn",
+    "useToeiFreePass", "accessibleTransfer", "includeToeiBus",
+    "labelToeiPass", "labelAccessible", "labelToeiBus"
+  ];
+  const elements = new Map(ids.map((id) => [id, createFakeElement("div", id)]));
+  elements.get("timeInput").value = "09:00";
+
+  const storageMap = new Map();
+  const localStorage = {
+    getItem: (k) => (storageMap.has(k) ? storageMap.get(k) : null),
+    setItem: (k, v) => storageMap.set(k, String(v)),
+    removeItem: (k) => storageMap.delete(k)
+  };
+
+  const document = {
+    getElementById: (id) => elements.get(id) || null,
+    createElement: (tag) => createFakeElement(tag),
+    querySelector: () => null
+  };
+
+  const transitJsonText = fs.readFileSync(path.join(rootDir, "transit-data.json"), "utf-8");
+  const fetchCalls = [];
+  const fetchMock = async (url) => {
+    fetchCalls.push(url);
+    if (url === "./transit-data.json") {
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return JSON.parse(transitJsonText);
+        }
+      };
+    }
+    if (String(url).includes("/api/v1/delay-status")) {
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { lines: {} };
+        }
+      };
+    }
+    return { ok: false, status: 404, async json() { return {}; } };
+  };
+
+  const sandbox = {
+    console,
+    Map,
+    Set,
+    Uint8Array,
+    Array,
+    Object,
+    Math,
+    Infinity,
+    Number,
+    String,
+    Boolean,
+    Date,
+    JSON,
+    Promise,
+    Error,
+    isNaN,
+    setTimeout,
+    clearTimeout,
+    localStorage,
+    document,
+    fetch: fetchMock,
+    TOEI_DELAY_VOTE_API_URL: "https://toei-navi-delay-vote.mind-map-worker.workers.dev",
+    location: { protocol: "https:" }
+  };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+
+  // Load WITHOUT data.js (mirrors index.html)
+  const files = ["router.js", "delay-vote.js", "history.js", "app.js"];
+  for (const file of files) {
+    vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
+  }
+
+  const resultsContainer = elements.get("resultsContainer");
+  const searchBtn = elements.get("searchBtn");
+  const fromInput = elements.get("fromInput");
+  const toInput = elements.get("toInput");
+
+  // 1) Loading state displayed before transit-data.json resolves
+  assert(resultsContainer.innerHTML.includes("loading-card"), "Loading card must render while fetching transit-data.json");
+  assert(resultsContainer.innerHTML.includes("全国路線データを読み込み中"), "Loading text must be shown");
+  assert.strictEqual(searchBtn.disabled, true, "Search button should be disabled while loading");
+
+  await new Promise((r) => setTimeout(r, 30));
+
+  // 2) After async fetch resolves, 9,043 stations loaded and default Kanto route rendered
+  assert(fetchCalls.includes("./transit-data.json"), "Must fetch ./transit-data.json");
+  assert.strictEqual(searchBtn.disabled, false, "Search button re-enabled after load");
+  assert(sandbox.STATIONS.length >= 9000, `Expected >= 9000 stations, got ${sandbox.STATIONS.length}`);
+  assert(resultsContainer.innerHTML.includes("route-card"), "Default route should render after async load");
+  assert(resultsContainer.innerHTML.includes("発着時刻・所要時間は標準目安であり実ダイヤとは異なります"), "Timetable disclaimer must appear on search result");
+  assert(!resultsContainer.innerHTML.includes("概算運賃"), "Default Kanto route should not show estimated fare warning");
+  assert(!resultsContainer.innerHTML.includes("新幹線特急料金別"), "Default Kanto route should not show Shinkansen note");
+  assert(resultsContainer.innerHTML.includes("delay-vote-btn"), "Kanto 122 lines should show delay vote buttons");
+
+  // 3) Nationwide route with estimated local private rail + Shinkansen (高田（新潟） -> 東京)
+  fromInput.value = "高田（新潟）";
+  toInput.value = "東京";
+  searchBtn.dispatchEvent("click");
+  assert(resultsContainer.innerHTML.includes("概算運賃"), "Estimated operator should render 概算運賃 badge/note");
+  assert(resultsContainer.innerHTML.includes("新幹線・特急料金別"), "Shinkansen segment should render 特急料金別 badge");
+  assert(resultsContainer.innerHTML.includes("新幹線区間の表示金額は乗車券（運賃）のみです"), "Shinkansen route notice must appear");
+  assert(!resultsContainer.innerHTML.includes('data-line-id="JR_HOKURIKUSHINKANSEN"'), "Non-122 line must hide delay vote button");
+  assert(!resultsContainer.innerHTML.includes('data-line-id="OP_ECHIGOTOKIMEKITETSUDOU_MYOUDAKAHANEUMARAIN"'), "Estimated regional line must hide delay vote button");
+
+  // 4) Non-Kanto route (那覇空港 -> 首里) hides all delay vote UI
+  fromInput.value = "那覇空港";
+  toInput.value = "首里";
+  searchBtn.dispatchEvent("click");
+  assert(resultsContainer.innerHTML.includes("ゆいレール"), "Okinawa route should render");
+  assert(!resultsContainer.innerHTML.includes("delay-vote-btn"), "Non-Kanto route must not render delay vote buttons");
+
+  // 5) Failed fetch shows error card with retry button
+  const failElements = new Map(ids.map((id) => [id, createFakeElement("div", id)]));
+  failElements.get("timeInput").value = "09:00";
+  const failSandbox = {
+    console,
+    Map,
+    Set,
+    Uint8Array,
+    Array,
+    Object,
+    Math,
+    Infinity,
+    Number,
+    String,
+    Boolean,
+    Date,
+    JSON,
+    Promise,
+    Error,
+    isNaN,
+    setTimeout,
+    clearTimeout,
+    localStorage,
+    document: {
+      getElementById: (id) => failElements.get(id) || null,
+      createElement: (tag) => createFakeElement(tag),
+      querySelector: () => null
+    },
+    fetch: async () => ({ ok: false, status: 503, async json() { return {}; } }),
+    location: { protocol: "https:" }
+  };
+  failSandbox.window = failSandbox;
+  failSandbox.globalThis = failSandbox;
+  vm.createContext(failSandbox);
+  for (const file of files) {
+    vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), failSandbox);
+  }
+  await new Promise((r) => setTimeout(r, 20));
+  assert(failElements.get("resultsContainer").innerHTML.includes("retryLoadBtn"), "Failed fetch must show retry button");
+
+  console.log("✅ app.js 非同期JSON読込・全国9,043駅UI・概算/新幹線注記・遅延投票122路線制限テスト PASS");
+}
+
+(async () => {
+  runUiIntegrationTest();
+  await runAsyncNationwideUiTest();
+})().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

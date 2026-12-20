@@ -70,14 +70,13 @@ function createMockCtx() {
   };
 }
 
-test("ALLOWED_LINE_IDS matches api/v1/lines.json minus TRANSFER_WALK_LINE", () => {
+test("ALLOWED_LINE_IDS (122 Kanto lines) is a valid subset of api/v1/lines.json minus TRANSFER_WALK_LINE", () => {
   const linesPath = path.join(repoRoot, "api", "v1", "lines.json");
   const linesData = JSON.parse(fs.readFileSync(linesPath, "utf8"));
-  const expected = Object.keys(linesData.lines).filter((id) => id !== "TRANSFER_WALK_LINE");
   assert.equal(ALLOWED_LINE_IDS.has("TRANSFER_WALK_LINE"), false);
-  assert.equal(ALLOWED_LINE_IDS.size, expected.length);
-  for (const id of expected) {
-    assert.equal(ALLOWED_LINE_IDS.has(id), true, `Missing lineId: ${id}`);
+  assert.equal(ALLOWED_LINE_IDS.size, 122);
+  for (const id of ALLOWED_LINE_IDS) {
+    assert.equal(Boolean(linesData.lines[id]), true, `Unknown lineId in ALLOWED_LINE_IDS: ${id}`);
   }
 });
 

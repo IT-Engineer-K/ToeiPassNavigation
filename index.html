@@ -21,7 +21,7 @@
         </div>
       </div>
       <p class="app-subtitle">
-        都営交通無料乗車券（都営0円）＋JR・メトロ・私鉄 乗換案内
+        都営交通無料乗車券（都営0円）＋全国9,043駅（JR・メトロ・私鉄・新幹線）乗換案内
       </p>
     </header>
 
@@ -125,19 +125,24 @@
 
     <nav class="route-tabs" id="routeTabsContainer" aria-label="経路候補一覧"></nav>
 
-    <main class="results-section" id="resultsContainer"></main>
+    <main class="results-section" id="resultsContainer">
+      <div class="route-card loading-card" role="status" aria-live="polite">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <div class="loading-title">全国路線データを読み込み中...</div>
+        <div class="loading-sub">初回のみデータの取得に数秒かかる場合があります</div>
+      </div>
+    </main>
 
     <footer class="app-footer">
       <a href="./privacypolicy.html">プライバシーポリシー（Google Play / Web版）</a>
       <span aria-hidden="true">｜</span>
       <a href="./tokushoho.html">特定商取引法に基づく表記</a>
       <div style="margin-top:6px; font-size:0.72rem; opacity:0.9;">
-        出典：国土交通省「国土数値情報（鉄道データ N02）」を加工して作成（CC BY 4.0）・ODPT
+        出典：国土交通省「国土数値情報（鉄道データ N02・行政区域データ N03）」を加工して作成（CC BY 4.0）・ODPT・Wikidata（CC0）
       </div>
     </footer>
   </div>
 
-  <script src="./data.js"></script>
   <script src="./router.js"></script>
   <script src="./delay-vote.js"></script>
   <script src="./history.js"></script>

@@ -1,6 +1,6 @@
 # ToeiPassNavigation
 
-都営交通（都営地下鉄・日暮里・舎人ライナー・都電荒川線・都営バス）の無料乗車券（都営0円）に対応し、JR・東京メトロ・私鉄・京王バスを含む首都圏路線（34事業者・123路線・1,568駅・1,996区間）から最安・最適ルートを検索できる Web / PWA 乗換案内アプリです（Android ネイティブ版「都営パスナビ」の Web 版）。
+都営交通（都営地下鉄・日暮里・舎人ライナー・都電荒川線・都営バス）の無料乗車券（都営0円）に対応し、JR・新幹線・東京メトロ・私鉄・第三セクター・京王バスを含む全国路線（179事業者・595路線・9,043駅・10,110区間）から最安・最適ルートを検索できる Web / PWA 乗換案内アプリです（Android ネイティブ版「都営パスナビ」の Web 版）。
 
 ## 主な特徴
 
@@ -14,7 +14,7 @@
   - **エレベーター余裕乗換** ON/OFF（乗換待ち目安を通常5分／余裕9分で加算し、各駅のバリアフリー情報を表示）
   - **都営バスを含める** ON/OFF
   - 出発・到着時刻指定（出発／到着モード切替・現在時刻セット）、駅名・かな・エリアでのオートコンプリート、自宅（武蔵小金井）クイック入力、出発・到着入れ替え、よく使う区間プリセット（6件）
-  - 同一事業者の連続乗継における距離通算、途中駅リストの展開表示（他社線運賃は IC 運賃基準）
+  - 同一事業者の連続乗継における距離通算、途中駅リストの展開表示（関東主要路線は IC 運賃基準、地方私鉄・第三セクター等は標準距離制の概算運賃、新幹線は乗車券のみで特急料金別、発着時刻・所要時間は標準目安）
 - **維持費0円・サーバーレス設計**
   - ダイクストラ法ベースのルート探索と運賃計算（`router.js`）をブラウザ内で完結
   - 静的ホスティング（Firebase Hosting）および PWA（`manifest.json`）に対応
@@ -29,20 +29,22 @@
 
 ## データの手動更新・検証
 
-ダイヤ改正や運賃改定時は、`data.js` を編集した上で以下のスクリプトを実行すると整合性チェックと `transit-data.json` の出力が行われます：
+全国駅・路線データ（`transit-data.json` および `api/v1/*.json`）を再生成する場合は以下のスクリプトを実行します：
 
 ```bash
-node scripts/build-kanto-data.js
+python scripts/generate-nationwide-seed.py
+node scripts/build-nationwide-data.js
 npm run build:api
 ```
 
-※ 簡易データ（`data.js` のみ）を検証する場合は `node scripts/update-data.js` を利用します。
+※ 関東圏のみ（1,568駅）を再ビルドする場合は `node scripts/build-kanto-data.js`、簡易データ（`data.js` のみ）を検証する場合は `node scripts/update-data.js` を利用します。
 
 ## データ出典・ライセンス
 
-- 国土交通省「国土数値情報（鉄道データ N02）」を加工して作成（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）
+- 国土交通省「国土数値情報（鉄道データ N02・行政区域データ N03）」を加工して作成（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）
 - 公共交通オープンデータセンター（ODPT）API v4（都営交通・東京メトロ・ゆりかもめ・東京臨海高速鉄道・つくばエクスプレス・多摩都市モノレール）
-- 各鉄道事業者の普通運賃（対キロ区間制概算）を基に算出しています。
+- Wikidata（[CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja)）および Janome（Apache-2.0）：全国駅名の読み・多言語表記補完
+- 各鉄道事業者の普通運賃（関東主要事業者は IC 運賃基準、地方私鉄・第三セクター等は対キロ区間制概算）を基に算出しています。
 
 ## Firebase Hosting / 静的 JSON API
 
@@ -52,6 +54,7 @@ npm run build:api
   - `/api/v1/transit-data.json`: 全路線・駅・運賃データ（ルート `/transit-data.json` と同一）
   - `/api/v1/operators.json` / `/api/v1/lines.json` / `/api/v1/stations.json`: 種別ごとの軽量データ
   - `/api/v1/odpt-status.json`: ODPT 運行情報スナップショット（`ODPT_ACCESS_TOKEN` 設定時に定期更新）
+  - `/app-ads.txt`: Google AdMob 公開用認証ファイル（Android 版アプリとの紐付け用）
 - デプロイ:
   ```bash
   npm run deploy
