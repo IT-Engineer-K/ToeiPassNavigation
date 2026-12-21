@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T21:32:45.142Z",
+  "updatedAt": "2026-12-21T21:38:57.273Z",
   "count": 179,
   "operators": {
     "TOEI": {
@@ -788,7 +788,7 @@
         "zh-Hant": "京王電鐵",
         "ko": "게이오 전철"
       },
-      "fareAccuracy": "exact"
+      "fareAccuracy": "estimated"
     },
     "KEIO_BUS": {
       "id": "KEIO_BUS",
@@ -1458,7 +1458,27 @@
         "zh-Hant": "京成電鐵",
         "ko": "게이세이 전철"
       },
-      "fareAccuracy": "exact"
+      "fareAccuracy": "exact",
+      "specialFares": [
+        {
+          "from": "keisei_narita",
+          "to": "narita_airport_terminal_2_3",
+          "ic": 272,
+          "ticket": 280,
+          "lines": [
+            "KEISEI_MAIN"
+          ]
+        },
+        {
+          "from": "keisei_narita",
+          "to": "narita_airport_terminal_1",
+          "ic": 272,
+          "ticket": 280,
+          "lines": [
+            "KEISEI_MAIN"
+          ]
+        }
+      ]
     },
     "YURIKAMOME": {
       "id": "YURIKAMOME",
@@ -1763,7 +1783,7 @@
         "zh-Hant": "相模鐵道（相鐵）",
         "ko": "사가미 철도(소테쓰)"
       },
-      "fareAccuracy": "exact"
+      "fareAccuracy": "estimated"
     },
     "HOKUSO": {
       "id": "HOKUSO",
@@ -2492,7 +2512,7 @@
         "zh-Hant": "箱根登山鐵道",
         "ko": "하코네 등산철도"
       },
-      "fareAccuracy": "exact"
+      "fareAccuracy": "estimated"
     },
     "TRANSFER_WALK": {
       "id": "TRANSFER_WALK",
@@ -4734,8 +4754,8 @@
       "badgeColor": "#f97316",
       "fareAccuracy": "estimated",
       "fareUpdatedAt": "2024-04-01",
-      "barrierFreeIncluded": false,
-      "fareSource": "JR東海 幹線運賃表(2019-10-01) ※名古屋地区BF+10円(2024-04-01)・地方交通線は概算",
+      "barrierFreeIncluded": true,
+      "fareSource": "JR東海 幹線運賃表(2019-10-01)＋名古屋地区BF+10円(2024-04-01) ※地方交通線は概算",
       "fareTable": [
         {
           "maxKm": 3,
@@ -5024,6 +5044,93 @@
         "zh-Hans": "JR东海",
         "zh-Hant": "JR東海",
         "ko": "JR 도카이"
+      },
+      "specialFares": [
+        {
+          "from": "nagoya",
+          "to": "kanayama",
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "from": "nagoya",
+          "to": "gifu",
+          "ic": 480,
+          "ticket": 480
+        }
+      ],
+      "bfZoneAddOn": {
+        "fare": 10,
+        "stations": [
+          "toyohashi",
+          "nishi_kozakai",
+          "aichi_mito",
+          "mikawa_otsuka",
+          "mikawa_miya",
+          "gamagori",
+          "mikawa_shiotsu",
+          "sangane",
+          "koda_2",
+          "aimi",
+          "okazaki",
+          "nishi_okazaki",
+          "anjo",
+          "mikawa_anjo",
+          "higashi_kariya",
+          "noda_shimmachi",
+          "kariya",
+          "aizuma",
+          "obu",
+          "kyowa",
+          "minami_odaka",
+          "odaka",
+          "kasadera",
+          "atsuta",
+          "kanayama",
+          "otobashi",
+          "nagoya",
+          "biwajima",
+          "kiyosu",
+          "inazawa",
+          "owari_ichinomiya",
+          "kisogawa",
+          "gifu",
+          "nishi_gifu",
+          "hozumi",
+          "ogaki",
+          "tsurumai",
+          "chikusa",
+          "ozone",
+          "shin_moriyama",
+          "kachigawa_2",
+          "kasugai",
+          "jinryo",
+          "kozoji",
+          "jokoji",
+          "kokokei",
+          "tajimi",
+          "hatta",
+          "haruta",
+          "kanie",
+          "eiwa",
+          "yatomi",
+          "nagashima",
+          "kuwana",
+          "asahi_4",
+          "tomida",
+          "tomidahama",
+          "yokkaichi",
+          "ogawa_3",
+          "owari_morioka",
+          "ishihama",
+          "handa",
+          "okkawa",
+          "kamezaki",
+          "higashi_narawa",
+          "higashiura",
+          "taketoyo",
+          "gifu_hashima"
+        ]
       }
     },
     "NANKAI": {
@@ -5173,7 +5280,18 @@
         "zh-Hans": "南海电铁",
         "zh-Hant": "南海電鐵",
         "ko": "난카이 전철"
-      }
+      },
+      "specialFares": [
+        {
+          "from": "rinku_town",
+          "to": "kansai_airport",
+          "ic": 370,
+          "ticket": 370,
+          "lines": [
+            "NANKAI_KUUKOUSEN"
+          ]
+        }
+      ]
     },
     "OP_TOYAMACHIHOUTETSUDOU": {
       "id": "OP_TOYAMACHIHOUTETSUDOU",

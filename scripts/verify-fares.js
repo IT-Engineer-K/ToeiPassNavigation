@@ -525,6 +525,150 @@ function verifyReferenceRoutes(data, api) {
       fareType: "ic",
       useToeiFreePass: false,
       expectedFare: 1200
+    },
+    {
+      name: "京成本線 京成成田→空港第2ビル (特定加算運賃 IC)",
+      fromId: "keisei_narita",
+      toId: "narita_airport_terminal_2_3",
+      lineIds: ["KEISEI_MAIN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 272
+    },
+    {
+      name: "京成本線 京成成田→空港第2ビル (特定加算運賃 きっぷ)",
+      fromId: "keisei_narita",
+      toId: "narita_airport_terminal_2_3",
+      lineIds: ["KEISEI_MAIN"],
+      fareType: "ticket",
+      useToeiFreePass: false,
+      expectedFare: 280
+    },
+    {
+      name: "京成本線 京成上野→成田空港 (+140円加算 IC)",
+      fromId: "keisei_ueno",
+      toId: "narita_airport_terminal_1",
+      lineIds: ["KEISEI_MAIN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 1052
+    },
+    {
+      name: "京成本線 京成上野→成田空港 (+140円加算 きっぷ)",
+      fromId: "keisei_ueno",
+      toId: "narita_airport_terminal_1",
+      lineIds: ["KEISEI_MAIN"],
+      fareType: "ticket",
+      useToeiFreePass: false,
+      expectedFare: 1060
+    },
+    {
+      name: "京阪 淀屋橋→出町柳 (鴨東線+60円加算)",
+      fromId: "yodoyabashi",
+      toId: "demachiyanagi",
+      lineIds: ["KEIHAN_KEIHANHONSEN", "KEIHAN_OUTOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 550
+    },
+    {
+      name: "京阪 京橋→中之島 (中之島線+60円加算)",
+      fromId: "kyobashi_2",
+      toId: "nakanoshima_3",
+      lineIds: ["KEIHAN_KEIHANHONSEN", "KEIHAN_NAKANOSHIMASEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 300
+    },
+    {
+      name: "近鉄けいはんな線 長田→荒本 (+40円加算)",
+      fromId: "nagata_2",
+      toId: "aramoto",
+      lineIds: ["KINTETSU_KEIHANNASEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 220
+    },
+    {
+      name: "近鉄けいはんな線 荒本→学研奈良登美ヶ丘 (+110円加算)",
+      fromId: "aramoto",
+      toId: "gakken_nara_tomigaoka",
+      lineIds: ["KINTETSU_KEIHANNASEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 540
+    },
+    {
+      name: "近鉄けいはんな線 長田→学研奈良登美ヶ丘 (+130円加算)",
+      fromId: "nagata_2",
+      toId: "gakken_nara_tomigaoka",
+      lineIds: ["KINTETSU_KEIHANNASEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 620
+    },
+    {
+      name: "南海空港線 りんくうタウン→関西空港 (特定運賃370円)",
+      fromId: "rinku_town",
+      toId: "kansai_airport",
+      lineIds: ["NANKAI_KUUKOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 370
+    },
+    {
+      name: "南海 難波→関西空港 (+230円加算)",
+      fromId: "namba_2",
+      toId: "kansai_airport",
+      lineIds: ["NANKAI_NANKAIHONSEN", "NANKAI_KUUKOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 970
+    },
+    {
+      name: "JR東海 名古屋→金山 (特定+名古屋BF+10円)",
+      fromId: "nagoya",
+      toId: "kanayama",
+      lineIds: ["JR_CENTRAL_TOUKAIDOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 180
+    },
+    {
+      name: "JR東海 名古屋→岐阜 (特定+名古屋BF+10円)",
+      fromId: "nagoya",
+      toId: "gifu",
+      lineIds: ["JR_CENTRAL_TOUKAIDOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 480
+    },
+    {
+      name: "JR東海 名古屋→多治見 (名古屋BF+10円)",
+      fromId: "nagoya",
+      toId: "tajimi",
+      lineIds: ["JR_CENTRAL_CHUUOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 690
+    },
+    {
+      name: "JR東海 大府→武豊 (名古屋BF+10円)",
+      fromId: "obu",
+      toId: "taketoyo",
+      lineIds: ["JR_CENTRAL_TAKETOYOSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 340
+    },
+    {
+      name: "JR東海 静岡→浜松 (名古屋BF対象外)",
+      fromId: "shizuoka",
+      toId: "hamamatsu",
+      lineIds: ["JR_CENTRAL_TOUKAIDOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 1340
     }
   ];
 
@@ -540,7 +684,22 @@ function verifyReferenceRoutes(data, api) {
       `${tc.name}: expected ¥${tc.expectedFare}, got ¥${route.totalFare} (${route.totalKm}km)`
     );
   }
-  console.log(`✅ 主要基準区間 運賃検証 PASS (${referenceCases.length}区間)`);
+  // 京阪 鴨東線＋中之島線通し乗車で加算上限60円（重複加算なし）を検証
+  const keihanThroughSteps = [
+    ...findLineRestrictedPath(edges, "demachiyanagi", "sanjo", ["KEIHAN_OUTOUSEN"]),
+    ...findLineRestrictedPath(edges, "sanjo", "temmabashi", ["KEIHAN_KEIHANHONSEN"]),
+    ...findLineRestrictedPath(edges, "temmabashi", "nakanoshima_3", ["KEIHAN_NAKANOSHIMASEN"])
+  ];
+  const keihanThroughRoute = api.evaluatePath(keihanThroughSteps, { useToeiFreePass: false, fareType: "ic" });
+  assert.strictEqual(keihanThroughRoute.totalFare, 560, `KEIHAN 出町柳->中之島 expected 560 (53km 500 + max 60), got ${keihanThroughRoute.totalFare}`);
+
+  // searchRoutes でも addOnTable / bfZoneAddOn / specialFare が一致することを検証
+  const keihannaSearch = api.searchRoutes("nagata_2", "gakken_nara_tomigaoka", { useToeiFreePass: false, fareType: "ic" });
+  assert(keihannaSearch.some((r) => r.totalFare === 620), "searchRoutes(長田->学研奈良登美ヶ丘) must include 620");
+  const jrcSearch = api.searchRoutes("nagoya", "tajimi", { useToeiFreePass: false, fareType: "ic" });
+  assert(jrcSearch.some((r) => r.totalFare === 690), "searchRoutes(名古屋->多治見) must include 690 (with Nagoya BF+10)");
+
+  console.log(`✅ 主要基準区間 運賃検証 PASS (${referenceCases.length + 3}区間)`);
 }
 
 function verifyFareAccuracyAndMetadata(data, api) {
@@ -548,16 +707,19 @@ function verifyFareAccuracyAndMetadata(data, api) {
   assert.strictEqual(data.operators.JR_CENTRAL.fareUpdatedAt, "2024-04-01", "JR_CENTRAL fareUpdatedAt must be 2024-04-01");
   assert.strictEqual(data.lines.KEISEI_MATSUDO.separateFareGroup, true, "KEISEI_MATSUDO must have separateFareGroup=true");
   assert.strictEqual(data.lines.HAKONE_CABLE.separateFareGroup, true, "HAKONE_CABLE must have separateFareGroup=true");
+  assert.strictEqual(data.lines.HAKONE_CABLE.fareAccuracy, "estimated", "HAKONE_CABLE must carry fareAccuracy=estimated");
+  assert.strictEqual(data.lines.NANKAI_SEMBOKUSEN.fareAccuracy, "estimated", "NANKAI_SEMBOKUSEN must carry fareAccuracy=estimated");
 
   const expectedExactOps = [
-    "TOEI", "TOEI_BUS", "METRO", "JR", "KEIO", "SEIBU", "TOBU", "TOKYU", "ODAKYU", "KEIKYU",
-    "KEISEI", "SOTETSU", "MIR", "YURIKAMOME", "TWR", "HOKUSO", "TOYO_RAPID", "SAITAMA_RAILWAY",
+    "TOEI", "TOEI_BUS", "METRO", "JR", "SEIBU", "TOBU", "TOKYU", "ODAKYU", "KEIKYU",
+    "KEISEI", "MIR", "YURIKAMOME", "TWR", "HOKUSO", "TOYO_RAPID", "SAITAMA_RAILWAY",
     "MINATOMIRAI", "YOKOHAMA_SUBWAY", "ENODEN", "SHONAN_MONORAIL", "TOKYO_MONORAIL",
-    "CHIBA_MONORAIL", "SHIBAYAMA", "RYUTETSU", "DISNEY_RESORT", "YAMAMAN", "HAKONE_TOZAN",
+    "CHIBA_MONORAIL", "SHIBAYAMA", "RYUTETSU", "DISNEY_RESORT", "YAMAMAN",
     "OSAKA_METRO", "KYOTO_SUBWAY", "NAGOYA_SUBWAY", "FUKUOKA_SUBWAY", "SAPPORO_SUBWAY",
     "SENDAI_SUBWAY", "NANKAI", "NISHITETSU", "OKINAWA_MONORAIL", "HIROSHIMA_TRAM"
   ];
   const expectedEstimatedOps = [
+    "KEIO", "SOTETSU", "HAKONE_TOZAN",
     "NEW_SHUTTLE", "SEASIDE_LINE", "KEIO_BUS", "TAMA_MONORAIL", "KOBE_SUBWAY",
     "KINTETSU", "HANKYU", "HANSHIN", "MEITETSU", "KEIHAN",
     "JR_CENTRAL", "JR_WEST", "JR_HOKKAIDO", "JR_KYUSHU", "JR_SHIKOKU"

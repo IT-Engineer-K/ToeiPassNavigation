@@ -260,7 +260,7 @@ const MAJOR_URBAN_FARE_TABLES = {
 };
 
 const NATIONWIDE_FARE_META = {
-  JR_CENTRAL: { fareUpdatedAt: "2024-04-01", barrierFreeIncluded: false, fareSource: "JR東海 幹線運賃表(2019-10-01) ※名古屋地区BF+10円(2024-04-01)・地方交通線は概算" },
+  JR_CENTRAL: { fareUpdatedAt: "2024-04-01", barrierFreeIncluded: true, fareSource: "JR東海 幹線運賃表(2019-10-01)＋名古屋地区BF+10円(2024-04-01) ※地方交通線は概算" },
   JR_WEST: { fareUpdatedAt: "2025-04-01", barrierFreeIncluded: true, fareSource: "JR西日本 2025-04-01 京阪神拡大電車特定区間(BF込)＋幹線" },
   JR_KYUSHU: { fareUpdatedAt: "2025-04-01", barrierFreeIncluded: false, fareSource: "JR九州 2025-04-01 幹線運賃改定" },
   JR_HOKKAIDO: { fareUpdatedAt: "2025-04-01", barrierFreeIncluded: false, fareSource: "JR北海道 2025-04-01 幹線運賃改定" },

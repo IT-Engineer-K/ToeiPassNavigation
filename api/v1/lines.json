@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T21:32:45.142Z",
+  "updatedAt": "2026-12-21T21:38:57.273Z",
   "count": 595,
   "lines": {
     "TOEI_BUS_MAIN": {
@@ -130,7 +130,39 @@
         "zh-Hans": "近铁 けいはんな线",
         "zh-Hant": "近鐵 けいはんな線",
         "ko": "긴테쓰 케이한나센"
-      }
+      },
+      "addOnTable": [
+        {
+          "maxKm": 3,
+          "ic": 40,
+          "ticket": 40
+        },
+        {
+          "maxKm": 6,
+          "ic": 60,
+          "ticket": 60
+        },
+        {
+          "maxKm": 10,
+          "ic": 70,
+          "ticket": 70
+        },
+        {
+          "maxKm": 14,
+          "ic": 90,
+          "ticket": 90
+        },
+        {
+          "maxKm": 18,
+          "ic": 110,
+          "ticket": 110
+        },
+        {
+          "maxKm": 25,
+          "ic": 130,
+          "ticket": 130
+        }
+      ]
     },
     "OP_KOUBESHINKOUTSUU_POTOAIRANDOSEN": {
       "id": "OP_KOUBESHINKOUTSUU_POTOAIRANDOSEN",
@@ -914,7 +946,8 @@
         "zh-Hans": "京阪电车 京津线",
         "zh-Hant": "京阪電車 京津線",
         "ko": "게이한 전철 케이신센"
-      }
+      },
+      "fareAccuracy": "estimated"
     },
     "KEIHAN_KATANOSEN": {
       "id": "KEIHAN_KATANOSEN",
@@ -942,7 +975,8 @@
         "zh-Hans": "京阪电车 鋼索线",
         "zh-Hant": "京阪電車 鋼索線",
         "ko": "게이한 전철 코우사쿠센"
-      }
+      },
+      "fareAccuracy": "estimated"
     },
     "KEIHAN_ISHIYAMASAKAMOTOSEN": {
       "id": "KEIHAN_ISHIYAMASAKAMOTOSEN",
@@ -956,7 +990,8 @@
         "zh-Hans": "京阪电车 石山坂本线",
         "zh-Hant": "京阪電車 石山坂本線",
         "ko": "게이한 전철 이시야마사카모토센"
-      }
+      },
+      "fareAccuracy": "estimated"
     },
     "KEISEI_OSHIAGE": {
       "id": "KEISEI_OSHIAGE",
@@ -1349,7 +1384,8 @@
         "zh-Hans": "近铁 生驹鋼索线",
         "zh-Hant": "近鐵 生駒鋼索線",
         "ko": "긴테쓰 이코마코우사쿠센"
-      }
+      },
+      "fareAccuracy": "estimated"
     },
     "KINTETSU_IKOMASEN": {
       "id": "KINTETSU_IKOMASEN",
@@ -1377,7 +1413,8 @@
         "zh-Hans": "近铁 西信貴鋼索线",
         "zh-Hant": "近鐵 西信貴鋼索線",
         "ko": "긴테쓰 니시시기코우사쿠센"
-      }
+      },
+      "fareAccuracy": "estimated"
     },
     "KINTETSU_OOSAKASEN": {
       "id": "KINTETSU_OOSAKASEN",
@@ -4690,7 +4727,8 @@
         "zh-Hans": "南海电铁 泉北线",
         "zh-Hant": "南海電鐵 泉北線",
         "ko": "난카이 전철 센보쿠센"
-      }
+      },
+      "fareAccuracy": "estimated"
     },
     "OP_OOYAMAKANKOUDENTETSU_OOYAMAKOUSAKUSEN": {
       "id": "OP_OOYAMAKANKOUDENTETSU_OOYAMAKOUSAKUSEN",
@@ -6970,7 +7008,8 @@
         "zh-Hans": "南海电铁 鋼索线",
         "zh-Hant": "南海電鐵 鋼索線",
         "ko": "난카이 전철 코우사쿠센"
-      }
+      },
+      "fareAccuracy": "estimated"
     },
     "NANKAI_TAKASHINOHAMASEN": {
       "id": "NANKAI_TAKASHINOHAMASEN",
@@ -7166,7 +7205,8 @@
           "ticket": 430
         }
       ],
-      "separateFareGroup": true
+      "separateFareGroup": true,
+      "fareAccuracy": "estimated"
     },
     "HAKONE_TOZAN_RAIL": {
       "id": "HAKONE_TOZAN_RAIL",

@@ -489,6 +489,11 @@ function main() {
       finalLines[lid].fareAccuracy = accuracy;
     }
   }
+  for (const [lid, addOnTable] of Object.entries(overrides.lineAddOnTables || {})) {
+    if (finalLines[lid] && Array.isArray(addOnTable) && addOnTable.length > 0) {
+      finalLines[lid].addOnTable = addOnTable;
+    }
+  }
 
   const finalStations = [...stationById.values()].filter((s) => usedStationIds.has(s.id));
   const usedOpIds = new Set(Object.values(finalLines).map((l) => l.operator));
@@ -507,6 +512,13 @@ function main() {
             ticket,
             ...(Array.isArray(lines) && lines.length > 0 ? { lines } : {})
           }));
+      }
+      const bfCfg = overrides.bfZoneAddOn?.[opId];
+      if (bfCfg && bfCfg.fare && Array.isArray(bfCfg.stations) && bfCfg.stations.length > 0) {
+        copy.bfZoneAddOn = {
+          fare: bfCfg.fare,
+          stations: bfCfg.stations.filter((sid) => usedStationIds.has(sid))
+        };
       }
       finalOperators[opId] = copy;
     }

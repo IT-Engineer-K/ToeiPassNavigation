@@ -117,6 +117,22 @@ function getEdgeMetaMap() {
   return map;
 }
 
+let cachedBfZoneOpMap = null;
+let cachedBfZoneOpsRef = null;
+function getOpBfZoneSet(opObj) {
+  if (!opObj || !opObj.bfZoneAddOn || !Array.isArray(opObj.bfZoneAddOn.stations)) return null;
+  if (cachedBfZoneOpsRef !== OPERATORS || !cachedBfZoneOpMap) {
+    cachedBfZoneOpsRef = OPERATORS;
+    cachedBfZoneOpMap = new Map();
+  }
+  let set = cachedBfZoneOpMap.get(opObj);
+  if (!set) {
+    set = new Set(opObj.bfZoneAddOn.stations);
+    cachedBfZoneOpMap.set(opObj, set);
+  }
+  return set;
+}
+
 function findSpecialFare(op, fromId, toId, singleLineId) {
   if (!op || !Array.isArray(op.specialFares) || op.specialFares.length === 0) return null;
   for (let i = 0; i < op.specialFares.length; i++) {
@@ -246,7 +262,15 @@ function evaluatePath(steps, options) {
           let addOnTotal = 0;
           const groupSums = new Map();
           const groupMaxes = new Map();
+          const lineAddOnKms = new Map();
           for (let k = i; k < j; k++) {
+            const segLine = typeof LINES !== "undefined" ? LINES[segments[k].lineId] : null;
+            if (segLine && Array.isArray(segLine.addOnTable) && segLine.addOnTable.length > 0) {
+              lineAddOnKms.set(
+                segments[k].lineId,
+                Math.round(((lineAddOnKms.get(segments[k].lineId) || 0) + segments[k].rawKm) * 100) / 100
+              );
+            }
             for (const ao of segments[k].addOnSteps) {
               if (ao.group) {
                 groupSums.set(ao.group, (groupSums.get(ao.group) || 0) + ao.fare);
@@ -259,6 +283,13 @@ function evaluatePath(steps, options) {
           for (const [grp, gSum] of groupSums) {
             const gMax = groupMaxes.get(grp);
             addOnTotal += gMax ? Math.min(gMax, gSum) : gSum;
+          }
+          for (const [lid, lKm] of lineAddOnKms) {
+            addOnTotal += lookupFareTable(LINES[lid].addOnTable, round1(lKm), isTicketEval);
+          }
+          const bfSet = getOpBfZoneSet(opObj);
+          if (bfSet && opObj.bfZoneAddOn && opObj.bfZoneAddOn.fare && bfSet.has(segments[i].from) && bfSet.has(segments[j - 1].to)) {
+            addOnTotal += opObj.bfZoneAddOn.fare;
           }
           fare += addOnTotal;
         }
@@ -419,6 +450,7 @@ function buildCompiledGraph(includeToeiBus = true) {
   const opIdToIdx = new Map();
   const opObjs = new Array(opKeys.length);
   const opSpecialFares = new Array(opKeys.length);
+  const opBfZoneSets = new Array(opKeys.length);
   for (let i = 0; i < opKeys.length; i++) {
     const id = opKeys[i];
     opIdToIdx.set(id, i);
@@ -438,6 +470,17 @@ function buildCompiledGraph(includeToeiBus = true) {
       opSpecialFares[i] = sfMap;
     } else {
       opSpecialFares[i] = null;
+    }
+    const bfStations = OPERATORS[id]?.bfZoneAddOn?.stations;
+    if (Array.isArray(bfStations) && bfStations.length > 0 && OPERATORS[id]?.bfZoneAddOn?.fare) {
+      const bfSet = new Set();
+      for (const sid of bfStations) {
+        const idx = stationIdToIdx.get(sid);
+        if (idx !== undefined) bfSet.add(idx);
+      }
+      opBfZoneSets[i] = bfSet;
+    } else {
+      opBfZoneSets[i] = null;
     }
   }
 
@@ -487,6 +530,7 @@ function buildCompiledGraph(includeToeiBus = true) {
     const addOnTicket = edge.addOnTicket || 0;
     const addOnGroup = edge.addOnGroup || "";
     const addOnMax = edge.addOnMax || 0;
+    const addOnTable = Array.isArray(lineObj.addOnTable) && lineObj.addOnTable.length > 0 ? lineObj.addOnTable : null;
     adj[fromIdx].push({
       toIdx,
       toId: edge.to,
@@ -499,6 +543,7 @@ function buildCompiledGraph(includeToeiBus = true) {
       addOnTicket,
       addOnGroup,
       addOnMax,
+      addOnTable,
       isBus,
       minutes: edge.minutes,
       km: edge.km,
@@ -516,6 +561,7 @@ function buildCompiledGraph(includeToeiBus = true) {
       addOnTicket,
       addOnGroup,
       addOnMax,
+      addOnTable,
       isBus,
       minutes: edge.minutes,
       km: edge.km,
@@ -533,6 +579,7 @@ function buildCompiledGraph(includeToeiBus = true) {
     opKeys,
     opObjs,
     opSpecialFares,
+    opBfZoneSets,
     lineIds,
     lineCount: lineKeys.length,
     adj
@@ -607,6 +654,9 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
     opAddOnFare: 0,
     lastAddOnGroup: "",
     groupAddOnFare: 0,
+    addOnTableRef: null,
+    addOnTableKm100: 0,
+    addOnTableFare: 0,
     rideMinutes: 0,
     transferCount: 0,
     score: 0
@@ -664,6 +714,9 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
       let nextOpAddOnFare = 0;
       let nextLastAddOnGroup = "";
       let nextGroupAddOnFare = 0;
+      let nextAddOnTableRef = null;
+      let nextAddOnTableKm100 = 0;
+      let nextAddOnTableFare = 0;
 
       if (edge.isBus) {
         if (!sameLine) {
@@ -699,6 +752,9 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
           nextOpAddOnFare = edgeAddOn;
           nextLastAddOnGroup = edge.addOnGroup;
           nextGroupAddOnFare = edge.addOnGroup ? edgeAddOn : 0;
+          nextAddOnTableRef = edge.addOnTable;
+          nextAddOnTableKm100 = edge.addOnTable ? edge.km100 : 0;
+          nextAddOnTableFare = edge.addOnTable ? lookupFareTable(edge.addOnTable, round1(edge.km100 / 100), isTicket) : 0;
         } else {
           if (sameLine) {
             nextPriorOpSegsKm100 = current.priorOpSegsKm100;
@@ -725,6 +781,15 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
             nextOpAddOnFare = current.opAddOnFare;
             nextLastAddOnGroup = current.lastAddOnGroup;
             nextGroupAddOnFare = current.groupAddOnFare;
+          }
+          if (edge.addOnTable) {
+            nextAddOnTableRef = edge.addOnTable;
+            nextAddOnTableKm100 = (current.addOnTableRef === edge.addOnTable ? current.addOnTableKm100 : 0) + edge.km100;
+            nextAddOnTableFare = lookupFareTable(edge.addOnTable, round1(nextAddOnTableKm100 / 100), isTicket);
+          } else {
+            nextAddOnTableRef = current.addOnTableRef;
+            nextAddOnTableKm100 = current.addOnTableKm100;
+            nextAddOnTableFare = current.addOnTableFare;
           }
         }
 
@@ -753,6 +818,8 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
         } else {
           const combinedKm100 = nextPriorOpSegsKm100 + nextCurrSegKm100;
           const fareClassArg = nextOpClassCode === 1 ? "local" : nextOpClassCode === 2 ? "urban" : null;
+          const bfSet = !isFreePass ? graph.opBfZoneSets[edge.opIdx] : null;
+          const bfAddOn = bfSet && bfSet.has(nextOpStartStationIdx) && bfSet.has(edge.toIdx) ? (opObj.bfZoneAddOn.fare || 0) : 0;
           nextCurrentOpFare =
             calculateOperatorFareFromRoundedKm(
               opObj,
@@ -762,7 +829,7 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
               useToeiFreePass,
               edge.lineId,
               fareClassArg
-            ) + (isFreePass ? 0 : nextOpAddOnFare);
+            ) + (isFreePass ? 0 : nextOpAddOnFare + nextAddOnTableFare + bfAddOn);
         }
       }
 
@@ -812,6 +879,9 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
         opAddOnFare: nextOpAddOnFare,
         lastAddOnGroup: nextLastAddOnGroup,
         groupAddOnFare: nextGroupAddOnFare,
+        addOnTableRef: nextAddOnTableRef,
+        addOnTableKm100: nextAddOnTableKm100,
+        addOnTableFare: nextAddOnTableFare,
         rideMinutes: nextRideMinutes,
         transferCount: nextTransferCount,
         score

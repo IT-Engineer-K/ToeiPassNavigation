@@ -59,7 +59,26 @@
       "JR_WEST_NARASEN", "JR_WEST_KOSEISEN", "JR_WEST_SANINSEN"
     ]
   },
-  "lineFareAccuracy": {},
+  "lineFareAccuracy": {
+    "HAKONE_CABLE": "estimated",
+    "KEIHAN_KEISHINSEN": "estimated",
+    "KEIHAN_ISHIYAMASAKAMOTOSEN": "estimated",
+    "KEIHAN_KOUSAKUSEN": "estimated",
+    "NANKAI_SEMBOKUSEN": "estimated",
+    "NANKAI_KOUSAKUSEN": "estimated",
+    "KINTETSU_IKOMAKOUSAKUSEN": "estimated",
+    "KINTETSU_NISHISHIGIKOUSAKUSEN": "estimated"
+  },
+  "lineAddOnTables": {
+    "KINTETSU_KEIHANNASEN": [
+      { "maxKm": 3, "ic": 40, "ticket": 40 },
+      { "maxKm": 6, "ic": 60, "ticket": 60 },
+      { "maxKm": 10, "ic": 70, "ticket": 70 },
+      { "maxKm": 14, "ic": 90, "ticket": 90 },
+      { "maxKm": 18, "ic": 110, "ticket": 110 },
+      { "maxKm": 25, "ic": 130, "ticket": 130 }
+    ]
+  },
   "lineFareTables": {
     "KEISEI_NARITA_SKY": {
       "separateFareGroup": true,
@@ -129,7 +148,7 @@
   },
   "edgeAddOnFares": [
     { "from": "tenk_bashi", "to": "haneda_airport_terminal_3", "line": "KEIKYU_AIRPORT", "ic": 50, "ticket": 50, "note": "京急空港線 加算運賃50円（天空橋〜第1・第2相互は特定運賃で除外）" },
-    { "from": "keisei_narita", "to": "narita_airport_terminal_2_3", "line": "KEISEI_MAIN", "ic": 73, "ticket": 80, "note": "京成本線 京成成田〜空港第2ビル 加算運賃相当" },
+    { "from": "keisei_narita", "to": "narita_airport_terminal_2_3", "line": "KEISEI_MAIN", "ic": 140, "ticket": 140, "note": "京成本線 京成成田〜空港第2ビル・成田空港 加算運賃140円（京成成田発着は特定運賃272/280）" },
     { "from": "shin_yokohama", "to": "hazawa_yokohama_kokudai", "line": "SOTETSU_SHIN_YOKOHAMA", "ic": 40, "ticket": 40, "note": "相鉄新横浜線 加算運賃40円" },
     { "from": "hazawa_yokohama_kokudai", "to": "nishiya", "line": "SOTETSU_SHIN_YOKOHAMA", "ic": 30, "ticket": 30, "note": "相鉄新横浜線 加算運賃30円" },
     { "from": "futamatagawa", "to": "minami_makigahara", "line": "SOTETSU_IZUMINO", "ic": 20, "ticket": 20, "note": "相鉄いずみ野線 加算運賃20円" },
@@ -143,7 +162,11 @@
     { "from": "rinku_town", "to": "kansai_airport", "line": "JR_WEST_KANSAIKUUKOUSEN", "ic": 170, "ticket": 170, "addOnGroup": "JRW_KIX", "addOnMax": 220, "note": "JR西日本 関西空港線 りんくうタウン〜関西空港 加算170円（日根野〜関西空港上限220円）" },
     { "from": "minami_chitose", "to": "new_chitose_airport", "line": "JR_HOKKAIDO_CHITOSESEN", "ic": 20, "ticket": 20, "note": "JR北海道 千歳線 南千歳〜新千歳空港 加算運賃20円" },
     { "from": "tayoshi", "to": "miyazaki_airport", "line": "JR_KYUSHU_MIYAZAKIKUUKOUSEN", "ic": 130, "ticket": 130, "note": "JR九州 宮崎空港線 田吉〜宮崎空港 加算運賃130円" },
-    { "from": "kojima", "to": "utazu", "line": "JR_SHIKOKU_HONSHIBISANSEN", "ic": 110, "ticket": 110, "note": "JR四国 本四備讃線 児島〜宇多津 加算運賃110円" }
+    { "from": "kojima", "to": "utazu", "line": "JR_SHIKOKU_HONSHIBISANSEN", "ic": 110, "ticket": 110, "note": "JR四国 本四備讃線 児島〜宇多津 加算運賃110円" },
+    { "from": "sanjo", "to": "jingu_marutamachi", "line": "KEIHAN_OUTOUSEN", "ic": 60, "ticket": 60, "addOnGroup": "KEIHAN_ADDON", "addOnMax": 60, "note": "京阪鴨東線 加算運賃60円（鴨東・中之島通し上限60円）" },
+    { "from": "jingu_marutamachi", "to": "demachiyanagi", "line": "KEIHAN_OUTOUSEN", "ic": 60, "ticket": 60, "addOnGroup": "KEIHAN_ADDON", "addOnMax": 60, "note": "京阪鴨東線 加算運賃60円（鴨東・中之島通し上限60円）" },
+    { "from": "oebashi", "to": "watanabebashi", "line": "KEIHAN_NAKANOSHIMASEN", "ic": 60, "ticket": 60, "addOnGroup": "KEIHAN_ADDON", "addOnMax": 60, "note": "京阪中之島線 渡辺橋・中之島発着 加算運賃60円（上限60円）" },
+    { "from": "watanabebashi", "to": "nakanoshima_3", "line": "KEIHAN_NAKANOSHIMASEN", "ic": 60, "ticket": 60, "addOnGroup": "KEIHAN_ADDON", "addOnMax": 60, "note": "京阪中之島線 渡辺橋・中之島発着 加算運賃60円（上限60円）" }
   ],
   "specialFares": {
     "METRO": [
@@ -167,6 +190,35 @@
     "MEITETSU": [
       { "from": "meitetsu_nagoya", "to": "meitetsu_ichinomiya", "ic": 400, "ticket": 400, "note": "名鉄 名鉄名古屋〜名鉄一宮 特定運賃 (2024-03-16)" },
       { "from": "meitetsu_ichinomiya", "to": "meitetsu_gifu", "ic": 330, "ticket": 330, "note": "名鉄 名鉄一宮〜名鉄岐阜 特定運賃 (2024-03-16)" }
+    ],
+    "KEISEI": [
+      { "from": "keisei_narita", "to": "narita_airport_terminal_2_3", "ic": 272, "ticket": 280, "lines": ["KEISEI_MAIN"], "note": "京成本線 京成成田〜空港第2ビル 特定加算運賃 (2024-03-16)" },
+      { "from": "keisei_narita", "to": "narita_airport_terminal_1", "ic": 272, "ticket": 280, "lines": ["KEISEI_MAIN"], "note": "京成本線 京成成田〜成田空港 特定加算運賃 (2024-03-16)" }
+    ],
+    "NANKAI": [
+      { "from": "rinku_town", "to": "kansai_airport", "ic": 370, "ticket": 370, "lines": ["NANKAI_KUUKOUSEN"], "note": "南海空港線 りんくうタウン〜関西空港 特定運賃" }
+    ],
+    "JR_CENTRAL": [
+      { "from": "nagoya", "to": "kanayama", "ic": 180, "ticket": 180, "note": "JR東海 名古屋〜金山 特定運賃(170)+名古屋BF(+10) (2024-04-01)" },
+      { "from": "nagoya", "to": "gifu", "ic": 480, "ticket": 480, "note": "JR東海 名古屋〜岐阜 特定運賃(470)+名古屋BF(+10) (2024-04-01)" }
     ]
+  },
+  "bfZoneAddOn": {
+    "JR_CENTRAL": {
+      "fare": 10,
+      "note": "JR東海 名古屋地区 鉄道駅バリアフリー料金 +10円 (2024-04-01: 東海道線 豊橋〜大垣・中央線 名古屋〜多治見・関西線 名古屋〜四日市・武豊線・新幹線 豊橋〜岐阜羽島)",
+      "stations": [
+        "toyohashi", "nishi_kozakai", "aichi_mito", "mikawa_otsuka", "mikawa_miya", "gamagori",
+        "mikawa_shiotsu", "sangane", "koda_2", "aimi", "okazaki", "nishi_okazaki", "anjo",
+        "mikawa_anjo", "higashi_kariya", "noda_shimmachi", "kariya", "aizuma", "obu", "kyowa",
+        "minami_odaka", "odaka", "kasadera", "atsuta", "kanayama", "otobashi", "nagoya",
+        "biwajima", "kiyosu", "inazawa", "owari_ichinomiya", "kisogawa", "gifu", "nishi_gifu",
+        "hozumi", "ogaki", "tsurumai", "chikusa", "ozone", "shin_moriyama", "kachigawa_2",
+        "kasugai", "jinryo", "kozoji", "jokoji", "kokokei", "tajimi", "hatta", "haruta",
+        "kanie", "eiwa", "yatomi", "nagashima", "kuwana", "asahi_4", "tomida", "tomidahama",
+        "yokkaichi", "ogawa_3", "owari_morioka", "ishihama", "handa", "okkawa", "kamezaki",
+        "higashi_narawa", "higashiura", "taketoyo", "gifu_hashima"
+      ]
+    }
   }
 }

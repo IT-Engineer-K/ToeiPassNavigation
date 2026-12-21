@@ -243,8 +243,11 @@ function shortOpTag(n02OpName) {
     .slice(0, 6) || n02OpName.slice(0, 6);
 }
 
-// 仕様書第5章準拠: 未確認加算・別体系・地方交通線未実装等により「概算」表示とすべき事業者
+// 仕様書第1・3・5章準拠: 一部未確認・未実装加算/別体系・地方交通線未実装等により「概算」表示とすべき事業者
 const ESTIMATED_OPERATORS = new Set([
+  "KEIO",
+  "SOTETSU",
+  "HAKONE_TOZAN",
   "NEW_SHUTTLE",
   "SEASIDE_LINE",
   "KEIO_BUS",
