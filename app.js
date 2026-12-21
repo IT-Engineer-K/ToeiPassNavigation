@@ -522,7 +522,8 @@
     const lineObj = rootScope.LINES ? rootScope.LINES[seg.lineId] : null;
     const opObj = rootScope.OPERATORS ? rootScope.OPERATORS[seg.operatorId] : null;
     const isToeiFree = Boolean(seg.isToeiFree && options && options.useToeiFreePass);
-    const isApproxFare = !isToeiFree && Boolean(opObj && opObj.fareAccuracy === "estimated");
+    const effectiveAccuracy = seg.fareAccuracy || (lineObj && lineObj.fareAccuracy) || (opObj && opObj.fareAccuracy) || "exact";
+    const isApproxFare = !isToeiFree && effectiveAccuracy === "estimated";
     const isShinkansen = Boolean(lineObj && (lineObj.isShinkansen || lineObj.requiresExpressSurcharge));
     return { isApproxFare, isShinkansen };
   }
@@ -537,7 +538,7 @@
     }
     const notices = [];
     if (hasApproxFare) {
-      notices.push("地方私鉄・第三セクター等の区間は、営業キロに基づく標準距離制の概算運賃を表示しています。実際の運賃とは異なる場合があります。");
+      notices.push("「概算運賃」表示の区間は、標準距離制や未対応の加算・特例等に基づく目安運賃です。実際の運賃とは異なる場合があります。");
     }
     if (hasShinkansen) {
       notices.push("新幹線区間の表示金額は乗車券（運賃）のみです。特急料金（指定席・自由席等）は別途必要です。");

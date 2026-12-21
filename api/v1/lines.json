@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T21:23:51.683Z",
+  "updatedAt": "2026-12-21T21:32:45.142Z",
   "count": 595,
   "lines": {
     "TOEI_BUS_MAIN": {
@@ -3157,7 +3157,41 @@
         "zh-Hans": "京成松户线",
         "zh-Hant": "京成松戶線",
         "ko": "게이세이 마쓰도선"
-      }
+      },
+      "fareTable": [
+        {
+          "maxKm": 5,
+          "ic": 167,
+          "ticket": 170
+        },
+        {
+          "maxKm": 9,
+          "ic": 188,
+          "ticket": 190
+        },
+        {
+          "maxKm": 13,
+          "ic": 209,
+          "ticket": 210
+        },
+        {
+          "maxKm": 17,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 22,
+          "ic": 252,
+          "ticket": 260
+        },
+        {
+          "maxKm": 27,
+          "ic": 272,
+          "ticket": 280
+        }
+      ],
+      "separateFareGroup": true,
+      "fareUpdatedAt": "2023-10-01"
     },
     "OP_MOOKATETSUDOU_MOOKASEN": {
       "id": "OP_MOOKATETSUDOU_MOOKASEN",
@@ -3537,7 +3571,8 @@
         "zh-Hans": "JR西日本 关西线",
         "zh-Hant": "JR西日本 關西線",
         "ko": "JR 서일본 칸사이센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_GANTOKUSEN": {
       "id": "JR_WEST_GANTOKUSEN",
@@ -3621,7 +3656,8 @@
         "zh-Hans": "JR西日本 湖西线",
         "zh-Hant": "JR西日本 湖西線",
         "ko": "JR 서일본 코세이센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_KURESEN": {
       "id": "JR_WEST_KURESEN",
@@ -3663,7 +3699,8 @@
         "zh-Hans": "JR西日本 阪和线",
         "zh-Hant": "JR西日本 阪和線",
         "ko": "JR 서일본 한와센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_SAKURAISEN": {
       "id": "JR_WEST_SAKURAISEN",
@@ -3706,7 +3743,8 @@
         "zh-Hans": "JR西日本 山阴线",
         "zh-Hant": "JR西日本 山陰線",
         "ko": "JR 서일본 산인센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_YAMAGUCHISEN": {
       "id": "JR_WEST_YAMAGUCHISEN",
@@ -3750,7 +3788,8 @@
         "zh-Hans": "JR西日本 山阳线",
         "zh-Hant": "JR西日本 山陽線",
         "ko": "JR 서일본 산요우센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_NANAOSEN": {
       "id": "JR_WEST_NANAOSEN",
@@ -3891,7 +3930,8 @@
         "zh-Hans": "JR西日本 东海道线",
         "zh-Hant": "JR西日本 東海道線",
         "ko": "JR 서일본 토우카이도우센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_NARASEN": {
       "id": "JR_WEST_NARASEN",
@@ -3905,7 +3945,8 @@
         "zh-Hans": "JR西日本 奈良线",
         "zh-Hant": "JR西日本 奈良線",
         "ko": "JR 서일본 나라센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_BANTANSEN": {
       "id": "JR_WEST_BANTANSEN",
@@ -4031,7 +4072,8 @@
         "zh-Hans": "JR西日本 福知山线",
         "zh-Hant": "JR西日本 福知山線",
         "ko": "JR 서일본 후쿠치야마센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_KATAMACHISEN": {
       "id": "JR_WEST_KATAMACHISEN",
@@ -4045,7 +4087,8 @@
         "zh-Hans": "JR西日本 片町线",
         "zh-Hant": "JR西日本 片町線",
         "ko": "JR 서일본 카타마치센"
-      }
+      },
+      "fareClass": "urban"
     },
     "OP_ECHIGOTOKIMEKITETSUDOU_NIHONKAIHISUIRAIN": {
       "id": "OP_ECHIGOTOKIMEKITETSUDOU_NIHONKAIHISUIRAIN",
@@ -7095,7 +7138,35 @@
         "zh-Hans": "箱根登山缆车",
         "zh-Hant": "箱根登山纜車",
         "ko": "하코네 등산 케이블카"
-      }
+      },
+      "fareTable": [
+        {
+          "maxKm": 0.3,
+          "ic": 90,
+          "ticket": 90
+        },
+        {
+          "maxKm": 0.6,
+          "ic": 170,
+          "ticket": 170
+        },
+        {
+          "maxKm": 0.8,
+          "ic": 250,
+          "ticket": 250
+        },
+        {
+          "maxKm": 1,
+          "ic": 340,
+          "ticket": 340
+        },
+        {
+          "maxKm": 2,
+          "ic": 430,
+          "ticket": 430
+        }
+      ],
+      "separateFareGroup": true
     },
     "HAKONE_TOZAN_RAIL": {
       "id": "HAKONE_TOZAN_RAIL",

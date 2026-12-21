@@ -21,6 +21,12 @@ function isFlatFareGroup(fareGroupId) {
   return fareGroupId === "TOEI_BUS" || fareGroupId === "KEIO_BUS" || fareGroupId === "TOEI_ARAKAWA";
 }
 
+function resolveLineFareAccuracy(opObj, lineObj) {
+  if (lineObj && lineObj.fareAccuracy) return lineObj.fareAccuracy;
+  if (opObj && opObj.fareAccuracy) return opObj.fareAccuracy;
+  return "exact";
+}
+
 function lookupFareTable(table, roundedKm, isTicket) {
   const key = isTicket ? "ticket" : "ic";
   const len = table.length;
@@ -181,6 +187,7 @@ function evaluatePath(steps, options) {
         lineColor: lineObj.color,
         lineCode: lineObj.code,
         fareClass: lineObj.fareClass || null,
+        fareAccuracy: resolveLineFareAccuracy(opObj, lineObj),
         dirHint: lineObj.dirHint || "",
         operatorId: lineObj.operator,
         operatorName: opObj.name,
@@ -216,10 +223,14 @@ function evaluatePath(steps, options) {
     } else {
       let combinedKm = segments[i].rawKm;
       let uniformClass = segments[i].fareClass || null;
+      let hasLocalClass = segments[i].fareClass === "local";
+      let hasNonLocalClass = segments[i].fareClass !== "local";
       let j = i + 1;
       while (j < segments.length && getFareGroupId(segments[j].operatorId, segments[j].lineId) === currentFareGroup) {
         combinedKm = Math.round((combinedKm + segments[j].rawKm) * 100) / 100;
         if ((segments[j].fareClass || null) !== uniformClass) uniformClass = null;
+        if (segments[j].fareClass === "local") hasLocalClass = true;
+        else hasNonLocalClass = true;
         j++;
       }
       const roundedCombinedKm = round1(combinedKm);
@@ -263,6 +274,11 @@ function evaluatePath(steps, options) {
         segments[k].fareLabel = isFreePass
           ? "都営無料乗車券"
           : `${opObj.name} 乗継通算`;
+      }
+      if (!isFreePass && !sf && currentOp === "JR" && hasLocalClass && hasNonLocalClass) {
+        for (let k = i; k < j; k++) {
+          segments[k].fareAccuracy = "estimated";
+        }
       }
       totalFare += fare;
       i = j;
@@ -898,6 +914,7 @@ function searchRoutes(fromId, toId, options = {}) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     calculateOperatorFare,
+    resolveLineFareAccuracy,
     formatMinutesToTime,
     evaluatePath,
     buildAdjacencyList,

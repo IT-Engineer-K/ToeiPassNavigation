@@ -480,6 +480,13 @@ function main() {
     if (finalLines[lid]) {
       finalLines[lid].fareTable = cfg.fareTable;
       if (cfg.separateFareGroup) finalLines[lid].separateFareGroup = true;
+      if (cfg.fareUpdatedAt) finalLines[lid].fareUpdatedAt = cfg.fareUpdatedAt;
+      if (cfg.fareAccuracy) finalLines[lid].fareAccuracy = cfg.fareAccuracy;
+    }
+  }
+  for (const [lid, accuracy] of Object.entries(overrides.lineFareAccuracy || {})) {
+    if (finalLines[lid]) {
+      finalLines[lid].fareAccuracy = accuracy;
     }
   }
 

@@ -145,12 +145,12 @@ const JR_HONSHU_TRUNK = sameTier([
 
 // JR西日本 2025年4月1日改定 京阪神拡大電車特定区間（鉄道駅バリアフリー料金10円込）
 const JR_WEST_URBAN_TABLE = sameTier([
-  [3, 150], [6, 180], [10, 200], [15, 240], [20, 320], [25, 410],
-  [30, 490], [35, 580], [40, 660], [45, 750], [50, 840], [60, 960],
-  [70, 1120], [80, 1300], [90, 1460], [100, 1640], [120, 1880],
-  [140, 2210], [160, 2540], [180, 2870], [200, 3200], [220, 3530],
-  [240, 3860], [260, 4190], [280, 4520], [300, 4850], [320, 5180],
-  [340, 5510], [360, 5730], [380, 5950], [400, 6280]
+  [3, 150], [6, 180], [10, 200], [15, 240], [20, 330], [25, 420],
+  [30, 500], [35, 590], [40, 670], [45, 760], [50, 850], [60, 970],
+  [70, 1130], [80, 1310], [90, 1470], [100, 1650], [120, 1890],
+  [140, 2220], [160, 2550], [180, 2880], [200, 3210], [220, 3540],
+  [240, 3870], [260, 4200], [280, 4530], [300, 4860], [320, 5190],
+  [340, 5520], [360, 5740], [380, 5960], [400, 6290]
 ]);
 
 // JR九州 2025年4月1日改定（幹線）
@@ -181,7 +181,7 @@ const JR_HOKKAIDO_TABLE = sameTier([
   [880, 12650], [920, 12980], [960, 13310], [1000, 13640]
 ]);
 
-// JR四国 2023年4月1日改定（幹線）
+// JR四国 2023年5月20日改定（幹線）
 const JR_SHIKOKU_TABLE = sameTier([
   [3, 190], [6, 240], [10, 280], [15, 330], [20, 430], [25, 530],
   [30, 630], [35, 740], [40, 850], [45, 980], [50, 1080], [60, 1240],
@@ -260,11 +260,11 @@ const MAJOR_URBAN_FARE_TABLES = {
 };
 
 const NATIONWIDE_FARE_META = {
-  JR_CENTRAL: { fareUpdatedAt: "2019-10-01", barrierFreeIncluded: false, fareSource: "JR東海 本州3社幹線運賃表" },
+  JR_CENTRAL: { fareUpdatedAt: "2024-04-01", barrierFreeIncluded: false, fareSource: "JR東海 幹線運賃表(2019-10-01) ※名古屋地区BF+10円(2024-04-01)・地方交通線は概算" },
   JR_WEST: { fareUpdatedAt: "2025-04-01", barrierFreeIncluded: true, fareSource: "JR西日本 2025-04-01 京阪神拡大電車特定区間(BF込)＋幹線" },
   JR_KYUSHU: { fareUpdatedAt: "2025-04-01", barrierFreeIncluded: false, fareSource: "JR九州 2025-04-01 幹線運賃改定" },
   JR_HOKKAIDO: { fareUpdatedAt: "2025-04-01", barrierFreeIncluded: false, fareSource: "JR北海道 2025-04-01 幹線運賃改定" },
-  JR_SHIKOKU: { fareUpdatedAt: "2023-04-01", barrierFreeIncluded: false, fareSource: "JR四国 2023-04-01 幹線運賃改定" },
+  JR_SHIKOKU: { fareUpdatedAt: "2023-05-20", barrierFreeIncluded: false, fareSource: "JR四国 2023-05-20 幹線運賃改定" },
   OSAKA_METRO: { fareUpdatedAt: "2025-01-19", barrierFreeIncluded: true, fareSource: "Osaka Metro 2023-04-01(BF10円込)＋2025-01-19 夢洲加算" },
   KYOTO_SUBWAY: { fareUpdatedAt: "2019-10-01", barrierFreeIncluded: false, fareSource: "京都市営地下鉄 2019-10-01" },
   KOBE_SUBWAY: { fareUpdatedAt: "2019-10-01", barrierFreeIncluded: false, fareSource: "神戸市営地下鉄 2019-10-01" },

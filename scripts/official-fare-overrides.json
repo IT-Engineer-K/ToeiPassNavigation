@@ -53,9 +53,13 @@
     ],
     "urban": [
       "JR_WEST_OOSAKAKANJOUSEN", "JR_WEST_SAKURAJIMASEN", "JR_WEST_JRTOUZAISEN",
-      "JR_WEST_OOSAKAHIGASHISEN", "JR_WEST_KANSAIKUUKOUSEN"
+      "JR_WEST_OOSAKAHIGASHISEN", "JR_WEST_KANSAIKUUKOUSEN",
+      "JR_WEST_TOUKAIDOUSEN", "JR_WEST_SANYOUSEN", "JR_WEST_HANWASEN",
+      "JR_WEST_KANSAISEN", "JR_WEST_FUKUCHIYAMASEN", "JR_WEST_KATAMACHISEN",
+      "JR_WEST_NARASEN", "JR_WEST_KOSEISEN", "JR_WEST_SANINSEN"
     ]
   },
+  "lineFareAccuracy": {},
   "lineFareTables": {
     "KEISEI_NARITA_SKY": {
       "separateFareGroup": true,
@@ -99,6 +103,28 @@
     "TOKYU_KODOMONOKUNI": {
       "separateFareGroup": true,
       "fareTable": [{ "maxKm": 10, "ic": 157, "ticket": 160 }]
+    },
+    "KEISEI_MATSUDO": {
+      "separateFareGroup": true,
+      "fareUpdatedAt": "2023-10-01",
+      "fareTable": [
+        { "maxKm": 5, "ic": 167, "ticket": 170 },
+        { "maxKm": 9, "ic": 188, "ticket": 190 },
+        { "maxKm": 13, "ic": 209, "ticket": 210 },
+        { "maxKm": 17, "ic": 230, "ticket": 230 },
+        { "maxKm": 22, "ic": 252, "ticket": 260 },
+        { "maxKm": 27, "ic": 272, "ticket": 280 }
+      ]
+    },
+    "HAKONE_CABLE": {
+      "separateFareGroup": true,
+      "fareTable": [
+        { "maxKm": 0.3, "ic": 90, "ticket": 90 },
+        { "maxKm": 0.6, "ic": 170, "ticket": 170 },
+        { "maxKm": 0.8, "ic": 250, "ticket": 250 },
+        { "maxKm": 1.0, "ic": 340, "ticket": 340 },
+        { "maxKm": 2.0, "ic": 430, "ticket": 430 }
+      ]
     }
   },
   "edgeAddOnFares": [

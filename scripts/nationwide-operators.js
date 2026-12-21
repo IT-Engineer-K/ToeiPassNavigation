@@ -243,6 +243,25 @@ function shortOpTag(n02OpName) {
     .slice(0, 6) || n02OpName.slice(0, 6);
 }
 
+// 仕様書第5章準拠: 未確認加算・別体系・地方交通線未実装等により「概算」表示とすべき事業者
+const ESTIMATED_OPERATORS = new Set([
+  "NEW_SHUTTLE",
+  "SEASIDE_LINE",
+  "KEIO_BUS",
+  "TAMA_MONORAIL",
+  "KOBE_SUBWAY",
+  "KINTETSU",
+  "HANKYU",
+  "HANSHIN",
+  "MEITETSU",
+  "KEIHAN",
+  "JR_CENTRAL",
+  "JR_WEST",
+  "JR_HOKKAIDO",
+  "JR_KYUSHU",
+  "JR_SHIKOKU"
+]);
+
 function makeOperatorRegistry(opKanaSeed = {}) {
   const operators = {};
   for (const [id, op] of Object.entries(KANTO_OPERATORS)) {
@@ -251,7 +270,9 @@ function makeOperatorRegistry(opKanaSeed = {}) {
       copy.fareTable = JR_EAST_EXTENDED;
       copy.localFareTable = JR_EAST_LOCAL;
     }
-    if (id !== "TRANSFER_WALK") copy.fareAccuracy = "exact";
+    if (id !== "TRANSFER_WALK") {
+      copy.fareAccuracy = ESTIMATED_OPERATORS.has(id) ? "estimated" : "exact";
+    }
     operators[id] = copy;
   }
 
@@ -277,7 +298,7 @@ function makeOperatorRegistry(opKanaSeed = {}) {
         name: major.name,
         isFreeWithToeiPass: false,
         badgeColor: major.badgeColor,
-        fareAccuracy: "exact",
+        fareAccuracy: ESTIMATED_OPERATORS.has(major.id) ? "estimated" : "exact",
         ...(meta.fareUpdatedAt ? { fareUpdatedAt: meta.fareUpdatedAt } : {}),
         ...(meta.barrierFreeIncluded !== undefined ? { barrierFreeIncluded: meta.barrierFreeIncluded } : {}),
         ...(meta.fareSource ? { fareSource: meta.fareSource } : {}),

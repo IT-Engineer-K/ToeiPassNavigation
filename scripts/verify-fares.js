@@ -36,7 +36,7 @@ function loadTransitRouter() {
     sandbox
   );
 
-  return { data, api: sandbox.__API };
+  return { data, api: sandbox.__API, sandbox };
 }
 
 function findLineRestrictedPath(edges, fromId, toId, allowedLineIds) {
@@ -166,7 +166,42 @@ function verifyOperatorTableBoundaries(api) {
     220,
     "JR_EAST_LOCAL (JR_HACHIKO 8km) must be 220"
   );
-  console.log(`✅ 主要事業者 運賃テーブル境界値検証 PASS (${cases.length + 1}件)`);
+
+  // JR西日本 京阪神拡大電車特定区間 (2025-04-01 鉄道駅BF+10円込) 16〜400km
+  const jrwUrbanCases = [
+    [20.0, 330], [25.0, 420], [30.0, 500], [35.0, 590],
+    [40.0, 670], [45.0, 760], [50.0, 850], [60.0, 970],
+    [100.0, 1650], [200.0, 3210], [400.0, 6290]
+  ];
+  for (const [km, expected] of jrwUrbanCases) {
+    const actual = api.calculateOperatorFare("JR_WEST", km, { useToeiFreePass: false, fareType: "ic" }, "JR_WEST_TOUKAIDOUSEN", "urban");
+    assert.strictEqual(actual, expected, `JR_WEST urban (${km}km): expected ¥${expected}, got ¥${actual}`);
+  }
+
+  // 京成松戸線 (2023-10-01 別運賃表)
+  const matsudCases = [
+    [5.0, "ic", 167], [5.0, "ticket", 170],
+    [9.0, "ic", 188], [9.0, "ticket", 190],
+    [13.0, "ic", 209], [13.0, "ticket", 210],
+    [17.0, "ic", 230], [17.0, "ticket", 230],
+    [22.0, "ic", 252], [22.0, "ticket", 260],
+    [27.0, "ic", 272], [27.0, "ticket", 280]
+  ];
+  for (const [km, fareType, expected] of matsudCases) {
+    const actual = api.calculateOperatorFare("KEISEI", km, { useToeiFreePass: false, fareType }, "KEISEI_MATSUDO");
+    assert.strictEqual(actual, expected, `KEISEI_MATSUDO (${km}km, ${fareType}): expected ¥${expected}, got ¥${actual}`);
+  }
+
+  // 箱根登山ケーブルカー (分離運賃表)
+  const cableCases = [
+    [0.2, 90], [0.5, 170], [0.8, 250], [1.0, 340], [1.2, 430]
+  ];
+  for (const [km, expected] of cableCases) {
+    const actual = api.calculateOperatorFare("HAKONE_TOZAN", km, { useToeiFreePass: false, fareType: "ic" }, "HAKONE_CABLE");
+    assert.strictEqual(actual, expected, `HAKONE_CABLE (${km}km): expected ¥${expected}, got ¥${actual}`);
+  }
+
+  console.log(`✅ 主要事業者 運賃テーブル境界値検証 PASS (${cases.length + 1 + jrwUrbanCases.length + matsudCases.length + cableCases.length}件)`);
 }
 
 function verifyMusashiKoganeiToKitaSenjuFiveRoutes(data, api) {
@@ -418,6 +453,78 @@ function verifyReferenceRoutes(data, api) {
       fareType: "ic",
       useToeiFreePass: false,
       expectedFare: 230
+    },
+    {
+      name: "JR西日本 大阪→三ノ宮 (東海道線・京阪神拡大電車特定区間 BF込)",
+      fromId: "osaka",
+      toId: "sannomiya_2",
+      lineIds: ["JR_WEST_TOUKAIDOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 590
+    },
+    {
+      name: "JR西日本 大阪→京都 (東海道線・京阪神拡大電車特定区間 BF込)",
+      fromId: "osaka",
+      toId: "kyoto",
+      lineIds: ["JR_WEST_TOUKAIDOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 760
+    },
+    {
+      name: "京成松戸線 松戸→新鎌ヶ谷 (2023-10-01別表 IC)",
+      fromId: "matsudo",
+      toId: "shin_kamagaya",
+      lineIds: ["KEISEI_MATSUDO"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 209
+    },
+    {
+      name: "京成松戸線 松戸→京成津田沼 (2023-10-01別表 IC)",
+      fromId: "matsudo",
+      toId: "keisei_tsudanuma",
+      lineIds: ["KEISEI_MATSUDO"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 272
+    },
+    {
+      name: "京成松戸線 松戸→京成津田沼 (2023-10-01別表 きっぷ)",
+      fromId: "matsudo",
+      toId: "keisei_tsudanuma",
+      lineIds: ["KEISEI_MATSUDO"],
+      fareType: "ticket",
+      useToeiFreePass: false,
+      expectedFare: 280
+    },
+    {
+      name: "京成松戸線＋本線 松戸→京成津田沼→京成船橋 (別運賃併算)",
+      fromId: "matsudo",
+      toId: "keisei_funabashi",
+      lineIds: ["KEISEI_MATSUDO", "KEISEI_MAIN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 439
+    },
+    {
+      name: "箱根登山ケーブルカー 強羅→早雲山",
+      fromId: "g_ra",
+      toId: "s_unzan",
+      lineIds: ["HAKONE_CABLE"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 430
+    },
+    {
+      name: "箱根登山鉄道＋ケーブルカー 小田原→強羅→早雲山 (別運賃併算)",
+      fromId: "odawara",
+      toId: "s_unzan",
+      lineIds: ["HAKONE_TOZAN_RAIL", "HAKONE_CABLE"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 1200
     }
   ];
 
@@ -436,8 +543,63 @@ function verifyReferenceRoutes(data, api) {
   console.log(`✅ 主要基準区間 運賃検証 PASS (${referenceCases.length}区間)`);
 }
 
+function verifyFareAccuracyAndMetadata(data, api) {
+  assert.strictEqual(data.operators.JR_SHIKOKU.fareUpdatedAt, "2023-05-20", "JR_SHIKOKU fareUpdatedAt must be 2023-05-20");
+  assert.strictEqual(data.operators.JR_CENTRAL.fareUpdatedAt, "2024-04-01", "JR_CENTRAL fareUpdatedAt must be 2024-04-01");
+  assert.strictEqual(data.lines.KEISEI_MATSUDO.separateFareGroup, true, "KEISEI_MATSUDO must have separateFareGroup=true");
+  assert.strictEqual(data.lines.HAKONE_CABLE.separateFareGroup, true, "HAKONE_CABLE must have separateFareGroup=true");
+
+  const expectedExactOps = [
+    "TOEI", "TOEI_BUS", "METRO", "JR", "KEIO", "SEIBU", "TOBU", "TOKYU", "ODAKYU", "KEIKYU",
+    "KEISEI", "SOTETSU", "MIR", "YURIKAMOME", "TWR", "HOKUSO", "TOYO_RAPID", "SAITAMA_RAILWAY",
+    "MINATOMIRAI", "YOKOHAMA_SUBWAY", "ENODEN", "SHONAN_MONORAIL", "TOKYO_MONORAIL",
+    "CHIBA_MONORAIL", "SHIBAYAMA", "RYUTETSU", "DISNEY_RESORT", "YAMAMAN", "HAKONE_TOZAN",
+    "OSAKA_METRO", "KYOTO_SUBWAY", "NAGOYA_SUBWAY", "FUKUOKA_SUBWAY", "SAPPORO_SUBWAY",
+    "SENDAI_SUBWAY", "NANKAI", "NISHITETSU", "OKINAWA_MONORAIL", "HIROSHIMA_TRAM"
+  ];
+  const expectedEstimatedOps = [
+    "NEW_SHUTTLE", "SEASIDE_LINE", "KEIO_BUS", "TAMA_MONORAIL", "KOBE_SUBWAY",
+    "KINTETSU", "HANKYU", "HANSHIN", "MEITETSU", "KEIHAN",
+    "JR_CENTRAL", "JR_WEST", "JR_HOKKAIDO", "JR_KYUSHU", "JR_SHIKOKU"
+  ];
+  for (const opId of expectedExactOps) {
+    assert.strictEqual(data.operators[opId].fareAccuracy, "exact", `${opId} must have fareAccuracy=exact`);
+  }
+  for (const opId of expectedEstimatedOps) {
+    assert.strictEqual(data.operators[opId].fareAccuracy, "estimated", `${opId} must have fareAccuracy=estimated`);
+  }
+
+  // 路線単位判定 & JR東日本 幹線・地方交通線またがり判定
+  const { edges } = data;
+  const omeSteps = findLineRestrictedPath(edges, "tachikawa", "haijima", ["JR_OME"]);
+  const hachikoSteps = findLineRestrictedPath(edges, "haijima", "komagawa", ["JR_HACHIKO"]);
+  const omeRoute = api.evaluatePath(omeSteps, { useToeiFreePass: false, fareType: "ic" });
+  const hachikoRoute = api.evaluatePath(hachikoSteps, { useToeiFreePass: false, fareType: "ic" });
+  const straddleRoute = api.evaluatePath([...omeSteps, ...hachikoSteps], { useToeiFreePass: false, fareType: "ic" });
+  assert.strictEqual(omeRoute.segments[0].fareAccuracy, "exact", "JR_OME alone must be exact");
+  assert.strictEqual(hachikoRoute.segments[0].fareAccuracy, "exact", "JR_HACHIKO alone must be exact");
+  assert(
+    straddleRoute.segments.every((s) => s.fareAccuracy === "estimated"),
+    "JR trunk + local straddle must downgrade segment fareAccuracy to estimated"
+  );
+
+  const jrwRoute = api.evaluatePath(
+    findLineRestrictedPath(edges, "osaka", "sannomiya_2", ["JR_WEST_TOUKAIDOUSEN"]),
+    { useToeiFreePass: false, fareType: "ic" }
+  );
+  assert.strictEqual(jrwRoute.segments[0].fareAccuracy, "estimated", "JR_WEST segment must carry fareAccuracy=estimated");
+
+  const matsudRoute = api.evaluatePath(
+    findLineRestrictedPath(edges, "matsudo", "keisei_tsudanuma", ["KEISEI_MATSUDO"]),
+    { useToeiFreePass: false, fareType: "ic" }
+  );
+  assert.strictEqual(matsudRoute.segments[0].fareAccuracy, "exact", "KEISEI_MATSUDO segment must be exact");
+
+  console.log(`✅ fareAccuracy厳格化・改定日メタ・路線単位判定検証 PASS (${expectedExactOps.length} exact / ${expectedEstimatedOps.length} estimated)`);
+}
+
 function logPhase3Handoff() {
-  console.log("ℹ️ Phase 3 引き継ぎ対象: fareAccuracy厳格化（UI概算表示制御）・Android同期(ToeiPassNavi)・QA/監査");
+  console.log("ℹ️ 次ホップ引き継ぎ対象: Hop 5 Android同期(ToeiPassNavi)・Hop 6 QA/監査");
 }
 
 function main() {
@@ -445,6 +607,7 @@ function main() {
   verifyOperatorTableBoundaries(api);
   verifyMusashiKoganeiToKitaSenjuFiveRoutes(data, api);
   verifyReferenceRoutes(data, api);
+  verifyFareAccuracyAndMetadata(data, api);
   logPhase3Handoff();
   console.log("🎉 verify-fares.js 全スイート PASS");
 }
