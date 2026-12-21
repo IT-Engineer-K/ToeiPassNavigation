@@ -396,8 +396,56 @@ function testKantoAndNationwideData() {
   console.log(`✅ 首都圏互換＆全国9,043駅経路探索テスト PASS (${bundle.stations.length}駅 / ${bundle.edges.length}区間)`);
 }
 
+function testSubTenthKmAccumulationPrecision() {
+  const operators = {
+    TEST_OP: {
+      id: "TEST_OP",
+      name: "テスト電鉄",
+      isFreeWithToeiPass: false,
+      badgeColor: "#0284c7",
+      fareTable: [
+        { maxKm: 3, ic: 150, ticket: 150 },
+        { maxKm: 10, ic: 210, ticket: 210 }
+      ]
+    }
+  };
+  const lines = {
+    L1: { id: "L1", name: "テスト1号線", operator: "TEST_OP", color: "#0284c7", code: "T1" },
+    L2: { id: "L2", name: "テスト2号線", operator: "TEST_OP", color: "#0284c7", code: "T2" }
+  };
+  const stations = [
+    { id: "a", name: "駅A", kana: "えきa", area: "テスト", barrierFree: "" },
+    { id: "b", name: "駅B", kana: "えきb", area: "テスト", barrierFree: "" },
+    { id: "c", name: "駅C", kana: "えきc", area: "テスト", barrierFree: "" },
+    { id: "d", name: "駅D", kana: "えきd", area: "テスト", barrierFree: "" }
+  ];
+  // 1.04 + 1.04 = 2.08 (L1), + 1.04 (L2) = 3.12 -> round1 = 3.1 (> 3.0 -> 210 yen)
+  // Per-edge 0.1km rounding would give 1.0 + 1.0 + 1.0 = 3.0 (150 yen)
+  const edges = [
+    { from: "a", to: "b", line: "L1", minutes: 2, km: 1.04 },
+    { from: "b", to: "c", line: "L1", minutes: 2, km: 1.04 },
+    { from: "c", to: "d", line: "L2", minutes: 2, km: 1.04 }
+  ];
+  const dataCode = `
+    const OPERATORS = ${JSON.stringify(operators)};
+    const LINES = ${JSON.stringify(lines)};
+    const STATIONS = ${JSON.stringify(stations)};
+    const EDGES = ${JSON.stringify(edges)};
+  `;
+  const api = createRouterContext(dataCode);
+  const routes = api.searchRoutes("a", "d", { useToeiFreePass: false, fareType: "ic" });
+  assert(routes.length > 0);
+  assert.strictEqual(routes[0].totalKm, 3.1);
+  assert.strictEqual(routes[0].totalFare, 210);
+  assert.strictEqual(routes[0].segments[0].km, 2.1);
+  assert.strictEqual(routes[0].segments[1].km, 1.0);
+  assert(routes[0].segments[0].fareLabel.includes("(3.1km)"), `Expected 3.1km label, got ${routes[0].segments[0].fareLabel}`);
+  console.log("✅ 0.01km高精度合算＆UI 0.1km丸めテスト PASS");
+}
+
 testExistingDatasetAndParity();
 testOver42StepsRoute();
+testSubTenthKmAccumulationPrecision();
 benchmarkScale(1500, 500);
 benchmarkScale(9000, 2000);
 benchmarkRealisticRailNetwork(100, 90);

@@ -189,16 +189,19 @@ function extractLineEdgesFromN02(stFeats, rsFeats, groupResolve, maxSearchKm = 1
       if (d > maxSearchKm) break;
 
       const gs = ptToGroups.get(u);
-      if (gs && !gs.has(startG)) {
+      if (gs) {
+        let hitOther = false;
         const gMidMap = ptToGroupMidDist.get(u);
         for (const targetG of gs) {
+          if (targetG === startG) continue;
+          hitOther = true;
           const targetMid = gMidMap ? (gMidMap.get(targetG) || 0) : 0;
           const totalD = d + targetMid;
           const [a, b] = startG < targetG ? [startG, targetG] : [targetG, startG];
           const ek = `${a}|${b}`;
           if (!edges.has(ek) || totalD < edges.get(ek)) edges.set(ek, totalD);
         }
-        continue;
+        if (hitOther && !gs.has(startG)) continue;
       }
       for (const nb of adj.get(u) || []) {
         const nd = d + nb.len;

@@ -147,7 +147,7 @@ function evaluatePath(steps, options) {
       let combinedKm = segments[i].rawKm;
       let j = i + 1;
       while (j < segments.length && getFareGroupId(segments[j].operatorId, segments[j].lineId) === currentFareGroup) {
-        combinedKm += segments[j].rawKm;
+        combinedKm = Math.round((combinedKm + segments[j].rawKm) * 100) / 100;
         j++;
       }
       const roundedCombinedKm = round1(combinedKm);
@@ -202,7 +202,7 @@ function evaluatePath(steps, options) {
     totalMinutes,
     departTime: formatMinutesToTime(departTotalMins),
     arriveTime: formatMinutesToTime(arriveTotalMins),
-    totalKm: round1(segments.reduce((acc, s) => acc + s.rawKm, 0))
+    totalKm: round1(Math.round(segments.reduce((acc, s) => acc + s.rawKm, 0) * 100) / 100)
   };
 }
 
