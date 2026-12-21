@@ -368,6 +368,31 @@ function testKantoAndNationwideData() {
   const nagasakiKanda = byName.get("神田（長崎）");
   assert(nagasakiKanda && nagasakiKanda.area === "長崎県", "神田（長崎） must be disambiguated to 長崎県");
 
+  // 6. 最安モード逆転防止 & 都電荒川線・舎人ライナー・都営地下鉄運賃テスト
+  for (const [fromId, toId, pass] of [
+    ["tokyo", "hakata", false],
+    ["tokyo", "sapporo", true],
+    ["etchuunakajima", "kaizaki", false]
+  ]) {
+    const r = api.searchRoutes(fromId, toId, { useToeiFreePass: pass });
+    assert(r.length > 0, `Route required for ${fromId} -> ${toId}`);
+    const minFare = Math.min(...r.map((x) => x.totalFare));
+    const cheapRoute = r.find((x) => x.badges.some((b) => b.text === "安"));
+    assert(cheapRoute, `Cheapest badge missing for ${fromId} -> ${toId}`);
+    assert.strictEqual(cheapRoute.totalFare, minFare, `Cheapest fare ${cheapRoute.totalFare} > min ${minFare} for ${fromId}->${toId}`);
+  }
+
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 5.1, { useToeiFreePass: false, fareType: "ic" }, "TOEI_ARAKAWA"), 168);
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 5.1, { useToeiFreePass: false, fareType: "ticket" }, "TOEI_ARAKAWA"), 170);
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 1.8, { useToeiFreePass: false, fareType: "ic" }, "TOEI_TONERI"), 168);
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 3.5, { useToeiFreePass: false, fareType: "ic" }, "TOEI_TONERI"), 231);
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 6.0, { useToeiFreePass: false, fareType: "ticket" }, "TOEI_TONERI"), 290);
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 9.0, { useToeiFreePass: false, fareType: "ic" }, "TOEI_TONERI"), 335);
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 3.0, { useToeiFreePass: false, fareType: "ic" }, "TOEI_OEDO"), 178);
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 12.0, { useToeiFreePass: false, fareType: "ic" }, "TOEI_OEDO"), 272);
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 12.0, { useToeiFreePass: false, fareType: "ticket" }, "TOEI_OEDO"), 280);
+  assert.strictEqual(api.calculateOperatorFare("TOEI", 30.0, { useToeiFreePass: false, fareType: "ic" }, "TOEI_OEDO"), 430);
+
   console.log(`✅ 首都圏互換＆全国9,043駅経路探索テスト PASS (${bundle.stations.length}駅 / ${bundle.edges.length}区間)`);
 }
 

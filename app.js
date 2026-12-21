@@ -143,7 +143,7 @@
   function resolveTypedStation(inputEl, currentId) {
     const typed = inputEl.value.trim();
     if (!typed) {
-      return { ok: true, id: currentId };
+      return { ok: false, empty: true, typed: "" };
     }
     const exactExisting = getStationById(currentId);
     if (exactExisting && exactExisting.name === typed) {
@@ -160,6 +160,14 @@
   function setupAutocomplete(inputEl, suggestEl, clearBtn, getSelectedId, onSelectCallback) {
     let focusedIdx = -1;
     let currentMatches = [];
+    let blurTimerId = null;
+
+    function cancelPendingBlur() {
+      if (blurTimerId !== null) {
+        clearTimeout(blurTimerId);
+        blurTimerId = null;
+      }
+    }
 
     function updateFocusHighlight() {
       const items = suggestEl.querySelectorAll(".suggest-item[data-id]");
@@ -173,6 +181,7 @@
 
     function selectStation(st) {
       if (!st) return;
+      cancelPendingBlur();
       inputEl.value = st.name;
       suggestEl.classList.remove("open");
       focusedIdx = -1;
@@ -225,7 +234,10 @@
       });
     }
 
-    inputEl.addEventListener("focus", () => renderList(inputEl.value));
+    inputEl.addEventListener("focus", () => {
+      cancelPendingBlur();
+      renderList(inputEl.value);
+    });
 
     inputEl.addEventListener("input", () => {
       renderList(inputEl.value);
@@ -264,13 +276,16 @@
     });
 
     inputEl.addEventListener("blur", () => {
-      setTimeout(() => {
+      cancelPendingBlur();
+      const valueAtBlur = inputEl.value;
+      blurTimerId = setTimeout(() => {
+        blurTimerId = null;
         suggestEl.classList.remove("open");
         focusedIdx = -1;
         if (!isDataReady) return;
+        if (inputEl.value !== valueAtBlur) return;
         const typed = inputEl.value.trim();
         if (!typed) {
-          inputEl.value = getStationName(getSelectedId());
           return;
         }
         const matches = filterStations(typed);
@@ -282,7 +297,12 @@
       }, 160);
     });
 
+    clearBtn.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+    });
+
     clearBtn.addEventListener("click", () => {
+      cancelPendingBlur();
       inputEl.value = "";
       inputEl.focus();
       renderList("");
@@ -392,12 +412,20 @@
     const recordHistory = Boolean(opts.recordHistory);
     const fromCheck = resolveTypedStation(fromInput, selectedFromId);
     if (!fromCheck.ok) {
-      showValidationMessage(`出発駅「${fromCheck.typed}」が見つかりません。候補から駅を選択してください。`);
+      showValidationMessage(
+        fromCheck.empty
+          ? "出発駅を入力または候補から選択してください。"
+          : `出発駅「${fromCheck.typed}」が見つかりません。候補から駅を選択してください。`
+      );
       return;
     }
     const toCheck = resolveTypedStation(toInput, selectedToId);
     if (!toCheck.ok) {
-      showValidationMessage(`到着駅「${toCheck.typed}」が見つかりません。候補から駅を選択してください。`);
+      showValidationMessage(
+        toCheck.empty
+          ? "到着駅を入力または候補から選択してください。"
+          : `到着駅「${toCheck.typed}」が見つかりません。候補から駅を選択してください。`
+      );
       return;
     }
 
@@ -725,10 +753,18 @@
   setupAutocomplete(fromInput, fromSuggest, clearFromBtn, () => selectedFromId, (id) => { selectedFromId = id; });
   setupAutocomplete(toInput, toSuggest, clearToBtn, () => selectedToId, (id) => { selectedToId = id; });
 
+  homeQuickBtn.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+  });
+
   homeQuickBtn.addEventListener("click", () => {
     selectedFromId = "musashi_koganei";
     syncInputsFromState();
     runSearch({ recordHistory: true });
+  });
+
+  swapBtn.addEventListener("mousedown", (e) => {
+    e.preventDefault();
   });
 
   swapBtn.addEventListener("click", () => {
@@ -801,7 +837,7 @@
       if (searchBtn) searchBtn.disabled = true;
       showLoadingState();
     }
-    return fetch("./transit-data.json")
+    return fetch("./transit-data.json?v=20261221")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();

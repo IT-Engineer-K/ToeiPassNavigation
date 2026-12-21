@@ -2,40 +2,69 @@
 // 都営交通無料乗車券（乗車証）専用 ルート検索・運賃・時刻・バリアフリー計算エンジン
 // ============================================================================
 
+function round1(x) {
+  return Math.round((x + Number.EPSILON) * 10) / 10;
+}
+
+function getFareGroupId(operatorId, lineId) {
+  if (operatorId === "TOEI") {
+    if (lineId === "TOEI_ARAKAWA") return "TOEI_ARAKAWA";
+    if (lineId === "TOEI_TONERI") return "TOEI_TONERI";
+  }
+  return operatorId;
+}
+
+function isFlatFareGroup(fareGroupId) {
+  return fareGroupId === "TOEI_BUS" || fareGroupId === "KEIO_BUS" || fareGroupId === "TOEI_ARAKAWA";
+}
+
 /**
  * 事業者と乗車距離(km)から支払運賃を計算する（余計な「おトク額」比較は出さない）
  */
-function calculateOperatorFareFromObj(op, operatorId, km, options) {
+function calculateOperatorFareFromObj(op, operatorId, km, options, lineId = null) {
   if (!op) return 0;
 
-  if (op.isFreeWithToeiPass && options.useToeiFreePass) {
+  if (op.isFreeWithToeiPass && options && options.useToeiFreePass) {
     return 0;
   }
 
+  const isTicket = Boolean(options && options.fareType === "ticket");
+  const roundedKm = round1(km);
+
   if (operatorId === "TOEI") {
-    if (km <= 4) return 180;
-    if (km <= 9) return 220;
-    if (km <= 15) return 270;
-    if (km <= 21) return 320;
-    return 380;
+    if (lineId === "TOEI_ARAKAWA") {
+      return isTicket ? 170 : 168;
+    }
+    if (lineId === "TOEI_TONERI") {
+      if (roundedKm <= 2) return isTicket ? 170 : 168;
+      if (roundedKm <= 4) return isTicket ? 240 : 231;
+      if (roundedKm <= 7) return isTicket ? 290 : 283;
+      return isTicket ? 340 : 335;
+    }
+    if (roundedKm <= 4) return isTicket ? 180 : 178;
+    if (roundedKm <= 9) return 220;
+    if (roundedKm <= 15) return isTicket ? 280 : 272;
+    if (roundedKm <= 21) return isTicket ? 330 : 325;
+    if (roundedKm <= 27) return isTicket ? 380 : 377;
+    return 430;
   }
   if (operatorId === "TOEI_BUS" || operatorId === "KEIO_BUS") {
     return op.flatFare || 210;
   }
   if (op.fareTable && op.fareTable.length > 0) {
-    const key = options.fareType === "ticket" ? "ticket" : "ic";
+    const key = isTicket ? "ticket" : "ic";
     const table = op.fareTable;
     const len = table.length;
     for (let i = 0; i < len; i++) {
-      if (km <= table[i].maxKm) return table[i][key];
+      if (roundedKm <= table[i].maxKm) return table[i][key];
     }
     return table[len - 1][key];
   }
   return 0;
 }
 
-function calculateOperatorFare(operatorId, km, options) {
-  return calculateOperatorFareFromObj(OPERATORS[operatorId], operatorId, km, options);
+function calculateOperatorFare(operatorId, km, options, lineId = null) {
+  return calculateOperatorFareFromObj(OPERATORS[operatorId], operatorId, km, options, lineId);
 }
 
 /**
@@ -93,23 +122,24 @@ function evaluatePath(steps, options) {
   let i = 0;
   while (i < segments.length) {
     const currentOp = segments[i].operatorId;
+    const currentFareGroup = getFareGroupId(currentOp, segments[i].lineId);
     const opObj = OPERATORS[currentOp];
-    if (currentOp === "TOEI_BUS" || currentOp === "KEIO_BUS") {
-      const fare = calculateOperatorFare(currentOp, segments[i].km, options);
+    if (isFlatFareGroup(currentFareGroup)) {
+      const fare = calculateOperatorFare(currentOp, segments[i].km, options, segments[i].lineId);
       segments[i].fare = fare;
       segments[i].fareLabel = (opObj.isFreeWithToeiPass && options.useToeiFreePass)
         ? "都営無料乗車券"
-        : `${opObj.name}`;
+        : (currentFareGroup === "TOEI_ARAKAWA" ? segments[i].lineName : `${opObj.name}`);
       totalFare += fare;
       i++;
     } else {
       let combinedKm = segments[i].km;
       let j = i + 1;
-      while (j < segments.length && segments[j].operatorId === currentOp) {
+      while (j < segments.length && getFareGroupId(segments[j].operatorId, segments[j].lineId) === currentFareGroup) {
         combinedKm += segments[j].km;
         j++;
       }
-      const fare = calculateOperatorFare(currentOp, combinedKm, options);
+      const fare = calculateOperatorFare(currentOp, combinedKm, options, segments[i].lineId);
       segments[i].fare = fare;
       segments[i].fareLabel = (opObj.isFreeWithToeiPass && options.useToeiFreePass)
         ? "都営無料乗車券"
@@ -232,7 +262,21 @@ class MinHeap {
   }
 }
 
+let cachedGraphWithBus = null;
+let cachedGraphWithoutBus = null;
+
 function buildCompiledGraph(includeToeiBus = true) {
+  const cached = includeToeiBus ? cachedGraphWithBus : cachedGraphWithoutBus;
+  if (
+    cached &&
+    cached.stationsRef === STATIONS &&
+    cached.edgesRef === EDGES &&
+    cached.linesRef === LINES &&
+    cached.operatorsRef === OPERATORS
+  ) {
+    return cached;
+  }
+
   const stationCount = STATIONS.length;
   const stationIdToIdx = new Map();
   const stationIds = new Array(stationCount);
@@ -245,12 +289,20 @@ function buildCompiledGraph(includeToeiBus = true) {
   const opKeys = Object.keys(OPERATORS);
   const opIdToIdx = new Map();
   const opObjs = new Array(opKeys.length);
-  const opIsBus = new Uint8Array(opKeys.length);
   for (let i = 0; i < opKeys.length; i++) {
     const id = opKeys[i];
     opIdToIdx.set(id, i);
     opObjs[i] = OPERATORS[id];
-    opIsBus[i] = (id === "TOEI_BUS" || id === "KEIO_BUS") ? 1 : 0;
+  }
+
+  const fareGroupIdToIdx = new Map();
+  function getFareGroupIndex(groupId) {
+    let idx = fareGroupIdToIdx.get(groupId);
+    if (idx === undefined) {
+      idx = fareGroupIdToIdx.size;
+      fareGroupIdToIdx.set(groupId, idx);
+    }
+    return idx;
   }
 
   const lineKeys = Object.keys(LINES);
@@ -280,13 +332,16 @@ function buildCompiledGraph(includeToeiBus = true) {
     ) {
       continue;
     }
-    const isBus = opIsBus[opIdx] === 1;
+    const fareGroupId = getFareGroupId(lineObj.operator, edge.line);
+    const fareGroupIdx = getFareGroupIndex(fareGroupId);
+    const isBus = isFlatFareGroup(fareGroupId);
     adj[fromIdx].push({
       toIdx,
       toId: edge.to,
       lineIdx,
       lineId: edge.line,
       opIdx,
+      fareGroupIdx,
       isBus,
       minutes: edge.minutes,
       km: edge.km
@@ -297,13 +352,18 @@ function buildCompiledGraph(includeToeiBus = true) {
       lineIdx,
       lineId: edge.line,
       opIdx,
+      fareGroupIdx,
       isBus,
       minutes: edge.minutes,
       km: edge.km
     });
   }
 
-  return {
+  const built = {
+    stationsRef: STATIONS,
+    edgesRef: EDGES,
+    linesRef: LINES,
+    operatorsRef: OPERATORS,
     stationIdToIdx,
     stationIds,
     opKeys,
@@ -311,6 +371,12 @@ function buildCompiledGraph(includeToeiBus = true) {
     lineCount: lineKeys.length,
     adj
   };
+  if (includeToeiBus) {
+    cachedGraphWithBus = built;
+  } else {
+    cachedGraphWithoutBus = built;
+  }
+  return built;
 }
 
 function computeModeScore(mode, totalFare, totalMinutes, transferCount) {
@@ -349,10 +415,6 @@ function reconstructSteps(node) {
  * - "easiest" (楽): 乗換回数最小・バリアフリー優先
  * - "balanced": 時間と料金のバランス
  */
-function round1(x) {
-  return Math.round((x + Number.EPSILON) * 10) / 10;
-}
-
 function findBestRouteByMode(fromId, toId, options, mode, graph) {
   const fromIdx = graph.stationIdToIdx.get(fromId);
   const toIdx = graph.stationIdToIdx.get(toId);
@@ -366,7 +428,7 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
     step: null,
     stationIdx: fromIdx,
     lastLineIdx: -1,
-    currentOpIdx: -1,
+    currentFareGroupIdx: -1,
     committedFare: 0,
     currentOpFare: 0,
     priorOpSegsKm: 0,
@@ -436,10 +498,11 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
               graph.opObjs[edge.opIdx],
               graph.opKeys[edge.opIdx],
               nextCurrSegKm,
-              options
+              options,
+              edge.lineId
             );
       } else {
-        const sameOp = current.currentOpIdx === edge.opIdx;
+        const sameOp = current.currentFareGroupIdx === edge.fareGroupIdx;
         if (!sameOp) {
           nextCommittedFare += current.currentOpFare;
           nextPriorOpSegsKm = 0;
@@ -456,7 +519,8 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
           graph.opObjs[edge.opIdx],
           graph.opKeys[edge.opIdx],
           combinedKm,
-          options
+          options,
+          edge.lineId
         );
       }
 
@@ -495,7 +559,7 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
         },
         stationIdx: edge.toIdx,
         lastLineIdx: edge.lineIdx,
-        currentOpIdx: edge.opIdx,
+        currentFareGroupIdx: edge.fareGroupIdx,
         committedFare: nextCommittedFare,
         currentOpFare: nextCurrentOpFare,
         priorOpSegsKm: nextPriorOpSegsKm,
@@ -508,6 +572,47 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
   }
 
   return bestResult;
+}
+
+function pickBestRouteForMode(modeKey, candidates, fallbackRoute) {
+  if (candidates.length === 0) return fallbackRoute;
+  if (modeKey === "balanced") return fallbackRoute;
+  let best = fallbackRoute || candidates[0];
+  for (const c of candidates) {
+    if (!best) {
+      best = c;
+      continue;
+    }
+    if (modeKey === "cheapest") {
+      if (
+        c.totalFare < best.totalFare ||
+        (c.totalFare === best.totalFare &&
+          (c.totalMinutes < best.totalMinutes ||
+            (c.totalMinutes === best.totalMinutes && c.transferCount < best.transferCount)))
+      ) {
+        best = c;
+      }
+    } else if (modeKey === "fastest") {
+      if (
+        c.totalMinutes < best.totalMinutes ||
+        (c.totalMinutes === best.totalMinutes &&
+          (c.totalFare < best.totalFare ||
+            (c.totalFare === best.totalFare && c.transferCount < best.transferCount)))
+      ) {
+        best = c;
+      }
+    } else if (modeKey === "easiest") {
+      if (
+        c.transferCount < best.transferCount ||
+        (c.transferCount === best.transferCount &&
+          (c.totalMinutes < best.totalMinutes ||
+            (c.totalMinutes === best.totalMinutes && c.totalFare < best.totalFare)))
+      ) {
+        best = c;
+      }
+    }
+  }
+  return best;
 }
 
 function searchRoutes(fromId, toId, options = {}) {
@@ -523,14 +628,25 @@ function searchRoutes(fromId, toId, options = {}) {
     { key: "balanced", badge: "標準", badgeBg: "#475569", label: "時間・運賃バランス" }
   ];
 
+  const rawByMode = new Map();
+  const candidates = [];
+  for (const m of modes) {
+    const route = findBestRouteByMode(fromId, toId, options, m.key, graph);
+    if (route) {
+      const signature = route.segments.map(s => `${s.lineId}:${s.from}->${s.to}`).join("|");
+      const tagged = { ...route, signature };
+      rawByMode.set(m.key, tagged);
+      candidates.push(tagged);
+    }
+  }
+
   const results = [];
 
   for (const m of modes) {
-    const route = findBestRouteByMode(fromId, toId, options, m.key, graph);
+    const route = pickBestRouteForMode(m.key, candidates, rawByMode.get(m.key) || null);
     if (!route) continue;
 
-    const signature = route.segments.map(s => `${s.lineId}:${s.from}->${s.to}`).join("|");
-    const existing = results.find(r => r.signature === signature);
+    const existing = results.find(r => r.signature === route.signature);
     if (existing) {
       if (!existing.badges.some(b => b.text === m.badge)) {
         existing.badges.push({ text: m.badge, color: m.badgeBg });
@@ -538,7 +654,6 @@ function searchRoutes(fromId, toId, options = {}) {
     } else {
       results.push({
         ...route,
-        signature,
         label: m.label,
         badges: [{ text: m.badge, color: m.badgeBg }]
       });

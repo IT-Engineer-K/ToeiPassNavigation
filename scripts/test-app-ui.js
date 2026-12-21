@@ -230,7 +230,7 @@ async function runAsyncNationwideUiTest() {
   const fetchCalls = [];
   const fetchMock = async (url) => {
     fetchCalls.push(url);
-    if (url === "./transit-data.json") {
+    if (String(url).startsWith("./transit-data.json")) {
       return {
         ok: true,
         status: 200,
@@ -299,7 +299,7 @@ async function runAsyncNationwideUiTest() {
   await new Promise((r) => setTimeout(r, 30));
 
   // 2) After async fetch resolves, 9,043 stations loaded and default Kanto route rendered
-  assert(fetchCalls.includes("./transit-data.json"), "Must fetch ./transit-data.json");
+  assert(fetchCalls.some((u) => String(u).startsWith("./transit-data.json")), "Must fetch ./transit-data.json");
   assert.strictEqual(searchBtn.disabled, false, "Search button re-enabled after load");
   assert(sandbox.STATIONS.length >= 9000, `Expected >= 9000 stations, got ${sandbox.STATIONS.length}`);
   assert(resultsContainer.innerHTML.includes("route-card"), "Default route should render after async load");
