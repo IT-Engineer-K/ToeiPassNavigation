@@ -1,0 +1,146 @@
+{
+  "_comment": "公式営業キロ・加算運賃・特定運賃・線区区分オーバーライド辞書 (2026年12月時点)",
+  "edgeKmOverrides": [
+    { "from": "musashi_koganei", "to": "higashi_koganei", "line": "JR_CHUO", "km": 1.7, "source": "JR東日本 公式営業キロ" },
+    { "from": "higashi_koganei", "to": "musashi_sakai", "line": "JR_CHUO", "km": 1.7, "source": "JR東日本 公式営業キロ" },
+    { "from": "musashi_sakai", "to": "mitaka", "line": "JR_CHUO", "km": 1.6, "source": "JR東日本 公式営業キロ" },
+    { "from": "mitaka", "to": "kichijoji", "line": "JR_CHUO", "km": 1.6, "source": "JR東日本 公式営業キロ" },
+    { "from": "kichijoji", "to": "nishi_ogikubo", "line": "JR_CHUO", "km": 1.9, "source": "JR東日本 公式営業キロ" },
+    { "from": "nishi_ogikubo", "to": "ogikubo", "line": "JR_CHUO", "km": 1.9, "source": "JR東日本 公式営業キロ" },
+    { "from": "ogikubo", "to": "asagaya", "line": "JR_CHUO", "km": 1.4, "source": "JR東日本 公式営業キロ" },
+    { "from": "asagaya", "to": "koenji", "line": "JR_CHUO", "km": 1.2, "source": "JR東日本 公式営業キロ" },
+    { "from": "koenji", "to": "nakano", "line": "JR_CHUO", "km": 1.4, "source": "JR東日本 公式営業キロ" },
+    { "from": "nakano", "to": "higashi_nakano", "line": "JR_CHUO", "km": 1.9, "source": "JR東日本 公式営業キロ" },
+    { "from": "higashi_nakano", "to": "okubo", "line": "JR_CHUO", "km": 1.1, "source": "JR東日本 公式営業キロ" },
+    { "from": "okubo", "to": "shinjuku", "line": "JR_CHUO", "km": 1.4, "source": "JR東日本 公式営業キロ" },
+    { "from": "shinjuku", "to": "sendagaya", "line": "JR_CHUO", "km": 1.7, "source": "JR東日本 公式営業キロ" },
+    { "from": "sendagaya", "to": "shinanomachi", "line": "JR_CHUO", "km": 0.7, "source": "JR東日本 公式営業キロ" },
+    { "from": "shinanomachi", "to": "yotsuya", "line": "JR_CHUO", "km": 1.3, "source": "JR東日本 公式営業キロ" },
+    { "from": "yotsuya", "to": "ichigaya", "line": "JR_CHUO", "km": 0.8, "source": "JR東日本 公式営業キロ" },
+    { "from": "ichigaya", "to": "iidabashi", "line": "JR_CHUO", "km": 1.5, "source": "JR東日本 公式営業キロ" },
+    { "from": "iidabashi", "to": "suidobashi", "line": "JR_CHUO", "km": 0.9, "source": "JR東日本 公式営業キロ" },
+    { "from": "suidobashi", "to": "ochanomizu", "line": "JR_CHUO", "km": 0.8, "source": "JR東日本 公式営業キロ" },
+    { "from": "ochanomizu", "to": "akihabara", "line": "JR_SOBU", "km": 0.9, "source": "JR東日本 公式営業キロ" },
+    { "from": "shinjuku", "to": "shin_kubo", "line": "JR_YAMANOTE", "km": 1.3, "source": "JR東日本 公式営業キロ" },
+    { "from": "shin_kubo", "to": "takadanobaba", "line": "JR_YAMANOTE", "km": 1.4, "source": "JR東日本 公式営業キロ" },
+    { "from": "takadanobaba", "to": "mejiro", "line": "JR_YAMANOTE", "km": 0.9, "source": "JR東日本 公式営業キロ" },
+    { "from": "mejiro", "to": "ikebukuro", "line": "JR_YAMANOTE", "km": 1.2, "source": "JR東日本 公式営業キロ" },
+    { "from": "ikebukuro", "to": "tsuka", "line": "JR_YAMANOTE", "km": 1.8, "source": "JR東日本 公式営業キロ" },
+    { "from": "tsuka", "to": "sugamo", "line": "JR_YAMANOTE", "km": 1.1, "source": "JR東日本 公式営業キロ" },
+    { "from": "sugamo", "to": "komagome", "line": "JR_YAMANOTE", "km": 0.7, "source": "JR東日本 公式営業キロ" },
+    { "from": "komagome", "to": "tabata", "line": "JR_YAMANOTE", "km": 1.6, "source": "JR東日本 公式営業キロ" },
+    { "from": "nippori", "to": "mikawashima", "line": "JR_JOBAN", "km": 1.2, "source": "JR東日本 公式営業キロ" },
+    { "from": "mikawashima", "to": "minami_senju", "line": "JR_JOBAN", "km": 2.2, "source": "JR東日本 公式営業キロ" },
+    { "from": "minami_senju", "to": "kita_senju", "line": "JR_JOBAN", "km": 1.8, "source": "JR東日本 公式営業キロ" },
+    { "from": "akihabara", "to": "shin_okachimachi", "line": "MIR_TX", "km": 1.6, "source": "MIR 公式営業キロ" },
+    { "from": "shin_okachimachi", "to": "asakusa_2", "line": "MIR_TX", "km": 1.5, "source": "MIR 公式営業キロ" },
+    { "from": "asakusa_2", "to": "minami_senju", "line": "MIR_TX", "km": 2.5, "source": "MIR 公式営業キロ" },
+    { "from": "minami_senju", "to": "kita_senju", "line": "MIR_TX", "km": 1.9, "source": "MIR 公式営業キロ" },
+    { "from": "tenk_bashi", "to": "haneda_airport_terminal_3", "line": "KEIKYU_AIRPORT", "km": 1.2, "source": "京急 公式営業キロ" },
+    { "from": "haneda_airport_terminal_3", "to": "haneda_airport", "line": "KEIKYU_AIRPORT", "km": 2.0, "source": "京急 公式営業キロ（天空橋〜第1・第2 計3.2km）" },
+    { "from": "keisei_narita", "to": "narita_airport_terminal_2_3", "line": "KEISEI_MAIN", "km": 8.1, "source": "京成 公式営業キロ" },
+    { "from": "narita_airport_terminal_2_3", "to": "narita_airport_terminal_1", "line": "KEISEI_MAIN", "km": 1.0, "source": "京成 公式営業キロ" },
+    { "from": "narita_airport_terminal_2_3", "to": "narita_airport_terminal_1", "line": "KEISEI_NARITA_SKY", "km": 1.0, "source": "京成 公式営業キロ" }
+  ],
+  "lineFareClasses": {
+    "local": [
+      "JR_HACHIKO", "JR_SAGAMI", "JR_KURURISEN", "JR_KARASUYAMASEN", "JR_KASHIMASEN",
+      "JR_KOUMISEN", "JR_IIYAMASEN", "JR_TADAMISEN", "JR_BANETSUTOUSEN", "JR_BANETSUSAISEN",
+      "JR_BEIZAKASEN", "JR_ATERAZAWASEN", "JR_HANAWASEN", "JR_KAMAISHISEN", "JR_YAMADASEN",
+      "JR_OOFUNATOSEN", "JR_KESENNUMASEN", "JR_RIKUUTOUSEN", "JR_RIKUUSAISEN", "JR_ISHINOMAKISEN",
+      "JR_GONOUSEN", "JR_OGASEN", "JR_TSUGARUSEN", "JR_OOMINATOSEN", "JR_HACHINOHESEN",
+      "JR_SUIGUNSEN", "JR_AGATSUMASEN", "JR_YAHIKOSEN", "JR_ECHIGOSEN", "JR_OOITOSEN"
+    ],
+    "urban": [
+      "JR_WEST_OOSAKAKANJOUSEN", "JR_WEST_SAKURAJIMASEN", "JR_WEST_JRTOUZAISEN",
+      "JR_WEST_OOSAKAHIGASHISEN", "JR_WEST_KANSAIKUUKOUSEN"
+    ]
+  },
+  "lineFareTables": {
+    "KEISEI_NARITA_SKY": {
+      "separateFareGroup": true,
+      "fareTable": [
+        { "maxKm": 3, "ic": 210, "ticket": 210 },
+        { "maxKm": 5, "ic": 314, "ticket": 320 },
+        { "maxKm": 7, "ic": 388, "ticket": 390 },
+        { "maxKm": 9, "ic": 462, "ticket": 470 },
+        { "maxKm": 11, "ic": 524, "ticket": 530 },
+        { "maxKm": 14, "ic": 597, "ticket": 600 },
+        { "maxKm": 17, "ic": 660, "ticket": 660 },
+        { "maxKm": 20, "ic": 712, "ticket": 720 },
+        { "maxKm": 23, "ic": 765, "ticket": 770 },
+        { "maxKm": 26, "ic": 796, "ticket": 800 },
+        { "maxKm": 29, "ic": 828, "ticket": 830 },
+        { "maxKm": 33, "ic": 859, "ticket": 860 },
+        { "maxKm": 37, "ic": 891, "ticket": 900 },
+        { "maxKm": 41, "ic": 922, "ticket": 930 },
+        { "maxKm": 45, "ic": 953, "ticket": 960 },
+        { "maxKm": 49, "ic": 974, "ticket": 980 },
+        { "maxKm": 55, "ic": 995, "ticket": 1000 }
+      ]
+    },
+    "KEISEI_CHIHARA": {
+      "separateFareGroup": true,
+      "fareTable": [
+        { "maxKm": 3, "ic": 199, "ticket": 200 },
+        { "maxKm": 5, "ic": 261, "ticket": 270 },
+        { "maxKm": 6, "ic": 282, "ticket": 290 },
+        { "maxKm": 7, "ic": 303, "ticket": 310 },
+        { "maxKm": 8, "ic": 324, "ticket": 330 },
+        { "maxKm": 9, "ic": 335, "ticket": 340 },
+        { "maxKm": 10, "ic": 356, "ticket": 360 },
+        { "maxKm": 12, "ic": 377, "ticket": 380 }
+      ]
+    },
+    "TOKYU_SETAGAYA": {
+      "separateFareGroup": true,
+      "fareTable": [{ "maxKm": 10, "ic": 160, "ticket": 160 }]
+    },
+    "TOKYU_KODOMONOKUNI": {
+      "separateFareGroup": true,
+      "fareTable": [{ "maxKm": 10, "ic": 157, "ticket": 160 }]
+    }
+  },
+  "edgeAddOnFares": [
+    { "from": "tenk_bashi", "to": "haneda_airport_terminal_3", "line": "KEIKYU_AIRPORT", "ic": 50, "ticket": 50, "note": "京急空港線 加算運賃50円（天空橋〜第1・第2相互は特定運賃で除外）" },
+    { "from": "keisei_narita", "to": "narita_airport_terminal_2_3", "line": "KEISEI_MAIN", "ic": 73, "ticket": 80, "note": "京成本線 京成成田〜空港第2ビル 加算運賃相当" },
+    { "from": "shin_yokohama", "to": "hazawa_yokohama_kokudai", "line": "SOTETSU_SHIN_YOKOHAMA", "ic": 40, "ticket": 40, "note": "相鉄新横浜線 加算運賃40円" },
+    { "from": "hazawa_yokohama_kokudai", "to": "nishiya", "line": "SOTETSU_SHIN_YOKOHAMA", "ic": 30, "ticket": 30, "note": "相鉄新横浜線 加算運賃30円" },
+    { "from": "futamatagawa", "to": "minami_makigahara", "line": "SOTETSU_IZUMINO", "ic": 20, "ticket": 20, "note": "相鉄いずみ野線 加算運賃20円" },
+    { "from": "izumino", "to": "izumi_ch", "line": "SOTETSU_IZUMINO", "ic": 20, "ticket": 20, "note": "相鉄いずみ野線 加算運賃（7〜9km帯）" },
+    { "from": "izumi_ch", "to": "yumegaoka", "line": "SOTETSU_IZUMINO", "ic": 30, "ticket": 30, "note": "相鉄いずみ野線 いずみ中央〜湘南台 加算運賃30円" },
+    { "from": "shin_tsunashima", "to": "shin_yokohama", "line": "TOKYU_SHIN_YOKOHAMA", "ic": 70, "ticket": 70, "note": "東急新横浜線 新綱島〜新横浜 加算運賃70円" },
+    { "from": "cosmosquare", "to": "yumeshima", "line": "OSAKA_METRO_4GOUSEN", "ic": 90, "ticket": 90, "note": "Osaka Metro 中央線 夢洲加算運賃90円 (2025-01-19)" },
+    { "from": "izumisano", "to": "rinku_town", "line": "NANKAI_KUUKOUSEN", "ic": 130, "ticket": 130, "note": "南海空港線 泉佐野〜りんくうタウン 加算運賃130円" },
+    { "from": "rinku_town", "to": "kansai_airport", "line": "NANKAI_KUUKOUSEN", "ic": 100, "ticket": 100, "note": "南海空港線 りんくうタウン〜関西空港 加算運賃+100円（計230円）" },
+    { "from": "hineno", "to": "rinku_town", "line": "JR_WEST_KANSAIKUUKOUSEN", "ic": 160, "ticket": 160, "addOnGroup": "JRW_KIX", "addOnMax": 220, "note": "JR西日本 関西空港線 日根野〜りんくうタウン 加算160円（日根野〜関西空港上限220円）" },
+    { "from": "rinku_town", "to": "kansai_airport", "line": "JR_WEST_KANSAIKUUKOUSEN", "ic": 170, "ticket": 170, "addOnGroup": "JRW_KIX", "addOnMax": 220, "note": "JR西日本 関西空港線 りんくうタウン〜関西空港 加算170円（日根野〜関西空港上限220円）" },
+    { "from": "minami_chitose", "to": "new_chitose_airport", "line": "JR_HOKKAIDO_CHITOSESEN", "ic": 20, "ticket": 20, "note": "JR北海道 千歳線 南千歳〜新千歳空港 加算運賃20円" },
+    { "from": "tayoshi", "to": "miyazaki_airport", "line": "JR_KYUSHU_MIYAZAKIKUUKOUSEN", "ic": 130, "ticket": 130, "note": "JR九州 宮崎空港線 田吉〜宮崎空港 加算運賃130円" },
+    { "from": "kojima", "to": "utazu", "line": "JR_SHIKOKU_HONSHIBISANSEN", "ic": 110, "ticket": 110, "note": "JR四国 本四備讃線 児島〜宇多津 加算運賃110円" }
+  ],
+  "specialFares": {
+    "METRO": [
+      { "from": "ayase", "to": "kita_senju", "ic": 155, "ticket": 160, "lines": ["METRO_CHIYODA"], "note": "東京メトロ 千代田線 綾瀬〜北千住 特定運賃 (2026-03-14改定・バリアフリー料金非加算)" }
+    ],
+    "KEIKYU": [
+      { "from": "tenk_bashi", "to": "haneda_airport_terminal_3", "ic": 150, "ticket": 150, "lines": ["KEIKYU_AIRPORT"], "note": "京急空港線 天空橋〜羽田空港第3ターミナル（加算運賃対象外）" },
+      { "from": "tenk_bashi", "to": "haneda_airport", "ic": 180, "ticket": 180, "lines": ["KEIKYU_AIRPORT"], "note": "京急空港線 天空橋〜羽田空港第1・第2ターミナル 特定区間（加算運賃対象外）" },
+      { "from": "shinagawa", "to": "yokohama", "ic": 313, "ticket": 320, "note": "京急本線 品川〜横浜 特定運賃 (2023-10-01)" },
+      { "from": "shinagawa", "to": "keikyu_kawasaki", "ic": 240, "ticket": 240, "note": "京急本線 品川〜京急川崎 特定運賃 (2023-10-01)" },
+      { "from": "keikyu_kawasaki", "to": "yokohama", "ic": 240, "ticket": 240, "note": "京急本線 京急川崎〜横浜 特定運賃 (2023-10-01)" }
+    ],
+    "JR": [
+      { "from": "shibuya", "to": "yokohama", "ic": 440, "ticket": 440, "note": "JR 渋谷〜横浜 特定運賃 (2026-03-14)" },
+      { "from": "shinagawa", "to": "yokohama", "ic": 341, "ticket": 350, "note": "JR 品川〜横浜 特定運賃 (2026-03-14)" },
+      { "from": "tokyo", "to": "nishi_funabashi", "ic": 341, "ticket": 350, "note": "JR 東京〜西船橋 特定運賃 (2026-03-14)" },
+      { "from": "shinjuku", "to": "hachioji", "ic": 616, "ticket": 620, "note": "JR 新宿〜八王子 特定運賃 (2026-03-14)" },
+      { "from": "shinjuku", "to": "takao", "ic": 715, "ticket": 720, "note": "JR 新宿〜高尾 特定運賃 (2026-03-14)" },
+      { "from": "shibuya", "to": "kichijoji", "ic": 281, "ticket": 290, "note": "JR 渋谷〜吉祥寺 特定運賃 (2026-03-14)" }
+    ],
+    "MEITETSU": [
+      { "from": "meitetsu_nagoya", "to": "meitetsu_ichinomiya", "ic": 400, "ticket": 400, "note": "名鉄 名鉄名古屋〜名鉄一宮 特定運賃 (2024-03-16)" },
+      { "from": "meitetsu_ichinomiya", "to": "meitetsu_gifu", "ic": 330, "ticket": 330, "note": "名鉄 名鉄一宮〜名鉄岐阜 特定運賃 (2024-03-16)" }
+    ]
+  }
+}

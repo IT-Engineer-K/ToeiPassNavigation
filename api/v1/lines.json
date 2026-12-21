@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T21:19:10.382Z",
+  "updatedAt": "2026-12-21T21:23:51.683Z",
   "count": 595,
   "lines": {
     "TOEI_BUS_MAIN": {
@@ -998,7 +998,50 @@
         "zh-Hans": "京成千原线",
         "zh-Hant": "京成千原線",
         "ko": "게이세이 치하라선"
-      }
+      },
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 199,
+          "ticket": 200
+        },
+        {
+          "maxKm": 5,
+          "ic": 261,
+          "ticket": 270
+        },
+        {
+          "maxKm": 6,
+          "ic": 282,
+          "ticket": 290
+        },
+        {
+          "maxKm": 7,
+          "ic": 303,
+          "ticket": 310
+        },
+        {
+          "maxKm": 8,
+          "ic": 324,
+          "ticket": 330
+        },
+        {
+          "maxKm": 9,
+          "ic": 335,
+          "ticket": 340
+        },
+        {
+          "maxKm": 10,
+          "ic": 356,
+          "ticket": 360
+        },
+        {
+          "maxKm": 12,
+          "ic": 377,
+          "ticket": 380
+        }
+      ],
+      "separateFareGroup": true
     },
     "KEISEI_CHIBA": {
       "id": "KEISEI_CHIBA",
@@ -3380,7 +3423,8 @@
         "zh-Hans": "JR西日本 JR东西线",
         "zh-Hant": "JR西日本 JR東西線",
         "ko": "JR 서일본 JR토우자이센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_IMBISEN": {
       "id": "JR_WEST_IMBISEN",
@@ -3478,7 +3522,8 @@
         "zh-Hans": "JR西日本 关西空港线",
         "zh-Hant": "JR西日本 關西空港線",
         "ko": "JR 서일본 칸사이쿠우코우센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_KANSAISEN": {
       "id": "JR_WEST_KANSAISEN",
@@ -3646,7 +3691,8 @@
         "zh-Hans": "JR西日本 樱岛线",
         "zh-Hant": "JR西日本 櫻島線",
         "ko": "JR 서일본 사쿠라지마센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_SANINSEN": {
       "id": "JR_WEST_SANINSEN",
@@ -3802,7 +3848,8 @@
         "zh-Hans": "JR西日本 大阪環状线",
         "zh-Hant": "JR西日本 大阪環状線",
         "ko": "JR 서일본 오오사카칸조우센"
-      }
+      },
+      "fareClass": "urban"
     },
     "JR_WEST_OOITOSEN": {
       "id": "JR_WEST_OOITOSEN",
@@ -5176,7 +5223,15 @@
         "zh-Hans": "东急儿童之国线",
         "zh-Hant": "東急兒童之國線",
         "ko": "도큐 고도모노쿠니선"
-      }
+      },
+      "fareTable": [
+        {
+          "maxKm": 10,
+          "ic": 157,
+          "ticket": 160
+        }
+      ],
+      "separateFareGroup": true
     },
     "TOKYU_SETAGAYA": {
       "id": "TOKYU_SETAGAYA",
@@ -5190,7 +5245,15 @@
         "zh-Hans": "东急世田谷线",
         "zh-Hant": "東急世田谷線",
         "ko": "도큐 세타가야선"
-      }
+      },
+      "fareTable": [
+        {
+          "maxKm": 10,
+          "ic": 160,
+          "ticket": 160
+        }
+      ],
+      "separateFareGroup": true
     },
     "TOKYU_OIMACHI": {
       "id": "TOKYU_OIMACHI",
@@ -5638,7 +5701,8 @@
         "zh-Hans": "JR东日本 烏山线",
         "zh-Hant": "JR東日本 烏山線",
         "ko": "JR 동일본 카라스야마센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_UETSUSEN": {
       "id": "JR_UETSUSEN",
@@ -5666,7 +5730,8 @@
         "zh-Hans": "JR东日本 越後线",
         "zh-Hant": "JR東日本 越後線",
         "ko": "JR 동일본 에치고센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_OUUSEN": {
       "id": "JR_OUUSEN",
@@ -5722,7 +5787,8 @@
         "zh-Hans": "JR东日本 花輪线",
         "zh-Hant": "JR東日本 花輪線",
         "ko": "JR 동일본 하나와센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_SOTOBO": {
       "id": "JR_SOTOBO",
@@ -5750,7 +5816,8 @@
         "zh-Hans": "JR东日本 釜石线",
         "zh-Hant": "JR東日本 釜石線",
         "ko": "JR 동일본 카마이시센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_KESENNUMASEN": {
       "id": "JR_KESENNUMASEN",
@@ -5764,7 +5831,8 @@
         "zh-Hans": "JR东日本 气仙沼线",
         "zh-Hant": "JR東日本 氣仙沼線",
         "ko": "JR 동일본 케센누마센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_KURURISEN": {
       "id": "JR_KURURISEN",
@@ -5778,7 +5846,8 @@
         "zh-Hans": "JR东日本 久留里线",
         "zh-Hant": "JR東日本 久留里線",
         "ko": "JR 동일본 쿠루리센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_KEIYO": {
       "id": "JR_KEIYO",
@@ -5820,7 +5889,8 @@
         "zh-Hans": "JR东日本 五能线",
         "zh-Hant": "JR東日本 五能線",
         "ko": "JR 동일본 고노우센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_AGATSUMASEN": {
       "id": "JR_AGATSUMASEN",
@@ -5834,7 +5904,8 @@
         "zh-Hans": "JR东日本 吾妻线",
         "zh-Hant": "JR東日本 吾妻線",
         "ko": "JR 동일본 아가쓰마센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_TAKASAKI": {
       "id": "JR_TAKASAKI",
@@ -5876,7 +5947,8 @@
         "zh-Hans": "JR东日本 左泽线",
         "zh-Hant": "JR東日本 左澤線",
         "ko": "JR 동일본 아테라자와센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_YAMANOTE": {
       "id": "JR_YAMANOTE",
@@ -5904,7 +5976,8 @@
         "zh-Hans": "JR东日本 山田线",
         "zh-Hant": "JR東日本 山田線",
         "ko": "JR 동일본 야마다센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_KASHIMASEN": {
       "id": "JR_KASHIMASEN",
@@ -5918,7 +5991,8 @@
         "zh-Hans": "JR东日本 鹿岛线",
         "zh-Hant": "JR東日本 鹿島線",
         "ko": "JR 동일본 카시마센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_SHINONOISEN": {
       "id": "JR_SHINONOISEN",
@@ -5946,7 +6020,8 @@
         "zh-Hans": "JR东日本 小海线",
         "zh-Hant": "JR東日本 小海線",
         "ko": "JR 동일본 코우미센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_JOUETSUSHINKANSEN": {
       "id": "JR_JOUETSUSHINKANSEN",
@@ -6032,7 +6107,8 @@
         "zh-Hans": "JR东日本 水郡线",
         "zh-Hant": "JR東日本 水郡線",
         "ko": "JR 동일본 스이군센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_MITOSEN": {
       "id": "JR_MITOSEN",
@@ -6088,7 +6164,8 @@
         "zh-Hans": "JR东日本 石巻线",
         "zh-Hant": "JR東日本 石巻線",
         "ko": "JR 동일본 이시노마키센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_SAIKYO": {
       "id": "JR_SAIKYO",
@@ -6158,7 +6235,8 @@
         "zh-Hans": "JR相模线",
         "zh-Hant": "JR相模線",
         "ko": "JR 사가미선"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_SOBU": {
       "id": "JR_SOBU",
@@ -6186,7 +6264,8 @@
         "zh-Hans": "JR东日本 大糸线",
         "zh-Hant": "JR東日本 大糸線",
         "ko": "JR 동일본 오오이토센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_OOFUNATOSEN": {
       "id": "JR_OOFUNATOSEN",
@@ -6200,7 +6279,8 @@
         "zh-Hans": "JR东日本 大船渡线",
         "zh-Hant": "JR東日本 大船渡線",
         "ko": "JR 동일본 오오후나토센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_OOMINATOSEN": {
       "id": "JR_OOMINATOSEN",
@@ -6214,7 +6294,8 @@
         "zh-Hans": "JR东日本 大湊线",
         "zh-Hant": "JR東日本 大湊線",
         "ko": "JR 동일본 오오미나토센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_TADAMISEN": {
       "id": "JR_TADAMISEN",
@@ -6228,7 +6309,8 @@
         "zh-Hans": "JR东日本 只见线",
         "zh-Hant": "JR東日本 只見線",
         "ko": "JR 동일본 타다미센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_OGASEN": {
       "id": "JR_OGASEN",
@@ -6242,7 +6324,8 @@
         "zh-Hans": "JR东日本 男鹿线",
         "zh-Hant": "JR東日本 男鹿線",
         "ko": "JR 동일본 오가센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_CHUO": {
       "id": "JR_CHUO",
@@ -6270,7 +6353,8 @@
         "zh-Hans": "JR东日本 津軽线",
         "zh-Hant": "JR東日本 津軽線",
         "ko": "JR 동일본 쓰가루센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_TSURUMI": {
       "id": "JR_TSURUMI",
@@ -6426,7 +6510,8 @@
         "zh-Hans": "JR东日本 八戸线",
         "zh-Hant": "JR東日本 八戸線",
         "ko": "JR 동일본 하치노헤센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_HACHIKO": {
       "id": "JR_HACHIKO",
@@ -6440,7 +6525,8 @@
         "zh-Hans": "JR八高线",
         "zh-Hant": "JR八高線",
         "ko": "JR 하치코선"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_IIYAMASEN": {
       "id": "JR_IIYAMASEN",
@@ -6454,7 +6540,8 @@
         "zh-Hans": "JR东日本 饭山线",
         "zh-Hant": "JR東日本 飯山線",
         "ko": "JR 동일본 이이야마센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_BANETSUSAISEN": {
       "id": "JR_BANETSUSAISEN",
@@ -6468,7 +6555,8 @@
         "zh-Hans": "JR东日本 磐越西线",
         "zh-Hant": "JR東日本 磐越西線",
         "ko": "JR 동일본 반에쓰사이센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_BANETSUTOUSEN": {
       "id": "JR_BANETSUTOUSEN",
@@ -6482,7 +6570,8 @@
         "zh-Hans": "JR东日本 磐越东线",
         "zh-Hant": "JR東日本 磐越東線",
         "ko": "JR 동일본 반에쓰토우센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_MUSASHINO": {
       "id": "JR_MUSASHINO",
@@ -6510,7 +6599,8 @@
         "zh-Hans": "JR东日本 米坂线",
         "zh-Hant": "JR東日本 米坂線",
         "ko": "JR 동일본 베이자카센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_HOKUJOUSEN": {
       "id": "JR_HOKUJOUSEN",
@@ -6554,7 +6644,8 @@
         "zh-Hans": "JR东日本 弥彦线",
         "zh-Hant": "JR東日本 弥彦線",
         "ko": "JR 동일본 야히코센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_RIKUUSAISEN": {
       "id": "JR_RIKUUSAISEN",
@@ -6568,7 +6659,8 @@
         "zh-Hans": "JR东日本 陆羽西线",
         "zh-Hant": "JR東日本 陸羽西線",
         "ko": "JR 동일본 리쿠우사이센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_RIKUUTOUSEN": {
       "id": "JR_RIKUUTOUSEN",
@@ -6582,7 +6674,8 @@
         "zh-Hans": "JR东日本 陆羽东线",
         "zh-Hant": "JR東日本 陸羽東線",
         "ko": "JR 동일본 리쿠우토우센"
-      }
+      },
+      "fareClass": "local"
     },
     "JR_RYOUMOUSEN": {
       "id": "JR_RYOUMOUSEN",
@@ -8298,7 +8391,8 @@
         "zh-Hans": "JR西日本 おおさか东线",
         "zh-Hant": "JR西日本 おおさか東線",
         "ko": "JR 서일본 오오사카히가시센"
-      }
+      },
+      "fareClass": "urban"
     },
     "OP_HITACHINAKAKAIHINTETSUDOU_MINATOSEN": {
       "id": "OP_HITACHINAKAKAIHINTETSUDOU_MINATOSEN",
@@ -8326,7 +8420,95 @@
         "zh-Hans": "成田机场快线",
         "zh-Hant": "成田機場快線",
         "ko": "나리타 스카이 액세스선"
-      }
+      },
+      "fareTable": [
+        {
+          "maxKm": 3,
+          "ic": 210,
+          "ticket": 210
+        },
+        {
+          "maxKm": 5,
+          "ic": 314,
+          "ticket": 320
+        },
+        {
+          "maxKm": 7,
+          "ic": 388,
+          "ticket": 390
+        },
+        {
+          "maxKm": 9,
+          "ic": 462,
+          "ticket": 470
+        },
+        {
+          "maxKm": 11,
+          "ic": 524,
+          "ticket": 530
+        },
+        {
+          "maxKm": 14,
+          "ic": 597,
+          "ticket": 600
+        },
+        {
+          "maxKm": 17,
+          "ic": 660,
+          "ticket": 660
+        },
+        {
+          "maxKm": 20,
+          "ic": 712,
+          "ticket": 720
+        },
+        {
+          "maxKm": 23,
+          "ic": 765,
+          "ticket": 770
+        },
+        {
+          "maxKm": 26,
+          "ic": 796,
+          "ticket": 800
+        },
+        {
+          "maxKm": 29,
+          "ic": 828,
+          "ticket": 830
+        },
+        {
+          "maxKm": 33,
+          "ic": 859,
+          "ticket": 860
+        },
+        {
+          "maxKm": 37,
+          "ic": 891,
+          "ticket": 900
+        },
+        {
+          "maxKm": 41,
+          "ic": 922,
+          "ticket": 930
+        },
+        {
+          "maxKm": 45,
+          "ic": 953,
+          "ticket": 960
+        },
+        {
+          "maxKm": 49,
+          "ic": 974,
+          "ticket": 980
+        },
+        {
+          "maxKm": 55,
+          "ic": 995,
+          "ticket": 1000
+        }
+      ],
+      "separateFareGroup": true
     },
     "OP_YOUROUTETSUDOU_YOUROUSEN": {
       "id": "OP_YOUROUTETSUDOU_YOUROUSEN",

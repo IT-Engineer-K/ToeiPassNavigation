@@ -11,6 +11,9 @@ function getFareGroupId(operatorId, lineId) {
     if (lineId === "TOEI_ARAKAWA") return "TOEI_ARAKAWA";
     if (lineId === "TOEI_TONERI") return "TOEI_TONERI";
   }
+  if (typeof LINES !== "undefined" && LINES[lineId] && LINES[lineId].separateFareGroup) {
+    return lineId;
+  }
   return operatorId;
 }
 
@@ -18,10 +21,19 @@ function isFlatFareGroup(fareGroupId) {
   return fareGroupId === "TOEI_BUS" || fareGroupId === "KEIO_BUS" || fareGroupId === "TOEI_ARAKAWA";
 }
 
+function lookupFareTable(table, roundedKm, isTicket) {
+  const key = isTicket ? "ticket" : "ic";
+  const len = table.length;
+  for (let i = 0; i < len; i++) {
+    if (roundedKm <= table[i].maxKm) return table[i][key];
+  }
+  return table[len - 1][key];
+}
+
 /**
  * 事業者と乗車距離(km)から支払運賃を計算する（余計な「おトク額」比較は出さない）
  */
-function calculateOperatorFareFromRoundedKm(op, operatorId, roundedKm, isTicket, useToeiFreePass, lineId = null) {
+function calculateOperatorFareFromRoundedKm(op, operatorId, roundedKm, isTicket, useToeiFreePass, lineId = null, fareClass = undefined) {
   if (!op) return 0;
 
   if (op.isFreeWithToeiPass && useToeiFreePass) {
@@ -48,19 +60,24 @@ function calculateOperatorFareFromRoundedKm(op, operatorId, roundedKm, isTicket,
     if (roundedKm <= 27) return isTicket ? 380 : 377;
     return 430;
   }
+  const lineObj = lineId && typeof LINES !== "undefined" ? LINES[lineId] : null;
+  if (lineObj && lineObj.fareTable && lineObj.fareTable.length > 0) {
+    return lookupFareTable(lineObj.fareTable, roundedKm, isTicket);
+  }
+  const effectiveClass = fareClass !== undefined ? fareClass : (lineObj ? lineObj.fareClass : null);
+  if (effectiveClass === "local" && op.localFareTable && op.localFareTable.length > 0) {
+    return lookupFareTable(op.localFareTable, roundedKm, isTicket);
+  }
+  if (effectiveClass === "urban" && op.urbanFareTable && op.urbanFareTable.length > 0) {
+    return lookupFareTable(op.urbanFareTable, roundedKm, isTicket);
+  }
   if (op.fareTable && op.fareTable.length > 0) {
-    const key = isTicket ? "ticket" : "ic";
-    const table = op.fareTable;
-    const len = table.length;
-    for (let i = 0; i < len; i++) {
-      if (roundedKm <= table[i].maxKm) return table[i][key];
-    }
-    return table[len - 1][key];
+    return lookupFareTable(op.fareTable, roundedKm, isTicket);
   }
   return 0;
 }
 
-function calculateOperatorFareFromObj(op, operatorId, km, options, lineId = null) {
+function calculateOperatorFareFromObj(op, operatorId, km, options, lineId = null, fareClass = undefined) {
   if (!op) return 0;
   const useToeiFreePass = Boolean(options && options.useToeiFreePass);
   if (op.isFreeWithToeiPass && useToeiFreePass) {
@@ -68,11 +85,43 @@ function calculateOperatorFareFromObj(op, operatorId, km, options, lineId = null
   }
   const isTicket = Boolean(options && options.fareType === "ticket");
   const roundedKm = round1(km);
-  return calculateOperatorFareFromRoundedKm(op, operatorId, roundedKm, isTicket, useToeiFreePass, lineId);
+  return calculateOperatorFareFromRoundedKm(op, operatorId, roundedKm, isTicket, useToeiFreePass, lineId, fareClass);
 }
 
-function calculateOperatorFare(operatorId, km, options, lineId = null) {
-  return calculateOperatorFareFromObj(OPERATORS[operatorId], operatorId, km, options, lineId);
+function calculateOperatorFare(operatorId, km, options, lineId = null, fareClass = undefined) {
+  return calculateOperatorFareFromObj(OPERATORS[operatorId], operatorId, km, options, lineId, fareClass);
+}
+
+let cachedEdgeMetaRef = null;
+let cachedEdgeMetaMap = null;
+function getEdgeMetaMap() {
+  if (typeof EDGES === "undefined") return null;
+  if (cachedEdgeMetaRef === EDGES && cachedEdgeMetaMap) return cachedEdgeMetaMap;
+  const map = new Map();
+  for (let i = 0; i < EDGES.length; i++) {
+    const e = EDGES[i];
+    if (e.addOnIc || e.addOnTicket) {
+      const a = e.from < e.to ? e.from : e.to;
+      const b = e.from < e.to ? e.to : e.from;
+      map.set(`${a}|${b}|${e.line}`, e);
+    }
+  }
+  cachedEdgeMetaRef = EDGES;
+  cachedEdgeMetaMap = map;
+  return map;
+}
+
+function findSpecialFare(op, fromId, toId, singleLineId) {
+  if (!op || !Array.isArray(op.specialFares) || op.specialFares.length === 0) return null;
+  for (let i = 0; i < op.specialFares.length; i++) {
+    const sf = op.specialFares[i];
+    if ((sf.from === fromId && sf.to === toId) || (sf.from === toId && sf.to === fromId)) {
+      if (!sf.lines || (singleLineId && sf.lines.includes(singleLineId))) {
+        return sf;
+      }
+    }
+  }
+  return null;
 }
 
 /**
@@ -92,11 +141,27 @@ function evaluatePath(steps, options) {
   if (!steps || steps.length === 0) return null;
 
   const segments = [];
+  const edgeMetaMap = getEdgeMetaMap();
+  const isTicketEval = Boolean(options && options.fareType === "ticket");
   for (const step of steps) {
     const lineObj = LINES[step.line];
     if (!lineObj) return null;
     const opObj = OPERATORS[lineObj.operator];
     if (!opObj) return null;
+
+    let stepAddOn = 0;
+    let stepAddOnGroup = "";
+    let stepAddOnMax = 0;
+    if (edgeMetaMap && edgeMetaMap.size > 0) {
+      const a = step.from < step.to ? step.from : step.to;
+      const b = step.from < step.to ? step.to : step.from;
+      const meta = edgeMetaMap.get(`${a}|${b}|${step.line}`);
+      if (meta) {
+        stepAddOn = isTicketEval ? (meta.addOnTicket || 0) : (meta.addOnIc || 0);
+        stepAddOnGroup = meta.addOnGroup || "";
+        stepAddOnMax = meta.addOnMax || 0;
+      }
+    }
 
     const lastSeg = segments[segments.length - 1];
     if (lastSeg && lastSeg.lineId === step.line) {
@@ -104,6 +169,9 @@ function evaluatePath(steps, options) {
       lastSeg.minutes += step.minutes;
       lastSeg.rawKm = Math.round((lastSeg.rawKm + step.km) * 100) / 100;
       lastSeg.km = round1(lastSeg.rawKm);
+      if (stepAddOn > 0) {
+        lastSeg.addOnSteps.push({ fare: stepAddOn, group: stepAddOnGroup, max: stepAddOnMax });
+      }
       lastSeg.stops.push({ id: step.to, minutesFromStart: lastSeg.minutes });
     } else {
       const rawKm = Math.round(step.km * 100) / 100;
@@ -112,6 +180,7 @@ function evaluatePath(steps, options) {
         lineName: lineObj.name,
         lineColor: lineObj.color,
         lineCode: lineObj.code,
+        fareClass: lineObj.fareClass || null,
         dirHint: lineObj.dirHint || "",
         operatorId: lineObj.operator,
         operatorName: opObj.name,
@@ -121,6 +190,7 @@ function evaluatePath(steps, options) {
         minutes: step.minutes,
         rawKm,
         km: round1(rawKm),
+        addOnSteps: stepAddOn > 0 ? [{ fare: stepAddOn, group: stepAddOnGroup, max: stepAddOnMax }] : [],
         stops: [
           { id: step.from, minutesFromStart: 0 },
           { id: step.to, minutesFromStart: step.minutes }
@@ -145,22 +215,52 @@ function evaluatePath(steps, options) {
       i++;
     } else {
       let combinedKm = segments[i].rawKm;
+      let uniformClass = segments[i].fareClass || null;
       let j = i + 1;
       while (j < segments.length && getFareGroupId(segments[j].operatorId, segments[j].lineId) === currentFareGroup) {
         combinedKm = Math.round((combinedKm + segments[j].rawKm) * 100) / 100;
+        if ((segments[j].fareClass || null) !== uniformClass) uniformClass = null;
         j++;
       }
       const roundedCombinedKm = round1(combinedKm);
-      const fare = calculateOperatorFare(currentOp, combinedKm, options, segments[i].lineId);
+      const singleLineId = j === i + 1 ? segments[i].lineId : null;
+      const isFreePass = Boolean(opObj.isFreeWithToeiPass && options.useToeiFreePass);
+      const sf = isFreePass ? null : findSpecialFare(opObj, segments[i].from, segments[j - 1].to, singleLineId);
+      let fare;
+      if (sf) {
+        fare = isTicketEval ? sf.ticket : sf.ic;
+      } else {
+        fare = calculateOperatorFare(currentOp, combinedKm, options, segments[i].lineId, uniformClass);
+        if (!isFreePass) {
+          let addOnTotal = 0;
+          const groupSums = new Map();
+          const groupMaxes = new Map();
+          for (let k = i; k < j; k++) {
+            for (const ao of segments[k].addOnSteps) {
+              if (ao.group) {
+                groupSums.set(ao.group, (groupSums.get(ao.group) || 0) + ao.fare);
+                if (ao.max) groupMaxes.set(ao.group, ao.max);
+              } else {
+                addOnTotal += ao.fare;
+              }
+            }
+          }
+          for (const [grp, gSum] of groupSums) {
+            const gMax = groupMaxes.get(grp);
+            addOnTotal += gMax ? Math.min(gMax, gSum) : gSum;
+          }
+          fare += addOnTotal;
+        }
+      }
       segments[i].fare = fare;
-      segments[i].fareLabel = (opObj.isFreeWithToeiPass && options.useToeiFreePass)
+      segments[i].fareLabel = isFreePass
         ? "都営無料乗車券"
         : `${opObj.name} (${roundedCombinedKm.toFixed(1)}km)`;
 
       for (let k = i + 1; k < j; k++) {
         segments[k].fare = 0;
         segments[k].isThroughFare = true;
-        segments[k].fareLabel = (opObj.isFreeWithToeiPass && options.useToeiFreePass)
+        segments[k].fareLabel = isFreePass
           ? "都営無料乗車券"
           : `${opObj.name} 乗継通算`;
       }
@@ -168,6 +268,7 @@ function evaluatePath(steps, options) {
       i = j;
     }
   }
+  for (const seg of segments) delete seg.addOnSteps;
 
   // バリアフリー余裕乗換（エレベーター移動を考慮して通常5分、ゆっくり乗換モード時は9分）
   const transferMargin = options.accessibleTransfer ? 9 : 5;
@@ -301,10 +402,27 @@ function buildCompiledGraph(includeToeiBus = true) {
   const opKeys = Object.keys(OPERATORS);
   const opIdToIdx = new Map();
   const opObjs = new Array(opKeys.length);
+  const opSpecialFares = new Array(opKeys.length);
   for (let i = 0; i < opKeys.length; i++) {
     const id = opKeys[i];
     opIdToIdx.set(id, i);
     opObjs[i] = OPERATORS[id];
+    const sfList = OPERATORS[id]?.specialFares;
+    if (Array.isArray(sfList) && sfList.length > 0) {
+      const sfMap = new Map();
+      for (const sf of sfList) {
+        const idxA = stationIdToIdx.get(sf.from);
+        const idxB = stationIdToIdx.get(sf.to);
+        if (idxA === undefined || idxB === undefined) continue;
+        const [a, b] = idxA < idxB ? [idxA, idxB] : [idxB, idxA];
+        const key = `${a}|${b}`;
+        if (!sfMap.has(key)) sfMap.set(key, []);
+        sfMap.get(key).push(sf);
+      }
+      opSpecialFares[i] = sfMap;
+    } else {
+      opSpecialFares[i] = null;
+    }
   }
 
   const fareGroupIdToIdx = new Map();
@@ -348,6 +466,11 @@ function buildCompiledGraph(includeToeiBus = true) {
     const fareGroupIdx = getFareGroupIndex(fareGroupId);
     const isBus = isFlatFareGroup(fareGroupId);
     const km100 = Math.round((edge.km + Number.EPSILON) * 100);
+    const fareClassCode = lineObj.fareClass === "local" ? 1 : lineObj.fareClass === "urban" ? 2 : 0;
+    const addOnIc = edge.addOnIc || 0;
+    const addOnTicket = edge.addOnTicket || 0;
+    const addOnGroup = edge.addOnGroup || "";
+    const addOnMax = edge.addOnMax || 0;
     adj[fromIdx].push({
       toIdx,
       toId: edge.to,
@@ -355,6 +478,11 @@ function buildCompiledGraph(includeToeiBus = true) {
       lineId: edge.line,
       opIdx,
       fareGroupIdx,
+      fareClassCode,
+      addOnIc,
+      addOnTicket,
+      addOnGroup,
+      addOnMax,
       isBus,
       minutes: edge.minutes,
       km: edge.km,
@@ -367,6 +495,11 @@ function buildCompiledGraph(includeToeiBus = true) {
       lineId: edge.line,
       opIdx,
       fareGroupIdx,
+      fareClassCode,
+      addOnIc,
+      addOnTicket,
+      addOnGroup,
+      addOnMax,
       isBus,
       minutes: edge.minutes,
       km: edge.km,
@@ -383,6 +516,8 @@ function buildCompiledGraph(includeToeiBus = true) {
     stationIds,
     opKeys,
     opObjs,
+    opSpecialFares,
+    lineIds,
     lineCount: lineKeys.length,
     adj
   };
@@ -450,6 +585,12 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
     currentOpFare: 0,
     priorOpSegsKm100: 0,
     currSegKm100: 0,
+    opStartStationIdx: fromIdx,
+    opSingleLineIdx: -1,
+    opClassCode: 0,
+    opAddOnFare: 0,
+    lastAddOnGroup: "",
+    groupAddOnFare: 0,
     rideMinutes: 0,
     transferCount: 0,
     score: 0
@@ -501,11 +642,20 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
       let nextCurrentOpFare = 0;
       let nextPriorOpSegsKm100 = 0;
       let nextCurrSegKm100 = 0;
+      let nextOpStartStationIdx = current.opStartStationIdx;
+      let nextOpSingleLineIdx = current.opSingleLineIdx;
+      let nextOpClassCode = current.opClassCode;
+      let nextOpAddOnFare = 0;
+      let nextLastAddOnGroup = "";
+      let nextGroupAddOnFare = 0;
 
       if (edge.isBus) {
         if (!sameLine) {
           nextCommittedFare += current.currentOpFare;
+          nextOpStartStationIdx = current.stationIdx;
         }
+        nextOpSingleLineIdx = edge.lineIdx;
+        nextOpClassCode = 0;
         nextCurrSegKm100 = sameLine
           ? current.currSegKm100 + edge.km100
           : edge.km100;
@@ -517,30 +667,87 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
               round1(nextCurrSegKm100 / 100),
               isTicket,
               useToeiFreePass,
-              edge.lineId
+              edge.lineId,
+              null
             );
       } else {
         const sameOp = current.currentFareGroupIdx === edge.fareGroupIdx;
+        const edgeAddOn = isTicket ? edge.addOnTicket : edge.addOnIc;
         if (!sameOp) {
           nextCommittedFare += current.currentOpFare;
           nextPriorOpSegsKm100 = 0;
           nextCurrSegKm100 = edge.km100;
-        } else if (sameLine) {
-          nextPriorOpSegsKm100 = current.priorOpSegsKm100;
-          nextCurrSegKm100 = current.currSegKm100 + edge.km100;
+          nextOpStartStationIdx = current.stationIdx;
+          nextOpSingleLineIdx = edge.lineIdx;
+          nextOpClassCode = edge.fareClassCode;
+          nextOpAddOnFare = edgeAddOn;
+          nextLastAddOnGroup = edge.addOnGroup;
+          nextGroupAddOnFare = edge.addOnGroup ? edgeAddOn : 0;
         } else {
-          nextPriorOpSegsKm100 = current.priorOpSegsKm100 + current.currSegKm100;
-          nextCurrSegKm100 = edge.km100;
+          if (sameLine) {
+            nextPriorOpSegsKm100 = current.priorOpSegsKm100;
+            nextCurrSegKm100 = current.currSegKm100 + edge.km100;
+          } else {
+            nextPriorOpSegsKm100 = current.priorOpSegsKm100 + current.currSegKm100;
+            nextCurrSegKm100 = edge.km100;
+          }
+          nextOpSingleLineIdx = current.opSingleLineIdx === edge.lineIdx ? edge.lineIdx : -1;
+          nextOpClassCode = current.opClassCode === edge.fareClassCode ? current.opClassCode : 0;
+          if (edgeAddOn > 0) {
+            if (edge.addOnGroup && current.lastAddOnGroup === edge.addOnGroup) {
+              const rawGroup = current.groupAddOnFare + edgeAddOn;
+              const cappedGroup = edge.addOnMax ? Math.min(edge.addOnMax, rawGroup) : rawGroup;
+              nextOpAddOnFare = current.opAddOnFare - current.groupAddOnFare + cappedGroup;
+              nextLastAddOnGroup = edge.addOnGroup;
+              nextGroupAddOnFare = cappedGroup;
+            } else {
+              nextOpAddOnFare = current.opAddOnFare + edgeAddOn;
+              nextLastAddOnGroup = edge.addOnGroup;
+              nextGroupAddOnFare = edge.addOnGroup ? edgeAddOn : 0;
+            }
+          } else {
+            nextOpAddOnFare = current.opAddOnFare;
+            nextLastAddOnGroup = current.lastAddOnGroup;
+            nextGroupAddOnFare = current.groupAddOnFare;
+          }
         }
-        const combinedKm100 = nextPriorOpSegsKm100 + nextCurrSegKm100;
-        nextCurrentOpFare = calculateOperatorFareFromRoundedKm(
-          graph.opObjs[edge.opIdx],
-          graph.opKeys[edge.opIdx],
-          round1(combinedKm100 / 100),
-          isTicket,
-          useToeiFreePass,
-          edge.lineId
-        );
+
+        const opObj = graph.opObjs[edge.opIdx];
+        const isFreePass = Boolean(opObj && opObj.isFreeWithToeiPass && useToeiFreePass);
+        let matchedSpecialFare = null;
+        const sfMap = !isFreePass ? graph.opSpecialFares[edge.opIdx] : null;
+        if (sfMap) {
+          const sa = nextOpStartStationIdx < edge.toIdx ? nextOpStartStationIdx : edge.toIdx;
+          const sb = nextOpStartStationIdx < edge.toIdx ? edge.toIdx : nextOpStartStationIdx;
+          const candidates = sfMap.get(`${sa}|${sb}`);
+          if (candidates) {
+            const singleLineId = nextOpSingleLineIdx >= 0 ? graph.lineIds[nextOpSingleLineIdx] : null;
+            for (let sfi = 0; sfi < candidates.length; sfi++) {
+              const sf = candidates[sfi];
+              if (!sf.lines || (singleLineId && sf.lines.includes(singleLineId))) {
+                matchedSpecialFare = sf;
+                break;
+              }
+            }
+          }
+        }
+
+        if (matchedSpecialFare) {
+          nextCurrentOpFare = isTicket ? matchedSpecialFare.ticket : matchedSpecialFare.ic;
+        } else {
+          const combinedKm100 = nextPriorOpSegsKm100 + nextCurrSegKm100;
+          const fareClassArg = nextOpClassCode === 1 ? "local" : nextOpClassCode === 2 ? "urban" : null;
+          nextCurrentOpFare =
+            calculateOperatorFareFromRoundedKm(
+              opObj,
+              graph.opKeys[edge.opIdx],
+              round1(combinedKm100 / 100),
+              isTicket,
+              useToeiFreePass,
+              edge.lineId,
+              fareClassArg
+            ) + (isFreePass ? 0 : nextOpAddOnFare);
+        }
       }
 
       const nextTotalFare = nextCommittedFare + nextCurrentOpFare;
@@ -583,6 +790,12 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
         currentOpFare: nextCurrentOpFare,
         priorOpSegsKm100: nextPriorOpSegsKm100,
         currSegKm100: nextCurrSegKm100,
+        opStartStationIdx: nextOpStartStationIdx,
+        opSingleLineIdx: nextOpSingleLineIdx,
+        opClassCode: nextOpClassCode,
+        opAddOnFare: nextOpAddOnFare,
+        lastAddOnGroup: nextLastAddOnGroup,
+        groupAddOnFare: nextGroupAddOnFare,
         rideMinutes: nextRideMinutes,
         transferCount: nextTransferCount,
         score

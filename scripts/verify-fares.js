@@ -4,11 +4,11 @@
  * 使い方:
  *   node scripts/verify-fares.js
  *
- * Phase 1B 時点の検証対象:
- *   1. 更新済み主要5社 (JR東日本 / つくばエクスプレス / 西武鉄道 / JR北海道 / JR九州) の運賃テーブル境界値
- *   2. 武蔵小金井 → 北千住 5経路（IC / きっぷ）
- *   3. 主要5社・都営・東京メトロの基準区間実路線経路
- *   ※未確認の特例・加算運賃・営業キロ辞書は KNOWN_PHASE2_GAPS として記録し、Phase 2 (Hop 3〜4) で拡充する。
+ * Phase 2 時点の検証対象:
+ *   1. JR東日本(幹線/地方交通線)・私鉄・JR北海道/九州/西日本/四国・全国都市鉄道の2026年12月最新運賃表境界値
+ *   2. 武蔵小金井 → 北千住 5経路（公式営業キロ35.3km補正を含むIC/きっぷ）
+ *   3. 特定運賃（東京メトロ綾瀬〜北千住・JR新宿〜八王子等）＆加算運賃（京急羽田空港・Osaka Metro夢洲・南海関西空港・JR北海道新千歳空港等）
+ *   4. 主要基準区間実路線経路
  */
 
 const assert = require("assert");
@@ -121,7 +121,36 @@ function verifyOperatorTableBoundaries(api) {
     ["JR_KYUSHU", 80.0, "ticket", 1730],
     ["JR_KYUSHU", 100.0, "ticket", 2130],
     ["JR_KYUSHU", 200.0, "ticket", 4180],
-    ["JR_KYUSHU", 400.0, "ticket", 7700]
+    ["JR_KYUSHU", 400.0, "ticket", 7700],
+    // JR四国 (2023-04-01) / JR東海 / JR西日本
+    ["JR_SHIKOKU", 3.0, "ic", 190],
+    ["JR_SHIKOKU", 10.0, "ic", 280],
+    ["JR_WEST", 3.0, "ic", 150],
+    ["JR_CENTRAL", 6.0, "ic", 190],
+    // 関東大手・準大手私鉄 (2023〜2026改定・バリアフリー料金込)
+    ["KEIO", 8.0, "ic", 188],
+    ["TOKYU", 5.0, "ic", 180],
+    ["KEIKYU", 3.0, "ic", 150],
+    ["KEIKYU", 8.0, "ic", 228],
+    ["TOBU", 3.0, "ic", 157],
+    ["ODAKYU", 3.0, "ic", 136],
+    ["KEISEI", 3.0, "ic", 146],
+    ["SOTETSU", 3.0, "ic", 157],
+    ["HOKUSO", 3.0, "ic", 188],
+    ["TOYO_RAPID", 5.0, "ic", 293],
+    ["TOKYO_MONORAIL", 17.0, "ic", 519],
+    ["SHONAN_MONORAIL", 2.0, "ic", 220],
+    // 全国主要私鉄・公営 (2023〜2026改定)
+    ["KEIHAN", 3.0, "ic", 180],
+    ["NISHITETSU", 3.0, "ic", 180],
+    ["MEITETSU", 3.0, "ic", 180],
+    ["KINTETSU", 3.0, "ic", 180],
+    ["NANKAI", 3.0, "ic", 180],
+    ["HANKYU", 4.0, "ic", 170],
+    ["HANSHIN", 4.0, "ic", 160],
+    ["OSAKA_METRO", 3.0, "ic", 190],
+    ["OKINAWA_MONORAIL", 3.0, "ic", 250],
+    ["HIROSHIMA_TRAM", 10.0, "ic", 240]
   ];
 
   for (const [opId, km, fareType, expected] of cases) {
@@ -132,7 +161,12 @@ function verifyOperatorTableBoundaries(api) {
       `${opId} (${km}km, ${fareType}): expected ¥${expected}, got ¥${actual}`
     );
   }
-  console.log(`✅ 主要5社 運賃テーブル境界値検証 PASS (${cases.length}件)`);
+  assert.strictEqual(
+    api.calculateOperatorFare("JR", 8.0, { useToeiFreePass: false, fareType: "ic" }, "JR_HACHIKO"),
+    220,
+    "JR_EAST_LOCAL (JR_HACHIKO 8km) must be 220"
+  );
+  console.log(`✅ 主要事業者 運賃テーブル境界値検証 PASS (${cases.length + 1}件)`);
 }
 
 function verifyMusashiKoganeiToKitaSenjuFiveRoutes(data, api) {
@@ -174,7 +208,7 @@ function verifyMusashiKoganeiToKitaSenjuFiveRoutes(data, api) {
   assert.strictEqual(txSearchRoute.totalFare, 848, `TX search route IC expected 848, got ${txSearchRoute.totalFare}`);
 
   // 経路3: 武蔵小金井 ->(JR中央)-> 新宿 ->(JR山手)-> 日暮里 ->(JR常磐)-> 北千住 (JRのみ)
-  // Phase 1B時点: 2026-03-14幹線表適用で 旧418/420 -> 616/620 (N02距離35.0km)。公式35.3km (715/720) 補正はPhase 2で実施。
+  // Phase 2: official-fare-overrides.json により公式営業キロ 35.3km (36〜40km帯: IC 715円 / きっぷ 720円) を達成
   const path3 = [
     ...findLineRestrictedPath(edges, "musashi_koganei", "shinjuku", ["JR_CHUO"]),
     ...findLineRestrictedPath(edges, "shinjuku", "nippori", ["JR_YAMANOTE"]),
@@ -182,8 +216,9 @@ function verifyMusashiKoganeiToKitaSenjuFiveRoutes(data, api) {
   ];
   const r3Ic = evalRoute(path3, { useToeiFreePass: false, fareType: "ic" });
   const r3Ticket = evalRoute(path3, { useToeiFreePass: false, fareType: "ticket" });
-  assert.strictEqual(r3Ic.totalFare, 616, `Route3 IC expected 616 (35.0km Hop2 baseline), got ${r3Ic.totalFare}`);
-  assert.strictEqual(r3Ticket.totalFare, 620, `Route3 Ticket expected 620 (35.0km Hop2 baseline), got ${r3Ticket.totalFare}`);
+  assert.strictEqual(r3Ic.totalKm, 35.3, `Route3 totalKm expected 35.3, got ${r3Ic.totalKm}`);
+  assert.strictEqual(r3Ic.totalFare, 715, `Route3 IC expected 715 (35.3km official), got ${r3Ic.totalFare}`);
+  assert.strictEqual(r3Ticket.totalFare, 720, `Route3 Ticket expected 720 (35.3km official), got ${r3Ticket.totalFare}`);
 
   // 経路4: 武蔵小金井 ->(JR中央)-> 荻窪 ->(丸ノ内線)-> 国会議事堂前 ->(千代田線)-> 北千住
   const path4 = [
@@ -223,13 +258,13 @@ function verifyReferenceRoutes(data, api) {
       expectedFare: 209
     },
     {
-      name: "JR東日本 新宿→八王子 (中央線)",
+      name: "JR東日本 新宿→八王子 (中央線 2026-03-14特定運賃)",
       fromId: "shinjuku",
       toId: "hachioji",
       lineIds: ["JR_CHUO"],
       fareType: "ic",
       useToeiFreePass: false,
-      expectedFare: 715
+      expectedFare: 616
     },
     {
       name: "TX 秋葉原→北千住",
@@ -320,6 +355,69 @@ function verifyReferenceRoutes(data, api) {
       fareType: "ic",
       useToeiFreePass: false,
       expectedFare: 178
+    },
+    {
+      name: "東京メトロ千代田線 綾瀬→北千住 (2026-03-14特定運賃 IC)",
+      fromId: "ayase",
+      toId: "kita_senju",
+      lineIds: ["METRO_CHIYODA"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 155
+    },
+    {
+      name: "東京メトロ千代田線 綾瀬→北千住 (2026-03-14特定運賃 きっぷ)",
+      fromId: "ayase",
+      toId: "kita_senju",
+      lineIds: ["METRO_CHIYODA"],
+      fareType: "ticket",
+      useToeiFreePass: false,
+      expectedFare: 160
+    },
+    {
+      name: "京急 品川→羽田空港第1・第2 (+50円加算)",
+      fromId: "shinagawa",
+      toId: "haneda_airport",
+      lineIds: ["KEIKYU_MAIN", "KEIKYU_AIRPORT"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 327
+    },
+    {
+      name: "京急 天空橋→羽田空港第1・第2 (加算対象外)",
+      fromId: "tenk_bashi",
+      toId: "haneda_airport",
+      lineIds: ["KEIKYU_AIRPORT"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 180
+    },
+    {
+      name: "Osaka Metro コスモスクエア→夢洲 (+90円加算)",
+      fromId: "cosmosquare",
+      toId: "yumeshima",
+      lineIds: ["OSAKA_METRO_4GOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 330
+    },
+    {
+      name: "南海 泉佐野→関西空港 (+230円加算)",
+      fromId: "izumisano",
+      toId: "kansai_airport",
+      lineIds: ["NANKAI_KUUKOUSEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 520
+    },
+    {
+      name: "JR北海道 南千歳→新千歳空港 (+20円加算)",
+      fromId: "minami_chitose",
+      toId: "new_chitose_airport",
+      lineIds: ["JR_HOKKAIDO_CHITOSESEN"],
+      fareType: "ic",
+      useToeiFreePass: false,
+      expectedFare: 230
     }
   ];
 
@@ -338,17 +436,8 @@ function verifyReferenceRoutes(data, api) {
   console.log(`✅ 主要基準区間 運賃検証 PASS (${referenceCases.length}区間)`);
 }
 
-function logPhase2TodoGaps() {
-  const pendingHop3Items = [
-    "JR東日本: 地方交通線区分・大都市近郊区間最短営業キロ特例・営業キロ補正辞書 (例: 武蔵小金井->北千住 JR経路 35.0km vs 公式 35.3km で 616->715円)",
-    "JR北海道/JR九州: 地方交通線・長距離帯 (521km+/401km+)・南千歳〜新千歳空港加算(20円)等の特例調査",
-    "JR西日本(2025-04-01改定)・JR東海・JR四国・関東14社・全国主要私鉄の2026年最新表＆鉄道駅バリアフリー料金統合確認",
-    "加算運賃(京急羽田空港・京成成田スカイアクセス・北総・東葉高速等)・特定運賃(東京メトロ綾瀬〜北千住等)・fareAccuracy厳格化"
-  ];
-  console.log("ℹ️ 次回調査対象 (Hop 3 / Phase 2A 引き継ぎ項目):");
-  for (const item of pendingHop3Items) {
-    console.log(`   - ${item}`);
-  }
+function logPhase3Handoff() {
+  console.log("ℹ️ Phase 3 引き継ぎ対象: fareAccuracy厳格化（UI概算表示制御）・Android同期(ToeiPassNavi)・QA/監査");
 }
 
 function main() {
@@ -356,7 +445,7 @@ function main() {
   verifyOperatorTableBoundaries(api);
   verifyMusashiKoganeiToKitaSenjuFiveRoutes(data, api);
   verifyReferenceRoutes(data, api);
-  logPhase2TodoGaps();
+  logPhase3Handoff();
   console.log("🎉 verify-fares.js 全スイート PASS");
 }
 

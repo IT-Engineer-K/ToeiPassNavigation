@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T21:19:10.382Z",
+  "updatedAt": "2026-12-21T21:23:51.683Z",
   "count": 179,
   "operators": {
     "TOEI": {
@@ -7,6 +7,9 @@
       "name": "都営地下鉄・舎人・都電",
       "isFreeWithToeiPass": true,
       "badgeColor": "#16a34a",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "東京都交通局 2019-10-01改定",
       "names": {
         "ja": "都営地下鉄・舎人・都電",
         "en": "Toei Subway / Liner / Tram",
@@ -22,6 +25,9 @@
       "isFreeWithToeiPass": true,
       "badgeColor": "#15803d",
       "flatFare": 210,
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "東京都交通局 都営バス210円均一",
       "names": {
         "ja": "都営バス",
         "en": "Toei Bus",
@@ -36,6 +42,9 @@
       "name": "東京メトロ",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0284c7",
+      "fareUpdatedAt": "2026-03-14",
+      "barrierFreeIncluded": true,
+      "fareSource": "東京メトロ 2023-03-18(BF10円込)＋2026-03-14 綾瀬〜北千住特定運賃改定",
       "fareTable": [
         {
           "maxKm": 6,
@@ -70,13 +79,27 @@
         "zh-Hant": "東京Metro",
         "ko": "도쿄 메트로"
       },
-      "fareAccuracy": "exact"
+      "fareAccuracy": "exact",
+      "specialFares": [
+        {
+          "from": "ayase",
+          "to": "kita_senju",
+          "ic": 155,
+          "ticket": 160,
+          "lines": [
+            "METRO_CHIYODA"
+          ]
+        }
+      ]
     },
     "JR": {
       "id": "JR",
       "name": "JR東日本",
       "isFreeWithToeiPass": false,
       "badgeColor": "#166534",
+      "fareUpdatedAt": "2026-03-14",
+      "barrierFreeIncluded": true,
+      "fareSource": "JR東日本 2026-03-14 運賃改定（電車特定区間廃止・幹線一本化＋地方交通線区分）",
       "fareTable": [
         {
           "maxKm": 3,
@@ -366,13 +389,341 @@
         "zh-Hant": "JR東日本",
         "ko": "JR 동일본"
       },
-      "fareAccuracy": "exact"
+      "localFareTable": [
+        {
+          "maxKm": 3,
+          "ic": 155,
+          "ticket": 160
+        },
+        {
+          "maxKm": 6,
+          "ic": 199,
+          "ticket": 200
+        },
+        {
+          "maxKm": 10,
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 15,
+          "ic": 253,
+          "ticket": 260
+        },
+        {
+          "maxKm": 20,
+          "ic": 341,
+          "ticket": 350
+        },
+        {
+          "maxKm": 23,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 28,
+          "ic": 528,
+          "ticket": 530
+        },
+        {
+          "maxKm": 32,
+          "ic": 616,
+          "ticket": 620
+        },
+        {
+          "maxKm": 37,
+          "ic": 715,
+          "ticket": 720
+        },
+        {
+          "maxKm": 41,
+          "ic": 803,
+          "ticket": 810
+        },
+        {
+          "maxKm": 46,
+          "ic": 902,
+          "ticket": 910
+        },
+        {
+          "maxKm": 55,
+          "ic": 1034,
+          "ticket": 1040
+        },
+        {
+          "maxKm": 64,
+          "ic": 1221,
+          "ticket": 1230
+        },
+        {
+          "maxKm": 73,
+          "ic": 1408,
+          "ticket": 1410
+        },
+        {
+          "maxKm": 82,
+          "ic": 1595,
+          "ticket": 1600
+        },
+        {
+          "maxKm": 91,
+          "ic": 1782,
+          "ticket": 1790
+        },
+        {
+          "maxKm": 100,
+          "ic": 1980,
+          "ticket": 1980
+        },
+        {
+          "maxKm": 110,
+          "ic": 2090,
+          "ticket": 2090
+        },
+        {
+          "maxKm": 128,
+          "ic": 2420,
+          "ticket": 2420
+        },
+        {
+          "maxKm": 146,
+          "ic": 2750,
+          "ticket": 2750
+        },
+        {
+          "maxKm": 164,
+          "ic": 3190,
+          "ticket": 3190
+        },
+        {
+          "maxKm": 182,
+          "ic": 3520,
+          "ticket": 3520
+        },
+        {
+          "maxKm": 200,
+          "ic": 3850,
+          "ticket": 3850
+        },
+        {
+          "maxKm": 219,
+          "ic": 4180,
+          "ticket": 4180
+        },
+        {
+          "maxKm": 237,
+          "ic": 4620,
+          "ticket": 4620
+        },
+        {
+          "maxKm": 255,
+          "ic": 5060,
+          "ticket": 5060
+        },
+        {
+          "maxKm": 273,
+          "ic": 5390,
+          "ticket": 5390
+        },
+        {
+          "maxKm": 291,
+          "ic": 5720,
+          "ticket": 5720
+        },
+        {
+          "maxKm": 310,
+          "ic": 5940,
+          "ticket": 5940
+        },
+        {
+          "maxKm": 328,
+          "ic": 6270,
+          "ticket": 6270
+        },
+        {
+          "maxKm": 346,
+          "ic": 6600,
+          "ticket": 6600
+        },
+        {
+          "maxKm": 364,
+          "ic": 6930,
+          "ticket": 6930
+        },
+        {
+          "maxKm": 382,
+          "ic": 7260,
+          "ticket": 7260
+        },
+        {
+          "maxKm": 400,
+          "ic": 7480,
+          "ticket": 7480
+        },
+        {
+          "maxKm": 419,
+          "ic": 7810,
+          "ticket": 7810
+        },
+        {
+          "maxKm": 437,
+          "ic": 8030,
+          "ticket": 8030
+        },
+        {
+          "maxKm": 455,
+          "ic": 8360,
+          "ticket": 8360
+        },
+        {
+          "maxKm": 473,
+          "ic": 8690,
+          "ticket": 8690
+        },
+        {
+          "maxKm": 491,
+          "ic": 9020,
+          "ticket": 9020
+        },
+        {
+          "maxKm": 510,
+          "ic": 9350,
+          "ticket": 9350
+        },
+        {
+          "maxKm": 528,
+          "ic": 9570,
+          "ticket": 9570
+        },
+        {
+          "maxKm": 546,
+          "ic": 9900,
+          "ticket": 9900
+        },
+        {
+          "maxKm": 582,
+          "ic": 10120,
+          "ticket": 10120
+        },
+        {
+          "maxKm": 619,
+          "ic": 10450,
+          "ticket": 10450
+        },
+        {
+          "maxKm": 655,
+          "ic": 10780,
+          "ticket": 10780
+        },
+        {
+          "maxKm": 691,
+          "ic": 11110,
+          "ticket": 11110
+        },
+        {
+          "maxKm": 728,
+          "ic": 11440,
+          "ticket": 11440
+        },
+        {
+          "maxKm": 764,
+          "ic": 11660,
+          "ticket": 11660
+        },
+        {
+          "maxKm": 800,
+          "ic": 11990,
+          "ticket": 11990
+        },
+        {
+          "maxKm": 837,
+          "ic": 12320,
+          "ticket": 12320
+        },
+        {
+          "maxKm": 873,
+          "ic": 12650,
+          "ticket": 12650
+        },
+        {
+          "maxKm": 910,
+          "ic": 12980,
+          "ticket": 12980
+        },
+        {
+          "maxKm": 946,
+          "ic": 13310,
+          "ticket": 13310
+        },
+        {
+          "maxKm": 982,
+          "ic": 13530,
+          "ticket": 13530
+        },
+        {
+          "maxKm": 1019,
+          "ic": 13860,
+          "ticket": 13860
+        },
+        {
+          "maxKm": 1055,
+          "ic": 14190,
+          "ticket": 14190
+        },
+        {
+          "maxKm": 1091,
+          "ic": 14520,
+          "ticket": 14520
+        }
+      ],
+      "fareAccuracy": "exact",
+      "specialFares": [
+        {
+          "from": "shibuya",
+          "to": "yokohama",
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "from": "shinagawa",
+          "to": "yokohama",
+          "ic": 341,
+          "ticket": 350
+        },
+        {
+          "from": "tokyo",
+          "to": "nishi_funabashi",
+          "ic": 341,
+          "ticket": 350
+        },
+        {
+          "from": "shinjuku",
+          "to": "hachioji",
+          "ic": 616,
+          "ticket": 620
+        },
+        {
+          "from": "shinjuku",
+          "to": "takao",
+          "ic": 715,
+          "ticket": 720
+        },
+        {
+          "from": "shibuya",
+          "to": "kichijoji",
+          "ic": 281,
+          "ticket": 290
+        }
+      ]
     },
     "KEIO": {
       "id": "KEIO",
       "name": "京王電鉄",
       "isFreeWithToeiPass": false,
       "badgeColor": "#be185d",
+      "fareUpdatedAt": "2023-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "京王電鉄 2023-10-01 運賃改定",
       "fareTable": [
         {
           "maxKm": 4,
@@ -380,39 +731,54 @@
           "ticket": 140
         },
         {
-          "maxKm": 8,
+          "maxKm": 6,
           "ic": 160,
           "ticket": 160
         },
         {
-          "maxKm": 12,
-          "ic": 190,
+          "maxKm": 9,
+          "ic": 188,
           "ticket": 190
         },
         {
-          "maxKm": 18,
-          "ic": 250,
-          "ticket": 250
+          "maxKm": 12,
+          "ic": 209,
+          "ticket": 210
+        },
+        {
+          "maxKm": 15,
+          "ic": 230,
+          "ticket": 230
+        },
+        {
+          "maxKm": 19,
+          "ic": 273,
+          "ticket": 280
         },
         {
           "maxKm": 24,
-          "ic": 290,
-          "ticket": 290
+          "ic": 314,
+          "ticket": 320
         },
         {
           "maxKm": 30,
-          "ic": 350,
-          "ticket": 350
+          "ic": 356,
+          "ticket": 360
         },
         {
-          "maxKm": 45,
-          "ic": 400,
-          "ticket": 400
+          "maxKm": 37,
+          "ic": 388,
+          "ticket": 390
         },
         {
-          "maxKm": 60,
-          "ic": 450,
-          "ticket": 450
+          "maxKm": 44,
+          "ic": 409,
+          "ticket": 410
+        },
+        {
+          "maxKm": 52,
+          "ic": 430,
+          "ticket": 430
         }
       ],
       "names": {
@@ -430,6 +796,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#9d174d",
       "flatFare": 220,
+      "fareUpdatedAt": "2024-03-16",
+      "barrierFreeIncluded": false,
+      "fareSource": "京王バス 都内均一220円",
       "names": {
         "ja": "京王バス",
         "en": "Keio Bus",
@@ -444,6 +813,9 @@
       "name": "西武鉄道",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0369a1",
+      "fareUpdatedAt": "2026-03-14",
+      "barrierFreeIncluded": true,
+      "fareSource": "西武鉄道 2026-03-14 運賃改定（鉄道駅バリアフリー料金込）",
       "fareTable": [
         {
           "maxKm": 4,
@@ -560,6 +932,9 @@
       "name": "東武鉄道",
       "isFreeWithToeiPass": false,
       "badgeColor": "#1e40af",
+      "fareUpdatedAt": "2023-03-18",
+      "barrierFreeIncluded": true,
+      "fareSource": "東武鉄道 2023-03-18 鉄道駅バリアフリー料金10円込",
       "fareTable": [
         {
           "maxKm": 4,
@@ -582,29 +957,79 @@
           "ticket": 270
         },
         {
-          "maxKm": 25,
+          "maxKm": 20,
           "ic": 324,
           "ticket": 330
         },
         {
-          "maxKm": 40,
-          "ic": 482,
+          "maxKm": 25,
+          "ic": 377,
+          "ticket": 380
+        },
+        {
+          "maxKm": 30,
+          "ic": 429,
+          "ticket": 430
+        },
+        {
+          "maxKm": 35,
+          "ic": 481,
           "ticket": 490
         },
         {
-          "maxKm": 60,
-          "ic": 671,
-          "ticket": 680
+          "maxKm": 40,
+          "ic": 534,
+          "ticket": 540
         },
         {
-          "maxKm": 90,
+          "maxKm": 45,
+          "ic": 607,
+          "ticket": 610
+        },
+        {
+          "maxKm": 50,
+          "ic": 670,
+          "ticket": 670
+        },
+        {
+          "maxKm": 60,
+          "ic": 743,
+          "ticket": 750
+        },
+        {
+          "maxKm": 70,
+          "ic": 827,
+          "ticket": 830
+        },
+        {
+          "maxKm": 80,
           "ic": 912,
           "ticket": 920
         },
         {
-          "maxKm": 140,
-          "ic": 1226,
+          "maxKm": 90,
+          "ic": 995,
+          "ticket": 1000
+        },
+        {
+          "maxKm": 100,
+          "ic": 1089,
+          "ticket": 1090
+        },
+        {
+          "maxKm": 120,
+          "ic": 1225,
           "ticket": 1230
+        },
+        {
+          "maxKm": 140,
+          "ic": 1393,
+          "ticket": 1400
+        },
+        {
+          "maxKm": 178,
+          "ic": 1581,
+          "ticket": 1590
         }
       ],
       "names": {
@@ -621,6 +1046,9 @@
       "name": "東急電鉄",
       "isFreeWithToeiPass": false,
       "badgeColor": "#dc2626",
+      "fareUpdatedAt": "2023-03-18",
+      "barrierFreeIncluded": false,
+      "fareSource": "東急電鉄 2023-03-18 運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -629,33 +1057,58 @@
         },
         {
           "maxKm": 7,
-          "ic": 170,
-          "ticket": 170
+          "ic": 180,
+          "ticket": 180
         },
         {
           "maxKm": 11,
-          "ic": 210,
-          "ticket": 210
-        },
-        {
-          "maxKm": 15,
-          "ic": 230,
+          "ic": 227,
           "ticket": 230
         },
         {
-          "maxKm": 20,
-          "ic": 280,
-          "ticket": 280
+          "maxKm": 15,
+          "ic": 250,
+          "ticket": 250
         },
         {
-          "maxKm": 30,
-          "ic": 310,
+          "maxKm": 20,
+          "ic": 288,
+          "ticket": 290
+        },
+        {
+          "maxKm": 25,
+          "ic": 309,
           "ticket": 310
         },
         {
+          "maxKm": 30,
+          "ic": 347,
+          "ticket": 350
+        },
+        {
+          "maxKm": 35,
+          "ic": 381,
+          "ticket": 390
+        },
+        {
+          "maxKm": 40,
+          "ic": 430,
+          "ticket": 430
+        },
+        {
           "maxKm": 45,
-          "ic": 380,
-          "ticket": 380
+          "ic": 469,
+          "ticket": 470
+        },
+        {
+          "maxKm": 50,
+          "ic": 500,
+          "ticket": 500
+        },
+        {
+          "maxKm": 58,
+          "ic": 531,
+          "ticket": 540
         }
       ],
       "names": {
@@ -672,20 +1125,23 @@
       "name": "小田急電鉄",
       "isFreeWithToeiPass": false,
       "badgeColor": "#2563eb",
+      "fareUpdatedAt": "2023-03-18",
+      "barrierFreeIncluded": true,
+      "fareSource": "小田急電鉄 2023-03-18 鉄道駅バリアフリー料金10円込",
       "fareTable": [
         {
           "maxKm": 3,
-          "ic": 140,
+          "ic": 136,
           "ticket": 140
         },
         {
           "maxKm": 6,
-          "ic": 170,
+          "ic": 167,
           "ticket": 170
         },
         {
           "maxKm": 9,
-          "ic": 200,
+          "ic": 199,
           "ticket": 200
         },
         {
@@ -695,27 +1151,82 @@
         },
         {
           "maxKm": 17,
-          "ic": 260,
-          "ticket": 260
+          "ic": 261,
+          "ticket": 270
+        },
+        {
+          "maxKm": 21,
+          "ic": 293,
+          "ticket": 300
         },
         {
           "maxKm": 25,
-          "ic": 320,
-          "ticket": 320
+          "ic": 324,
+          "ticket": 330
         },
         {
-          "maxKm": 40,
-          "ic": 430,
+          "maxKm": 29,
+          "ic": 356,
+          "ticket": 360
+        },
+        {
+          "maxKm": 33,
+          "ic": 387,
+          "ticket": 390
+        },
+        {
+          "maxKm": 37,
+          "ic": 429,
           "ticket": 430
         },
         {
-          "maxKm": 60,
-          "ic": 610,
+          "maxKm": 41,
+          "ic": 472,
+          "ticket": 480
+        },
+        {
+          "maxKm": 46,
+          "ic": 513,
+          "ticket": 520
+        },
+        {
+          "maxKm": 51,
+          "ic": 555,
+          "ticket": 560
+        },
+        {
+          "maxKm": 56,
+          "ic": 607,
           "ticket": 610
         },
         {
+          "maxKm": 61,
+          "ic": 649,
+          "ticket": 650
+        },
+        {
+          "maxKm": 66,
+          "ic": 692,
+          "ticket": 700
+        },
+        {
+          "maxKm": 71,
+          "ic": 743,
+          "ticket": 750
+        },
+        {
+          "maxKm": 76,
+          "ic": 796,
+          "ticket": 800
+        },
+        {
+          "maxKm": 81,
+          "ic": 848,
+          "ticket": 850
+        },
+        {
           "maxKm": 90,
-          "ic": 910,
+          "ic": 901,
           "ticket": 910
         }
       ],
@@ -733,6 +1244,9 @@
       "name": "京急電鉄",
       "isFreeWithToeiPass": false,
       "badgeColor": "#e11d48",
+      "fareUpdatedAt": "2023-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "京急電鉄 2023-10-01 運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -741,33 +1255,68 @@
         },
         {
           "maxKm": 6,
-          "ic": 170,
-          "ticket": 170
+          "ic": 180,
+          "ticket": 180
         },
         {
           "maxKm": 10,
-          "ic": 200,
-          "ticket": 200
+          "ic": 228,
+          "ticket": 230
         },
         {
           "maxKm": 15,
-          "ic": 250,
-          "ticket": 250
+          "ic": 277,
+          "ticket": 280
         },
         {
-          "maxKm": 25,
-          "ic": 320,
+          "maxKm": 20,
+          "ic": 313,
           "ticket": 320
         },
         {
-          "maxKm": 40,
-          "ic": 430,
-          "ticket": 430
+          "maxKm": 25,
+          "ic": 347,
+          "ticket": 350
         },
         {
-          "maxKm": 65,
-          "ic": 670,
+          "maxKm": 30,
+          "ic": 403,
+          "ticket": 410
+        },
+        {
+          "maxKm": 35,
+          "ic": 455,
+          "ticket": 460
+        },
+        {
+          "maxKm": 40,
+          "ic": 510,
+          "ticket": 510
+        },
+        {
+          "maxKm": 45,
+          "ic": 566,
+          "ticket": 570
+        },
+        {
+          "maxKm": 50,
+          "ic": 620,
+          "ticket": 620
+        },
+        {
+          "maxKm": 55,
+          "ic": 667,
           "ticket": 670
+        },
+        {
+          "maxKm": 60,
+          "ic": 710,
+          "ticket": 710
+        },
+        {
+          "maxKm": 67,
+          "ic": 740,
+          "ticket": 740
         }
       ],
       "names": {
@@ -777,53 +1326,129 @@
         "zh-Hant": "京急電鐵",
         "ko": "게이큐 전철"
       },
-      "fareAccuracy": "exact"
+      "fareAccuracy": "exact",
+      "specialFares": [
+        {
+          "from": "tenk_bashi",
+          "to": "haneda_airport_terminal_3",
+          "ic": 150,
+          "ticket": 150,
+          "lines": [
+            "KEIKYU_AIRPORT"
+          ]
+        },
+        {
+          "from": "tenk_bashi",
+          "to": "haneda_airport",
+          "ic": 180,
+          "ticket": 180,
+          "lines": [
+            "KEIKYU_AIRPORT"
+          ]
+        },
+        {
+          "from": "shinagawa",
+          "to": "yokohama",
+          "ic": 313,
+          "ticket": 320
+        },
+        {
+          "from": "shinagawa",
+          "to": "keikyu_kawasaki",
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "from": "keikyu_kawasaki",
+          "to": "yokohama",
+          "ic": 240,
+          "ticket": 240
+        }
+      ]
     },
     "KEISEI": {
       "id": "KEISEI",
       "name": "京成電鉄",
       "isFreeWithToeiPass": false,
       "badgeColor": "#1d4ed8",
+      "fareUpdatedAt": "2024-03-16",
+      "barrierFreeIncluded": true,
+      "fareSource": "京成電鉄 2024-03-16 鉄道駅バリアフリー料金10円込",
       "fareTable": [
         {
           "maxKm": 3,
-          "ic": 150,
+          "ic": 146,
           "ticket": 150
         },
         {
           "maxKm": 5,
-          "ic": 170,
+          "ic": 167,
           "ticket": 170
         },
         {
           "maxKm": 10,
-          "ic": 200,
+          "ic": 199,
           "ticket": 200
         },
         {
           "maxKm": 15,
-          "ic": 270,
-          "ticket": 270
+          "ic": 272,
+          "ticket": 280
+        },
+        {
+          "maxKm": 20,
+          "ic": 335,
+          "ticket": 340
         },
         {
           "maxKm": 25,
-          "ic": 380,
-          "ticket": 380
+          "ic": 387,
+          "ticket": 390
+        },
+        {
+          "maxKm": 30,
+          "ic": 450,
+          "ticket": 450
+        },
+        {
+          "maxKm": 35,
+          "ic": 502,
+          "ticket": 510
         },
         {
           "maxKm": 40,
-          "ic": 540,
-          "ticket": 540
+          "ic": 555,
+          "ticket": 560
+        },
+        {
+          "maxKm": 45,
+          "ic": 618,
+          "ticket": 620
+        },
+        {
+          "maxKm": 50,
+          "ic": 681,
+          "ticket": 690
+        },
+        {
+          "maxKm": 55,
+          "ic": 743,
+          "ticket": 750
         },
         {
           "maxKm": 60,
-          "ic": 740,
-          "ticket": 740
+          "ic": 796,
+          "ticket": 800
         },
         {
-          "maxKm": 80,
-          "ic": 860,
+          "maxKm": 65,
+          "ic": 859,
           "ticket": 860
+        },
+        {
+          "maxKm": 70,
+          "ic": 912,
+          "ticket": 920
         }
       ],
       "names": {
@@ -840,25 +1465,28 @@
       "name": "ゆりかもめ",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0891b2",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "ゆりかもめ 2019-10-01改定",
       "fareTable": [
         {
           "maxKm": 2,
-          "ic": 190,
+          "ic": 189,
           "ticket": 190
         },
         {
           "maxKm": 5,
-          "ic": 260,
+          "ic": 251,
           "ticket": 260
         },
         {
           "maxKm": 8,
-          "ic": 330,
+          "ic": 325,
           "ticket": 330
         },
         {
           "maxKm": 16,
-          "ic": 390,
+          "ic": 388,
           "ticket": 390
         }
       ],
@@ -876,6 +1504,9 @@
       "name": "東京臨海高速鉄道（りんかい線）",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0369a1",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "東京臨海高速鉄道 2019-10-01改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -884,17 +1515,17 @@
         },
         {
           "maxKm": 6,
-          "ic": 270,
-          "ticket": 270
+          "ic": 272,
+          "ticket": 280
         },
         {
-          "maxKm": 10,
-          "ic": 330,
-          "ticket": 330
+          "maxKm": 9,
+          "ic": 335,
+          "ticket": 340
         },
         {
           "maxKm": 15,
-          "ic": 400,
+          "ic": 398,
           "ticket": 400
         }
       ],
@@ -912,6 +1543,9 @@
       "name": "つくばエクスプレス",
       "isFreeWithToeiPass": false,
       "badgeColor": "#1d4ed8",
+      "fareUpdatedAt": "2026-03-14",
+      "barrierFreeIncluded": false,
+      "fareSource": "首都圏新都市鉄道（つくばエクスプレス）2026-03-14 運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -1019,7 +1653,7 @@
           "ticket": 1230
         },
         {
-          "maxKm": 59,
+          "maxKm": 60,
           "ic": 1280,
           "ticket": 1280
         }
@@ -1038,35 +1672,33 @@
       "name": "多摩都市モノレール",
       "isFreeWithToeiPass": false,
       "badgeColor": "#ea580c",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "多摩都市モノレール 2019-10-01改定",
       "fareTable": [
         {
-          "maxKm": 2,
-          "ic": 110,
-          "ticket": 110
+          "maxKm": 3,
+          "ic": 214,
+          "ticket": 220
         },
         {
-          "maxKm": 4,
-          "ic": 210,
-          "ticket": 210
-        },
-        {
-          "maxKm": 6,
-          "ic": 270,
+          "maxKm": 5,
+          "ic": 265,
           "ticket": 270
         },
         {
-          "maxKm": 9,
-          "ic": 320,
+          "maxKm": 7,
+          "ic": 316,
           "ticket": 320
         },
         {
-          "maxKm": 12,
-          "ic": 370,
+          "maxKm": 10,
+          "ic": 367,
           "ticket": 370
         },
         {
           "maxKm": 18,
-          "ic": 410,
+          "ic": 408,
           "ticket": 410
         }
       ],
@@ -1084,36 +1716,44 @@
       "name": "相模鉄道（相鉄）",
       "isFreeWithToeiPass": false,
       "badgeColor": "#1e3a8a",
+      "fareUpdatedAt": "2023-03-18",
+      "barrierFreeIncluded": true,
+      "fareSource": "相模鉄道 2023-03-18 鉄道駅バリアフリー料金10円込",
       "fareTable": [
         {
           "maxKm": 3,
-          "ic": 160,
+          "ic": 157,
           "ticket": 160
         },
         {
-          "maxKm": 6,
-          "ic": 180,
-          "ticket": 180
+          "maxKm": 7,
+          "ic": 188,
+          "ticket": 190
         },
         {
-          "maxKm": 10,
-          "ic": 220,
-          "ticket": 220
+          "maxKm": 11,
+          "ic": 209,
+          "ticket": 210
         },
         {
-          "maxKm": 14,
-          "ic": 260,
-          "ticket": 260
+          "maxKm": 15,
+          "ic": 241,
+          "ticket": 250
         },
         {
           "maxKm": 19,
-          "ic": 300,
+          "ic": 272,
+          "ticket": 280
+        },
+        {
+          "maxKm": 23,
+          "ic": 293,
           "ticket": 300
         },
         {
           "maxKm": 30,
-          "ic": 340,
-          "ticket": 340
+          "ic": 324,
+          "ticket": 330
         }
       ],
       "names": {
@@ -1130,46 +1770,69 @@
       "name": "北総鉄道",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0284c7",
+      "fareUpdatedAt": "2022-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "北総鉄道 2022-10-01 運賃改定（値下げ）",
       "fareTable": [
         {
           "maxKm": 3,
-          "ic": 210,
-          "ticket": 210
+          "ic": 188,
+          "ticket": 190
         },
         {
           "maxKm": 5,
-          "ic": 310,
-          "ticket": 310
+          "ic": 279,
+          "ticket": 280
         },
         {
-          "maxKm": 8,
-          "ic": 390,
-          "ticket": 390
+          "maxKm": 7,
+          "ic": 330,
+          "ticket": 330
         },
         {
-          "maxKm": 12,
-          "ic": 480,
+          "maxKm": 9,
+          "ic": 379,
+          "ticket": 380
+        },
+        {
+          "maxKm": 11,
+          "ic": 427,
+          "ticket": 430
+        },
+        {
+          "maxKm": 14,
+          "ic": 475,
           "ticket": 480
         },
         {
-          "maxKm": 16,
-          "ic": 570,
-          "ticket": 570
+          "maxKm": 17,
+          "ic": 547,
+          "ticket": 550
         },
         {
           "maxKm": 20,
-          "ic": 650,
-          "ticket": 650
+          "ic": 617,
+          "ticket": 620
         },
         {
-          "maxKm": 25,
-          "ic": 730,
-          "ticket": 730
+          "maxKm": 23,
+          "ic": 669,
+          "ticket": 670
+        },
+        {
+          "maxKm": 26,
+          "ic": 720,
+          "ticket": 720
+        },
+        {
+          "maxKm": 29,
+          "ic": 768,
+          "ticket": 770
         },
         {
           "maxKm": 35,
-          "ic": 850,
-          "ticket": 850
+          "ic": 811,
+          "ticket": 820
         }
       ],
       "names": {
@@ -1186,6 +1849,9 @@
       "name": "東葉高速鉄道",
       "isFreeWithToeiPass": false,
       "badgeColor": "#16a34a",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "東葉高速鉄道 2019-10-01改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -1194,32 +1860,32 @@
         },
         {
           "maxKm": 5,
-          "ic": 300,
+          "ic": 293,
           "ticket": 300
         },
         {
           "maxKm": 7,
-          "ic": 390,
-          "ticket": 390
+          "ic": 367,
+          "ticket": 370
         },
         {
-          "maxKm": 10,
-          "ic": 460,
-          "ticket": 460
+          "maxKm": 9,
+          "ic": 440,
+          "ticket": 440
         },
         {
-          "maxKm": 13,
-          "ic": 530,
-          "ticket": 530
+          "maxKm": 11,
+          "ic": 513,
+          "ticket": 520
         },
         {
-          "maxKm": 16,
-          "ic": 600,
-          "ticket": 600
+          "maxKm": 14,
+          "ic": 576,
+          "ticket": 580
         },
         {
           "maxKm": 20,
-          "ic": 640,
+          "ic": 639,
           "ticket": 640
         }
       ],
@@ -1237,26 +1903,39 @@
       "name": "埼玉高速鉄道",
       "isFreeWithToeiPass": false,
       "badgeColor": "#2563eb",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "埼玉高速鉄道 2019-10-01改定",
       "fareTable": [
         {
           "maxKm": 3,
-          "ic": 220,
-          "ticket": 220
+          "ic": 210,
+          "ticket": 210
         },
         {
-          "maxKm": 6,
-          "ic": 290,
-          "ticket": 290
+          "maxKm": 5,
+          "ic": 270,
+          "ticket": 270
+        },
+        {
+          "maxKm": 7,
+          "ic": 310,
+          "ticket": 310
         },
         {
           "maxKm": 9,
-          "ic": 360,
-          "ticket": 360
+          "ic": 350,
+          "ticket": 350
         },
         {
-          "maxKm": 12,
-          "ic": 430,
-          "ticket": 430
+          "maxKm": 11,
+          "ic": 400,
+          "ticket": 400
+        },
+        {
+          "maxKm": 13,
+          "ic": 440,
+          "ticket": 440
         },
         {
           "maxKm": 16,
@@ -1278,16 +1957,19 @@
       "name": "横浜高速鉄道（みなとみらい線）",
       "isFreeWithToeiPass": false,
       "badgeColor": "#1d4ed8",
+      "fareUpdatedAt": "2023-03-18",
+      "barrierFreeIncluded": true,
+      "fareSource": "横浜高速鉄道 2023-03-18 鉄道駅バリアフリー料金10円込",
       "fareTable": [
         {
           "maxKm": 3,
-          "ic": 190,
-          "ticket": 190
+          "ic": 193,
+          "ticket": 200
         },
         {
           "maxKm": 6,
-          "ic": 220,
-          "ticket": 220
+          "ic": 224,
+          "ticket": 230
         }
       ],
       "names": {
@@ -1304,6 +1986,9 @@
       "name": "横浜市営地下鉄",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0284c7",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "横浜市交通局 2019-10-01改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -1312,28 +1997,58 @@
         },
         {
           "maxKm": 7,
-          "ic": 250,
+          "ic": 242,
           "ticket": 250
         },
         {
           "maxKm": 11,
-          "ic": 300,
-          "ticket": 300
+          "ic": 272,
+          "ticket": 280
         },
         {
           "maxKm": 15,
-          "ic": 340,
+          "ic": 304,
+          "ticket": 310
+        },
+        {
+          "maxKm": 19,
+          "ic": 335,
           "ticket": 340
         },
         {
-          "maxKm": 20,
-          "ic": 380,
-          "ticket": 380
+          "maxKm": 23,
+          "ic": 367,
+          "ticket": 370
         },
         {
-          "maxKm": 30,
+          "maxKm": 27,
+          "ic": 398,
+          "ticket": 400
+        },
+        {
+          "maxKm": 31,
           "ic": 430,
           "ticket": 430
+        },
+        {
+          "maxKm": 35,
+          "ic": 462,
+          "ticket": 470
+        },
+        {
+          "maxKm": 39,
+          "ic": 492,
+          "ticket": 500
+        },
+        {
+          "maxKm": 43,
+          "ic": 524,
+          "ticket": 530
+        },
+        {
+          "maxKm": 47,
+          "ic": 555,
+          "ticket": 560
         }
       ],
       "names": {
@@ -1350,6 +2065,9 @@
       "name": "江ノ島電鉄",
       "isFreeWithToeiPass": false,
       "badgeColor": "#15803d",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "江ノ島電鉄 2019-10-01改定",
       "fareTable": [
         {
           "maxKm": 2,
@@ -1386,26 +2104,39 @@
       "name": "湘南モノレール",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0369a1",
+      "fareUpdatedAt": "2026-03-14",
+      "barrierFreeIncluded": false,
+      "fareSource": "湘南モノレール 2026-03-14 運賃改定",
       "fareTable": [
         {
           "maxKm": 2,
-          "ic": 180,
-          "ticket": 180
+          "ic": 220,
+          "ticket": 220
+        },
+        {
+          "maxKm": 3,
+          "ic": 240,
+          "ticket": 240
         },
         {
           "maxKm": 4,
-          "ic": 230,
-          "ticket": 230
+          "ic": 260,
+          "ticket": 260
+        },
+        {
+          "maxKm": 5,
+          "ic": 290,
+          "ticket": 290
         },
         {
           "maxKm": 6,
-          "ic": 280,
-          "ticket": 280
+          "ic": 320,
+          "ticket": 320
         },
         {
           "maxKm": 10,
-          "ic": 320,
-          "ticket": 320
+          "ic": 340,
+          "ticket": 340
         }
       ],
       "names": {
@@ -1422,36 +2153,39 @@
       "name": "東京モノレール",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0f766e",
+      "fareUpdatedAt": "2024-03-16",
+      "barrierFreeIncluded": false,
+      "fareSource": "東京モノレール 2024-03-16 運賃改定",
       "fareTable": [
         {
-          "maxKm": 2,
-          "ic": 170,
-          "ticket": 170
+          "maxKm": 1.5,
+          "ic": 177,
+          "ticket": 180
         },
         {
-          "maxKm": 5,
-          "ic": 210,
-          "ticket": 210
+          "maxKm": 4.5,
+          "ic": 229,
+          "ticket": 230
         },
         {
-          "maxKm": 8,
-          "ic": 290,
-          "ticket": 290
+          "maxKm": 7.5,
+          "ic": 317,
+          "ticket": 320
         },
         {
-          "maxKm": 11,
-          "ic": 340,
-          "ticket": 340
+          "maxKm": 10.5,
+          "ic": 388,
+          "ticket": 390
         },
         {
-          "maxKm": 15,
-          "ic": 430,
-          "ticket": 430
+          "maxKm": 13.5,
+          "ic": 458,
+          "ticket": 460
         },
         {
           "maxKm": 22,
-          "ic": 500,
-          "ticket": 500
+          "ic": 519,
+          "ticket": 520
         }
       ],
       "names": {
@@ -1468,11 +2202,19 @@
       "name": "埼玉新都市交通（ニューシャトル）",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0d9488",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "埼玉新都市交通 2019-10-01改定",
       "fareTable": [
         {
-          "maxKm": 3,
-          "ic": 190,
-          "ticket": 190
+          "maxKm": 2,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 4,
+          "ic": 210,
+          "ticket": 210
         },
         {
           "maxKm": 6,
@@ -1480,14 +2222,19 @@
           "ticket": 240
         },
         {
-          "maxKm": 9,
-          "ic": 300,
-          "ticket": 300
+          "maxKm": 8,
+          "ic": 270,
+          "ticket": 270
+        },
+        {
+          "maxKm": 10,
+          "ic": 310,
+          "ticket": 310
         },
         {
           "maxKm": 15,
-          "ic": 370,
-          "ticket": 370
+          "ic": 340,
+          "ticket": 340
         }
       ],
       "names": {
@@ -1504,25 +2251,28 @@
       "name": "横浜シーサイドライン",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0284c7",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "横浜シーサイドライン 2019-10-01改定",
       "fareTable": [
         {
           "maxKm": 2,
-          "ic": 240,
+          "ic": 234,
           "ticket": 240
         },
         {
           "maxKm": 5,
-          "ic": 270,
+          "ic": 265,
           "ticket": 270
         },
         {
           "maxKm": 8,
-          "ic": 300,
+          "ic": 295,
           "ticket": 300
         },
         {
           "maxKm": 13,
-          "ic": 320,
+          "ic": 316,
           "ticket": 320
         }
       ],
@@ -1540,6 +2290,9 @@
       "name": "千葉都市モノレール",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0369a1",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "千葉都市モノレール 2019-10-01改定",
       "fareTable": [
         {
           "maxKm": 2,
@@ -1586,11 +2339,14 @@
       "name": "芝山鉄道",
       "isFreeWithToeiPass": false,
       "badgeColor": "#15803d",
+      "fareUpdatedAt": "2024-03-16",
+      "barrierFreeIncluded": false,
+      "fareSource": "芝山鉄道 2024-03-16 運賃改定",
       "fareTable": [
         {
           "maxKm": 5,
-          "ic": 200,
-          "ticket": 200
+          "ic": 220,
+          "ticket": 220
         }
       ],
       "names": {
@@ -1607,21 +2363,34 @@
       "name": "流鉄",
       "isFreeWithToeiPass": false,
       "badgeColor": "#ea580c",
+      "fareUpdatedAt": "2024-04-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "流鉄 2024-04-01 運賃改定",
       "fareTable": [
         {
           "maxKm": 2,
-          "ic": 130,
-          "ticket": 130
+          "ic": 140,
+          "ticket": 140
         },
         {
-          "maxKm": 4,
+          "maxKm": 3,
           "ic": 150,
           "ticket": 150
         },
         {
-          "maxKm": 7,
+          "maxKm": 4,
           "ic": 190,
           "ticket": 190
+        },
+        {
+          "maxKm": 5,
+          "ic": 200,
+          "ticket": 200
+        },
+        {
+          "maxKm": 7,
+          "ic": 220,
+          "ticket": 220
         }
       ],
       "names": {
@@ -1638,6 +2407,9 @@
       "name": "舞浜リゾートライン",
       "isFreeWithToeiPass": false,
       "badgeColor": "#db2777",
+      "fareUpdatedAt": "2024-03-16",
+      "barrierFreeIncluded": false,
+      "fareSource": "舞浜リゾートライン 2024-03-16 運賃改定（300円均一）",
       "fareTable": [
         {
           "maxKm": 10,
@@ -1659,11 +2431,14 @@
       "name": "山万ユーカリが丘線",
       "isFreeWithToeiPass": false,
       "badgeColor": "#0891b2",
+      "fareUpdatedAt": "2026-06-13",
+      "barrierFreeIncluded": false,
+      "fareSource": "山万ユーカリが丘線 2026-06-13 運賃改定（260円均一）",
       "fareTable": [
         {
           "maxKm": 10,
-          "ic": 200,
-          "ticket": 200
+          "ic": 260,
+          "ticket": 260
         }
       ],
       "names": {
@@ -1680,6 +2455,9 @@
       "name": "小田急箱根（箱根登山鉄道）",
       "isFreeWithToeiPass": false,
       "badgeColor": "#dc2626",
+      "fareUpdatedAt": "2022-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "箱根登山鉄道 2022-10-01 運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -1693,13 +2471,18 @@
         },
         {
           "maxKm": 10,
-          "ic": 350,
-          "ticket": 350
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 14,
+          "ic": 530,
+          "ticket": 530
         },
         {
           "maxKm": 18,
-          "ic": 460,
-          "ticket": 460
+          "ic": 770,
+          "ticket": 770
         }
       ],
       "names": {
@@ -1731,46 +2514,64 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#166534",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2025-10-01",
+      "barrierFreeIncluded": true,
+      "fareSource": "京阪電気鉄道 2025-10-01 運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
-          "ic": 170,
-          "ticket": 170
+          "ic": 180,
+          "ticket": 180
         },
         {
           "maxKm": 7,
-          "ic": 220,
-          "ticket": 220
+          "ic": 240,
+          "ticket": 240
         },
         {
           "maxKm": 12,
-          "ic": 290,
-          "ticket": 290
+          "ic": 320,
+          "ticket": 320
         },
         {
           "maxKm": 17,
-          "ic": 330,
-          "ticket": 330
+          "ic": 360,
+          "ticket": 360
         },
         {
-          "maxKm": 24,
-          "ic": 380,
-          "ticket": 380
+          "maxKm": 22,
+          "ic": 400,
+          "ticket": 400
         },
         {
-          "maxKm": 32,
+          "maxKm": 28,
           "ic": 420,
           "ticket": 420
         },
         {
-          "maxKm": 45,
+          "maxKm": 34,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 40,
           "ic": 460,
           "ticket": 460
         },
         {
+          "maxKm": 46,
+          "ic": 480,
+          "ticket": 480
+        },
+        {
+          "maxKm": 52,
+          "ic": 490,
+          "ticket": 490
+        },
+        {
           "maxKm": 60,
-          "ic": 510,
-          "ticket": 510
+          "ic": 500,
+          "ticket": 500
         }
       ],
       "names": {
@@ -1787,6 +2588,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#15803d",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "京都市営地下鉄 2019-10-01",
       "fareTable": [
         {
           "maxKm": 3,
@@ -1809,7 +2613,7 @@
           "ticket": 330
         },
         {
-          "maxKm": 20,
+          "maxKm": 22,
           "ic": 360,
           "ticket": 360
         }
@@ -1894,6 +2698,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#dc2626",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2023-04-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "近畿日本鉄道 2023-04-01 運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -1907,48 +2714,178 @@
         },
         {
           "maxKm": 10,
-          "ic": 290,
-          "ticket": 290
+          "ic": 300,
+          "ticket": 300
         },
         {
-          "maxKm": 15,
-          "ic": 350,
-          "ticket": 350
+          "maxKm": 14,
+          "ic": 360,
+          "ticket": 360
         },
         {
-          "maxKm": 20,
-          "ic": 420,
-          "ticket": 420
+          "maxKm": 18,
+          "ic": 430,
+          "ticket": 430
         },
         {
-          "maxKm": 25,
+          "maxKm": 22,
           "ic": 490,
           "ticket": 490
         },
         {
+          "maxKm": 26,
+          "ic": 530,
+          "ticket": 530
+        },
+        {
+          "maxKm": 30,
+          "ic": 590,
+          "ticket": 590
+        },
+        {
           "maxKm": 35,
-          "ic": 620,
-          "ticket": 620
+          "ic": 680,
+          "ticket": 680
+        },
+        {
+          "maxKm": 40,
+          "ic": 760,
+          "ticket": 760
+        },
+        {
+          "maxKm": 45,
+          "ic": 830,
+          "ticket": 830
         },
         {
           "maxKm": 50,
-          "ic": 820,
-          "ticket": 820
+          "ic": 910,
+          "ticket": 910
+        },
+        {
+          "maxKm": 55,
+          "ic": 1000,
+          "ticket": 1000
+        },
+        {
+          "maxKm": 60,
+          "ic": 1070,
+          "ticket": 1070
+        },
+        {
+          "maxKm": 65,
+          "ic": 1140,
+          "ticket": 1140
+        },
+        {
+          "maxKm": 70,
+          "ic": 1210,
+          "ticket": 1210
+        },
+        {
+          "maxKm": 75,
+          "ic": 1290,
+          "ticket": 1290
         },
         {
           "maxKm": 80,
-          "ic": 1260,
-          "ticket": 1260
+          "ic": 1370,
+          "ticket": 1370
+        },
+        {
+          "maxKm": 85,
+          "ic": 1450,
+          "ticket": 1450
+        },
+        {
+          "maxKm": 90,
+          "ic": 1530,
+          "ticket": 1530
+        },
+        {
+          "maxKm": 95,
+          "ic": 1600,
+          "ticket": 1600
+        },
+        {
+          "maxKm": 100,
+          "ic": 1670,
+          "ticket": 1670
+        },
+        {
+          "maxKm": 110,
+          "ic": 1740,
+          "ticket": 1740
         },
         {
           "maxKm": 120,
-          "ic": 1790,
-          "ticket": 1790
+          "ic": 1880,
+          "ticket": 1880
+        },
+        {
+          "maxKm": 130,
+          "ic": 2040,
+          "ticket": 2040
+        },
+        {
+          "maxKm": 140,
+          "ic": 2170,
+          "ticket": 2170
+        },
+        {
+          "maxKm": 150,
+          "ic": 2310,
+          "ticket": 2310
+        },
+        {
+          "maxKm": 160,
+          "ic": 2430,
+          "ticket": 2430
+        },
+        {
+          "maxKm": 170,
+          "ic": 2560,
+          "ticket": 2560
+        },
+        {
+          "maxKm": 180,
+          "ic": 2710,
+          "ticket": 2710
+        },
+        {
+          "maxKm": 190,
+          "ic": 2860,
+          "ticket": 2860
         },
         {
           "maxKm": 200,
-          "ic": 2560,
-          "ticket": 2560
+          "ic": 3000,
+          "ticket": 3000
+        },
+        {
+          "maxKm": 210,
+          "ic": 3130,
+          "ticket": 3130
+        },
+        {
+          "maxKm": 220,
+          "ic": 3280,
+          "ticket": 3280
+        },
+        {
+          "maxKm": 230,
+          "ic": 3410,
+          "ticket": 3410
+        },
+        {
+          "maxKm": 240,
+          "ic": 3560,
+          "ticket": 3560
+        },
+        {
+          "maxKm": 250,
+          "ic": 3690,
+          "ticket": 3690
         }
       ],
       "names": {
@@ -1965,6 +2902,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#dc2626",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2025-04-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "JR九州 2025-04-01 幹線運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -2120,6 +3060,106 @@
           "maxKm": 400,
           "ic": 7700,
           "ticket": 7700
+        },
+        {
+          "maxKm": 420,
+          "ic": 8030,
+          "ticket": 8030
+        },
+        {
+          "maxKm": 440,
+          "ic": 8250,
+          "ticket": 8250
+        },
+        {
+          "maxKm": 460,
+          "ic": 8580,
+          "ticket": 8580
+        },
+        {
+          "maxKm": 480,
+          "ic": 8800,
+          "ticket": 8800
+        },
+        {
+          "maxKm": 500,
+          "ic": 9130,
+          "ticket": 9130
+        },
+        {
+          "maxKm": 520,
+          "ic": 9460,
+          "ticket": 9460
+        },
+        {
+          "maxKm": 540,
+          "ic": 9680,
+          "ticket": 9680
+        },
+        {
+          "maxKm": 560,
+          "ic": 10010,
+          "ticket": 10010
+        },
+        {
+          "maxKm": 580,
+          "ic": 10230,
+          "ticket": 10230
+        },
+        {
+          "maxKm": 600,
+          "ic": 10560,
+          "ticket": 10560
+        },
+        {
+          "maxKm": 640,
+          "ic": 10890,
+          "ticket": 10890
+        },
+        {
+          "maxKm": 680,
+          "ic": 11110,
+          "ticket": 11110
+        },
+        {
+          "maxKm": 720,
+          "ic": 11440,
+          "ticket": 11440
+        },
+        {
+          "maxKm": 760,
+          "ic": 11770,
+          "ticket": 11770
+        },
+        {
+          "maxKm": 800,
+          "ic": 12100,
+          "ticket": 12100
+        },
+        {
+          "maxKm": 840,
+          "ic": 12430,
+          "ticket": 12430
+        },
+        {
+          "maxKm": 880,
+          "ic": 12650,
+          "ticket": 12650
+        },
+        {
+          "maxKm": 920,
+          "ic": 12980,
+          "ticket": 12980
+        },
+        {
+          "maxKm": 960,
+          "ic": 13310,
+          "ticket": 13310
+        },
+        {
+          "maxKm": 1000,
+          "ic": 13640,
+          "ticket": 13640
         }
       ],
       "names": {
@@ -2202,16 +3242,14 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#16a34a",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2025-02-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "広島電鉄 2025-02-01 全線240円均一",
       "fareTable": [
         {
-          "maxKm": 6,
+          "maxKm": 40,
           "ic": 240,
           "ticket": 240
-        },
-        {
-          "maxKm": 20,
-          "ic": 270,
-          "ticket": 270
         }
       ],
       "names": {
@@ -2294,6 +3332,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#7f1d1d",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2023-04-01",
+      "barrierFreeIncluded": true,
+      "fareSource": "阪急電鉄 2023-04-01 バリアフリー料金10円込",
       "fareTable": [
         {
           "maxKm": 4,
@@ -2301,39 +3342,54 @@
           "ticket": 170
         },
         {
-          "maxKm": 8,
-          "ic": 210,
-          "ticket": 210
+          "maxKm": 9,
+          "ic": 200,
+          "ticket": 200
         },
         {
-          "maxKm": 12,
+          "maxKm": 14,
           "ic": 240,
           "ticket": 240
         },
         {
-          "maxKm": 18,
+          "maxKm": 19,
+          "ic": 280,
+          "ticket": 280
+        },
+        {
+          "maxKm": 26,
           "ic": 290,
           "ticket": 290
         },
         {
-          "maxKm": 24,
+          "maxKm": 33,
           "ic": 330,
           "ticket": 330
         },
         {
-          "maxKm": 32,
-          "ic": 380,
-          "ticket": 380
+          "maxKm": 42,
+          "ic": 390,
+          "ticket": 390
         },
         {
-          "maxKm": 45,
+          "maxKm": 51,
+          "ic": 410,
+          "ticket": 410
+        },
+        {
+          "maxKm": 60,
           "ic": 480,
           "ticket": 480
         },
         {
-          "maxKm": 60,
-          "ic": 550,
-          "ticket": 550
+          "maxKm": 70,
+          "ic": 540,
+          "ticket": 540
+        },
+        {
+          "maxKm": 76,
+          "ic": 640,
+          "ticket": 640
         }
       ],
       "names": {
@@ -2350,6 +3406,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#1d4ed8",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2023-04-01",
+      "barrierFreeIncluded": true,
+      "fareSource": "阪神電気鉄道 2023-04-01 バリアフリー料金10円込",
       "fareTable": [
         {
           "maxKm": 4,
@@ -2362,22 +3421,27 @@
           "ticket": 200
         },
         {
-          "maxKm": 12,
+          "maxKm": 13,
           "ic": 250,
           "ticket": 250
         },
         {
           "maxKm": 18,
-          "ic": 290,
-          "ticket": 290
+          "ic": 280,
+          "ticket": 280
         },
         {
-          "maxKm": 25,
-          "ic": 310,
-          "ticket": 310
+          "maxKm": 24,
+          "ic": 300,
+          "ticket": 300
         },
         {
-          "maxKm": 35,
+          "maxKm": 30,
+          "ic": 320,
+          "ticket": 320
+        },
+        {
+          "maxKm": 34,
           "ic": 330,
           "ticket": 330
         }
@@ -2396,6 +3460,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#0d9488",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "札幌市営地下鉄 2019-10-01",
       "fareTable": [
         {
           "maxKm": 3,
@@ -2418,7 +3485,12 @@
           "ticket": 330
         },
         {
-          "maxKm": 20,
+          "maxKm": 19,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 25,
           "ic": 380,
           "ticket": 380
         }
@@ -2569,6 +3641,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#16a34a",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "神戸市営地下鉄 2019-10-01",
       "fareTable": [
         {
           "maxKm": 3,
@@ -2577,28 +3652,43 @@
         },
         {
           "maxKm": 7,
-          "ic": 250,
-          "ticket": 250
+          "ic": 240,
+          "ticket": 240
         },
         {
-          "maxKm": 11,
-          "ic": 290,
-          "ticket": 290
+          "maxKm": 10,
+          "ic": 280,
+          "ticket": 280
         },
         {
-          "maxKm": 15,
-          "ic": 340,
-          "ticket": 340
+          "maxKm": 13,
+          "ic": 310,
+          "ticket": 310
         },
         {
-          "maxKm": 20,
+          "maxKm": 16,
+          "ic": 350,
+          "ticket": 350
+        },
+        {
+          "maxKm": 19,
           "ic": 380,
           "ticket": 380
         },
         {
-          "maxKm": 28,
+          "maxKm": 23,
           "ic": 410,
           "ticket": 410
+        },
+        {
+          "maxKm": 27,
+          "ic": 440,
+          "ticket": 440
+        },
+        {
+          "maxKm": 35,
+          "ic": 470,
+          "ticket": 470
         }
       ],
       "names": {
@@ -2747,6 +3837,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#0284c7",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2025-04-01",
+      "barrierFreeIncluded": true,
+      "fareSource": "JR西日本 2025-04-01 京阪神拡大電車特定区間(BF込)＋幹線",
       "fareTable": [
         {
           "maxKm": 3,
@@ -2854,9 +3947,24 @@
           "ticket": 3410
         },
         {
+          "maxKm": 220,
+          "ic": 3740,
+          "ticket": 3740
+        },
+        {
+          "maxKm": 240,
+          "ic": 4070,
+          "ticket": 4070
+        },
+        {
           "maxKm": 260,
           "ic": 4510,
           "ticket": 4510
+        },
+        {
+          "maxKm": 280,
+          "ic": 4840,
+          "ticket": 4840
         },
         {
           "maxKm": 300,
@@ -2864,9 +3972,24 @@
           "ticket": 5170
         },
         {
+          "maxKm": 320,
+          "ic": 5500,
+          "ticket": 5500
+        },
+        {
           "maxKm": 340,
           "ic": 5720,
           "ticket": 5720
+        },
+        {
+          "maxKm": 360,
+          "ic": 6050,
+          "ticket": 6050
+        },
+        {
+          "maxKm": 380,
+          "ic": 6380,
+          "ticket": 6380
         },
         {
           "maxKm": 400,
@@ -2874,24 +3997,286 @@
           "ticket": 6600
         },
         {
+          "maxKm": 420,
+          "ic": 6930,
+          "ticket": 6930
+        },
+        {
+          "maxKm": 440,
+          "ic": 7150,
+          "ticket": 7150
+        },
+        {
+          "maxKm": 460,
+          "ic": 7480,
+          "ticket": 7480
+        },
+        {
+          "maxKm": 480,
+          "ic": 7700,
+          "ticket": 7700
+        },
+        {
           "maxKm": 500,
-          "ic": 8250,
-          "ticket": 8250
+          "ic": 8030,
+          "ticket": 8030
+        },
+        {
+          "maxKm": 520,
+          "ic": 8360,
+          "ticket": 8360
+        },
+        {
+          "maxKm": 540,
+          "ic": 8580,
+          "ticket": 8580
+        },
+        {
+          "maxKm": 560,
+          "ic": 8910,
+          "ticket": 8910
+        },
+        {
+          "maxKm": 580,
+          "ic": 9130,
+          "ticket": 9130
         },
         {
           "maxKm": 600,
-          "ic": 9680,
-          "ticket": 9680
+          "ic": 9460,
+          "ticket": 9460
+        },
+        {
+          "maxKm": 640,
+          "ic": 9790,
+          "ticket": 9790
+        },
+        {
+          "maxKm": 680,
+          "ic": 10010,
+          "ticket": 10010
+        },
+        {
+          "maxKm": 720,
+          "ic": 10340,
+          "ticket": 10340
+        },
+        {
+          "maxKm": 760,
+          "ic": 10670,
+          "ticket": 10670
         },
         {
           "maxKm": 800,
+          "ic": 11000,
+          "ticket": 11000
+        },
+        {
+          "maxKm": 840,
           "ic": 11330,
           "ticket": 11330
         },
         {
+          "maxKm": 880,
+          "ic": 11550,
+          "ticket": 11550
+        },
+        {
+          "maxKm": 920,
+          "ic": 11880,
+          "ticket": 11880
+        },
+        {
+          "maxKm": 960,
+          "ic": 12210,
+          "ticket": 12210
+        },
+        {
           "maxKm": 1000,
-          "ic": 12980,
-          "ticket": 12980
+          "ic": 12540,
+          "ticket": 12540
+        },
+        {
+          "maxKm": 1040,
+          "ic": 12870,
+          "ticket": 12870
+        },
+        {
+          "maxKm": 1080,
+          "ic": 13200,
+          "ticket": 13200
+        },
+        {
+          "maxKm": 1120,
+          "ic": 13420,
+          "ticket": 13420
+        },
+        {
+          "maxKm": 1160,
+          "ic": 13750,
+          "ticket": 13750
+        },
+        {
+          "maxKm": 1200,
+          "ic": 14080,
+          "ticket": 14080
+        }
+      ],
+      "urbanFareTable": [
+        {
+          "maxKm": 3,
+          "ic": 150,
+          "ticket": 150
+        },
+        {
+          "maxKm": 6,
+          "ic": 180,
+          "ticket": 180
+        },
+        {
+          "maxKm": 10,
+          "ic": 200,
+          "ticket": 200
+        },
+        {
+          "maxKm": 15,
+          "ic": 240,
+          "ticket": 240
+        },
+        {
+          "maxKm": 20,
+          "ic": 320,
+          "ticket": 320
+        },
+        {
+          "maxKm": 25,
+          "ic": 410,
+          "ticket": 410
+        },
+        {
+          "maxKm": 30,
+          "ic": 490,
+          "ticket": 490
+        },
+        {
+          "maxKm": 35,
+          "ic": 580,
+          "ticket": 580
+        },
+        {
+          "maxKm": 40,
+          "ic": 660,
+          "ticket": 660
+        },
+        {
+          "maxKm": 45,
+          "ic": 750,
+          "ticket": 750
+        },
+        {
+          "maxKm": 50,
+          "ic": 840,
+          "ticket": 840
+        },
+        {
+          "maxKm": 60,
+          "ic": 960,
+          "ticket": 960
+        },
+        {
+          "maxKm": 70,
+          "ic": 1120,
+          "ticket": 1120
+        },
+        {
+          "maxKm": 80,
+          "ic": 1300,
+          "ticket": 1300
+        },
+        {
+          "maxKm": 90,
+          "ic": 1460,
+          "ticket": 1460
+        },
+        {
+          "maxKm": 100,
+          "ic": 1640,
+          "ticket": 1640
+        },
+        {
+          "maxKm": 120,
+          "ic": 1880,
+          "ticket": 1880
+        },
+        {
+          "maxKm": 140,
+          "ic": 2210,
+          "ticket": 2210
+        },
+        {
+          "maxKm": 160,
+          "ic": 2540,
+          "ticket": 2540
+        },
+        {
+          "maxKm": 180,
+          "ic": 2870,
+          "ticket": 2870
+        },
+        {
+          "maxKm": 200,
+          "ic": 3200,
+          "ticket": 3200
+        },
+        {
+          "maxKm": 220,
+          "ic": 3530,
+          "ticket": 3530
+        },
+        {
+          "maxKm": 240,
+          "ic": 3860,
+          "ticket": 3860
+        },
+        {
+          "maxKm": 260,
+          "ic": 4190,
+          "ticket": 4190
+        },
+        {
+          "maxKm": 280,
+          "ic": 4520,
+          "ticket": 4520
+        },
+        {
+          "maxKm": 300,
+          "ic": 4850,
+          "ticket": 4850
+        },
+        {
+          "maxKm": 320,
+          "ic": 5180,
+          "ticket": 5180
+        },
+        {
+          "maxKm": 340,
+          "ic": 5510,
+          "ticket": 5510
+        },
+        {
+          "maxKm": 360,
+          "ic": 5730,
+          "ticket": 5730
+        },
+        {
+          "maxKm": 380,
+          "ic": 5950,
+          "ticket": 5950
+        },
+        {
+          "maxKm": 400,
+          "ic": 6280,
+          "ticket": 6280
         }
       ],
       "names": {
@@ -3172,6 +4557,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#0284c7",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2025-01-19",
+      "barrierFreeIncluded": true,
+      "fareSource": "Osaka Metro 2023-04-01(BF10円込)＋2025-01-19 夢洲加算",
       "fareTable": [
         {
           "maxKm": 3,
@@ -3345,6 +4733,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#f97316",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "JR東海 本州3社幹線運賃表",
       "fareTable": [
         {
           "maxKm": 3,
@@ -3452,9 +4843,24 @@
           "ticket": 3410
         },
         {
+          "maxKm": 220,
+          "ic": 3740,
+          "ticket": 3740
+        },
+        {
+          "maxKm": 240,
+          "ic": 4070,
+          "ticket": 4070
+        },
+        {
           "maxKm": 260,
           "ic": 4510,
           "ticket": 4510
+        },
+        {
+          "maxKm": 280,
+          "ic": 4840,
+          "ticket": 4840
         },
         {
           "maxKm": 300,
@@ -3462,9 +4868,24 @@
           "ticket": 5170
         },
         {
+          "maxKm": 320,
+          "ic": 5500,
+          "ticket": 5500
+        },
+        {
           "maxKm": 340,
           "ic": 5720,
           "ticket": 5720
+        },
+        {
+          "maxKm": 360,
+          "ic": 6050,
+          "ticket": 6050
+        },
+        {
+          "maxKm": 380,
+          "ic": 6380,
+          "ticket": 6380
         },
         {
           "maxKm": 400,
@@ -3472,24 +4893,129 @@
           "ticket": 6600
         },
         {
+          "maxKm": 420,
+          "ic": 6930,
+          "ticket": 6930
+        },
+        {
+          "maxKm": 440,
+          "ic": 7150,
+          "ticket": 7150
+        },
+        {
+          "maxKm": 460,
+          "ic": 7480,
+          "ticket": 7480
+        },
+        {
+          "maxKm": 480,
+          "ic": 7700,
+          "ticket": 7700
+        },
+        {
           "maxKm": 500,
-          "ic": 8250,
-          "ticket": 8250
+          "ic": 8030,
+          "ticket": 8030
+        },
+        {
+          "maxKm": 520,
+          "ic": 8360,
+          "ticket": 8360
+        },
+        {
+          "maxKm": 540,
+          "ic": 8580,
+          "ticket": 8580
+        },
+        {
+          "maxKm": 560,
+          "ic": 8910,
+          "ticket": 8910
+        },
+        {
+          "maxKm": 580,
+          "ic": 9130,
+          "ticket": 9130
         },
         {
           "maxKm": 600,
-          "ic": 9680,
-          "ticket": 9680
+          "ic": 9460,
+          "ticket": 9460
+        },
+        {
+          "maxKm": 640,
+          "ic": 9790,
+          "ticket": 9790
+        },
+        {
+          "maxKm": 680,
+          "ic": 10010,
+          "ticket": 10010
+        },
+        {
+          "maxKm": 720,
+          "ic": 10340,
+          "ticket": 10340
+        },
+        {
+          "maxKm": 760,
+          "ic": 10670,
+          "ticket": 10670
         },
         {
           "maxKm": 800,
+          "ic": 11000,
+          "ticket": 11000
+        },
+        {
+          "maxKm": 840,
           "ic": 11330,
           "ticket": 11330
         },
         {
+          "maxKm": 880,
+          "ic": 11550,
+          "ticket": 11550
+        },
+        {
+          "maxKm": 920,
+          "ic": 11880,
+          "ticket": 11880
+        },
+        {
+          "maxKm": 960,
+          "ic": 12210,
+          "ticket": 12210
+        },
+        {
           "maxKm": 1000,
-          "ic": 12980,
-          "ticket": 12980
+          "ic": 12540,
+          "ticket": 12540
+        },
+        {
+          "maxKm": 1040,
+          "ic": 12870,
+          "ticket": 12870
+        },
+        {
+          "maxKm": 1080,
+          "ic": 13200,
+          "ticket": 13200
+        },
+        {
+          "maxKm": 1120,
+          "ic": 13420,
+          "ticket": 13420
+        },
+        {
+          "maxKm": 1160,
+          "ic": 13750,
+          "ticket": 13750
+        },
+        {
+          "maxKm": 1200,
+          "ic": 14080,
+          "ticket": 14080
         }
       ],
       "names": {
@@ -3506,6 +5032,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#f97316",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2023-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "南海電気鉄道 2023-10-01 運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -3513,44 +5042,129 @@
           "ticket": 180
         },
         {
-          "maxKm": 6,
-          "ic": 230,
-          "ticket": 230
+          "maxKm": 7,
+          "ic": 240,
+          "ticket": 240
         },
         {
-          "maxKm": 10,
-          "ic": 280,
-          "ticket": 280
+          "maxKm": 11,
+          "ic": 290,
+          "ticket": 290
         },
         {
           "maxKm": 15,
-          "ic": 350,
-          "ticket": 350
+          "ic": 370,
+          "ticket": 370
         },
         {
-          "maxKm": 20,
+          "maxKm": 19,
           "ic": 420,
           "ticket": 420
         },
         {
-          "maxKm": 25,
+          "maxKm": 23,
           "ic": 490,
           "ticket": 490
         },
         {
-          "maxKm": 35,
+          "maxKm": 27,
+          "ic": 540,
+          "ticket": 540
+        },
+        {
+          "maxKm": 31,
           "ic": 610,
           "ticket": 610
         },
         {
-          "maxKm": 50,
+          "maxKm": 35,
+          "ic": 650,
+          "ticket": 650
+        },
+        {
+          "maxKm": 39,
+          "ic": 690,
+          "ticket": 690
+        },
+        {
+          "maxKm": 44,
+          "ic": 740,
+          "ticket": 740
+        },
+        {
+          "maxKm": 49,
           "ic": 790,
           "ticket": 790
         },
         {
-          "maxKm": 75,
+          "maxKm": 54,
+          "ic": 850,
+          "ticket": 850
+        },
+        {
+          "maxKm": 59,
+          "ic": 880,
+          "ticket": 880
+        },
+        {
+          "maxKm": 64,
+          "ic": 930,
+          "ticket": 930
+        },
+        {
+          "maxKm": 69,
           "ic": 970,
           "ticket": 970
+        },
+        {
+          "maxKm": 74,
+          "ic": 1010,
+          "ticket": 1010
+        },
+        {
+          "maxKm": 80,
+          "ic": 1060,
+          "ticket": 1060
+        },
+        {
+          "maxKm": 86,
+          "ic": 1090,
+          "ticket": 1090
+        },
+        {
+          "maxKm": 92,
+          "ic": 1140,
+          "ticket": 1140
+        },
+        {
+          "maxKm": 98,
+          "ic": 1190,
+          "ticket": 1190
+        },
+        {
+          "maxKm": 104,
+          "ic": 1230,
+          "ticket": 1230
+        },
+        {
+          "maxKm": 110,
+          "ic": 1280,
+          "ticket": 1280
+        },
+        {
+          "maxKm": 116,
+          "ic": 1320,
+          "ticket": 1320
+        },
+        {
+          "maxKm": 122,
+          "ic": 1360,
+          "ticket": 1360
+        },
+        {
+          "maxKm": 128,
+          "ic": 1400,
+          "ticket": 1400
         }
       ],
       "names": {
@@ -3765,6 +5379,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#16a34a",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2025-04-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "JR北海道 2025-04-01 幹線運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -3950,6 +5567,76 @@
           "maxKm": 520,
           "ic": 9460,
           "ticket": 9460
+        },
+        {
+          "maxKm": 540,
+          "ic": 9680,
+          "ticket": 9680
+        },
+        {
+          "maxKm": 560,
+          "ic": 10010,
+          "ticket": 10010
+        },
+        {
+          "maxKm": 580,
+          "ic": 10230,
+          "ticket": 10230
+        },
+        {
+          "maxKm": 600,
+          "ic": 10560,
+          "ticket": 10560
+        },
+        {
+          "maxKm": 640,
+          "ic": 10890,
+          "ticket": 10890
+        },
+        {
+          "maxKm": 680,
+          "ic": 11110,
+          "ticket": 11110
+        },
+        {
+          "maxKm": 720,
+          "ic": 11440,
+          "ticket": 11440
+        },
+        {
+          "maxKm": 760,
+          "ic": 11770,
+          "ticket": 11770
+        },
+        {
+          "maxKm": 800,
+          "ic": 12100,
+          "ticket": 12100
+        },
+        {
+          "maxKm": 840,
+          "ic": 12430,
+          "ticket": 12430
+        },
+        {
+          "maxKm": 880,
+          "ic": 12650,
+          "ticket": 12650
+        },
+        {
+          "maxKm": 920,
+          "ic": 12980,
+          "ticket": 12980
+        },
+        {
+          "maxKm": 960,
+          "ic": 13310,
+          "ticket": 13310
+        },
+        {
+          "maxKm": 1000,
+          "ic": 13640,
+          "ticket": 13640
         }
       ],
       "names": {
@@ -4230,6 +5917,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#7c3aed",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "名古屋市営地下鉄 2019-10-01",
       "fareTable": [
         {
           "maxKm": 3,
@@ -4271,41 +5961,64 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#dc2626",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2024-03-16",
+      "barrierFreeIncluded": false,
+      "fareSource": "名古屋鉄道 2024-03-16 運賃改定",
       "fareTable": [
         {
-          "maxKm": 4,
+          "maxKm": 3,
           "ic": 180,
           "ticket": 180
         },
         {
+          "maxKm": 4,
+          "ic": 210,
+          "ticket": 210
+        },
+        {
           "maxKm": 7,
-          "ic": 240,
-          "ticket": 240
+          "ic": 250,
+          "ticket": 250
         },
         {
-          "maxKm": 10,
-          "ic": 310,
-          "ticket": 310
+          "maxKm": 8,
+          "ic": 270,
+          "ticket": 270
         },
         {
-          "maxKm": 15,
-          "ic": 360,
-          "ticket": 360
+          "maxKm": 12,
+          "ic": 330,
+          "ticket": 330
+        },
+        {
+          "maxKm": 16,
+          "ic": 400,
+          "ticket": 400
         },
         {
           "maxKm": 20,
-          "ic": 420,
-          "ticket": 420
+          "ic": 460,
+          "ticket": 460
         },
         {
-          "maxKm": 25,
-          "ic": 520,
-          "ticket": 520
+          "maxKm": 24,
+          "ic": 510,
+          "ticket": 510
+        },
+        {
+          "maxKm": 28,
+          "ic": 570,
+          "ticket": 570
         },
         {
           "maxKm": 32,
-          "ic": 620,
-          "ticket": 620
+          "ic": 630,
+          "ticket": 630
+        },
+        {
+          "maxKm": 36,
+          "ic": 690,
+          "ticket": 690
         },
         {
           "maxKm": 40,
@@ -4313,19 +6026,94 @@
           "ticket": 750
         },
         {
-          "maxKm": 55,
-          "ic": 950,
-          "ticket": 950
+          "maxKm": 44,
+          "ic": 830,
+          "ticket": 830
         },
         {
-          "maxKm": 75,
-          "ic": 1230,
-          "ticket": 1230
+          "maxKm": 48,
+          "ic": 900,
+          "ticket": 900
+        },
+        {
+          "maxKm": 52,
+          "ic": 980,
+          "ticket": 980
+        },
+        {
+          "maxKm": 56,
+          "ic": 1050,
+          "ticket": 1050
+        },
+        {
+          "maxKm": 60,
+          "ic": 1120,
+          "ticket": 1120
+        },
+        {
+          "maxKm": 64,
+          "ic": 1190,
+          "ticket": 1190
+        },
+        {
+          "maxKm": 68,
+          "ic": 1270,
+          "ticket": 1270
+        },
+        {
+          "maxKm": 72,
+          "ic": 1320,
+          "ticket": 1320
+        },
+        {
+          "maxKm": 76,
+          "ic": 1380,
+          "ticket": 1380
+        },
+        {
+          "maxKm": 80,
+          "ic": 1430,
+          "ticket": 1430
+        },
+        {
+          "maxKm": 85,
+          "ic": 1500,
+          "ticket": 1500
+        },
+        {
+          "maxKm": 90,
+          "ic": 1550,
+          "ticket": 1550
+        },
+        {
+          "maxKm": 95,
+          "ic": 1610,
+          "ticket": 1610
         },
         {
           "maxKm": 100,
-          "ic": 1520,
-          "ticket": 1520
+          "ic": 1670,
+          "ticket": 1670
+        },
+        {
+          "maxKm": 110,
+          "ic": 1760,
+          "ticket": 1760
+        },
+        {
+          "maxKm": 120,
+          "ic": 1860,
+          "ticket": 1860
+        },
+        {
+          "maxKm": 130,
+          "ic": 1950,
+          "ticket": 1950
+        },
+        {
+          "maxKm": 143,
+          "ic": 2050,
+          "ticket": 2050
         }
       ],
       "names": {
@@ -4334,7 +6122,21 @@
         "zh-Hans": "名铁",
         "zh-Hant": "名鐵",
         "ko": "메이테쓰"
-      }
+      },
+      "specialFares": [
+        {
+          "from": "meitetsu_nagoya",
+          "to": "meitetsu_ichinomiya",
+          "ic": 400,
+          "ticket": 400
+        },
+        {
+          "from": "meitetsu_ichinomiya",
+          "to": "meitetsu_gifu",
+          "ic": 330,
+          "ticket": 330
+        }
+      ]
     },
     "OP_MEICHITETSUDOU": {
       "id": "OP_MEICHITETSUDOU",
@@ -4474,31 +6276,29 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#e11d48",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2025-02-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "沖縄都市モノレール 2025-02 運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
-          "ic": 230,
-          "ticket": 230
+          "ic": 250,
+          "ticket": 250
         },
         {
-          "maxKm": 5,
-          "ic": 270,
-          "ticket": 270
+          "maxKm": 6,
+          "ic": 290,
+          "ticket": 290
         },
         {
-          "maxKm": 7,
-          "ic": 300,
-          "ticket": 300
+          "maxKm": 9,
+          "ic": 320,
+          "ticket": 320
         },
         {
-          "maxKm": 11,
-          "ic": 340,
-          "ticket": 340
-        },
-        {
-          "maxKm": 15,
-          "ic": 370,
-          "ticket": 370
+          "maxKm": 13,
+          "ic": 360,
+          "ticket": 360
         },
         {
           "maxKm": 20,
@@ -7084,6 +8884,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#0ea5e9",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2023-04-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "JR四国 2023-04-01 幹線運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
@@ -7092,73 +8895,163 @@
         },
         {
           "maxKm": 6,
-          "ic": 220,
-          "ticket": 220
-        },
-        {
-          "maxKm": 10,
           "ic": 240,
           "ticket": 240
         },
         {
+          "maxKm": 10,
+          "ic": 280,
+          "ticket": 280
+        },
+        {
           "maxKm": 15,
-          "ic": 290,
-          "ticket": 290
+          "ic": 330,
+          "ticket": 330
         },
         {
           "maxKm": 20,
-          "ic": 410,
-          "ticket": 410
+          "ic": 430,
+          "ticket": 430
         },
         {
           "maxKm": 25,
-          "ic": 510,
-          "ticket": 510
+          "ic": 530,
+          "ticket": 530
         },
         {
           "maxKm": 30,
-          "ic": 610,
-          "ticket": 610
+          "ic": 630,
+          "ticket": 630
+        },
+        {
+          "maxKm": 35,
+          "ic": 740,
+          "ticket": 740
         },
         {
           "maxKm": 40,
-          "ic": 800,
-          "ticket": 800
+          "ic": 850,
+          "ticket": 850
+        },
+        {
+          "maxKm": 45,
+          "ic": 980,
+          "ticket": 980
         },
         {
           "maxKm": 50,
-          "ic": 1010,
-          "ticket": 1010
+          "ic": 1080,
+          "ticket": 1080
         },
         {
           "maxKm": 60,
-          "ic": 1200,
-          "ticket": 1200
+          "ic": 1240,
+          "ticket": 1240
+        },
+        {
+          "maxKm": 70,
+          "ic": 1430,
+          "ticket": 1430
         },
         {
           "maxKm": 80,
-          "ic": 1580,
-          "ticket": 1580
+          "ic": 1640,
+          "ticket": 1640
+        },
+        {
+          "maxKm": 90,
+          "ic": 1830,
+          "ticket": 1830
         },
         {
           "maxKm": 100,
-          "ic": 1960,
-          "ticket": 1960
+          "ic": 2010,
+          "ticket": 2010
+        },
+        {
+          "maxKm": 120,
+          "ic": 2310,
+          "ticket": 2310
         },
         {
           "maxKm": 140,
-          "ic": 2660,
-          "ticket": 2660
+          "ic": 2750,
+          "ticket": 2750
+        },
+        {
+          "maxKm": 160,
+          "ic": 3190,
+          "ticket": 3190
+        },
+        {
+          "maxKm": 180,
+          "ic": 3630,
+          "ticket": 3630
         },
         {
           "maxKm": 200,
-          "ic": 3850,
-          "ticket": 3850
+          "ic": 3960,
+          "ticket": 3960
+        },
+        {
+          "maxKm": 220,
+          "ic": 4400,
+          "ticket": 4400
+        },
+        {
+          "maxKm": 240,
+          "ic": 4730,
+          "ticket": 4730
+        },
+        {
+          "maxKm": 260,
+          "ic": 5170,
+          "ticket": 5170
+        },
+        {
+          "maxKm": 280,
+          "ic": 5500,
+          "ticket": 5500
         },
         {
           "maxKm": 300,
-          "ic": 5720,
-          "ticket": 5720
+          "ic": 5830,
+          "ticket": 5830
+        },
+        {
+          "maxKm": 340,
+          "ic": 6380,
+          "ticket": 6380
+        },
+        {
+          "maxKm": 380,
+          "ic": 7040,
+          "ticket": 7040
+        },
+        {
+          "maxKm": 420,
+          "ic": 7590,
+          "ticket": 7590
+        },
+        {
+          "maxKm": 460,
+          "ic": 8140,
+          "ticket": 8140
+        },
+        {
+          "maxKm": 500,
+          "ic": 8690,
+          "ticket": 8690
+        },
+        {
+          "maxKm": 540,
+          "ic": 9240,
+          "ticket": 9240
+        },
+        {
+          "maxKm": 600,
+          "ic": 10120,
+          "ticket": 10120
         }
       ],
       "names": {
@@ -7993,51 +9886,94 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#0284c7",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2026-04-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "西日本鉄道 2026-04-01 運賃改定",
       "fareTable": [
         {
           "maxKm": 3,
-          "ic": 170,
-          "ticket": 170
+          "ic": 180,
+          "ticket": 180
         },
         {
           "maxKm": 6,
-          "ic": 220,
-          "ticket": 220
+          "ic": 240,
+          "ticket": 240
         },
         {
-          "maxKm": 10,
-          "ic": 260,
-          "ticket": 260
+          "maxKm": 9,
+          "ic": 300,
+          "ticket": 300
         },
         {
-          "maxKm": 15,
-          "ic": 310,
-          "ticket": 310
+          "maxKm": 13,
+          "ic": 360,
+          "ticket": 360
         },
         {
-          "maxKm": 22,
-          "ic": 380,
-          "ticket": 380
+          "maxKm": 17,
+          "ic": 420,
+          "ticket": 420
         },
         {
-          "maxKm": 30,
-          "ic": 460,
-          "ticket": 460
+          "maxKm": 21,
+          "ic": 480,
+          "ticket": 480
         },
         {
-          "maxKm": 45,
+          "maxKm": 26,
+          "ic": 540,
+          "ticket": 540
+        },
+        {
+          "maxKm": 31,
           "ic": 600,
           "ticket": 600
         },
         {
-          "maxKm": 65,
-          "ic": 810,
-          "ticket": 810
+          "maxKm": 36,
+          "ic": 660,
+          "ticket": 660
         },
         {
-          "maxKm": 85,
-          "ic": 1050,
-          "ticket": 1050
+          "maxKm": 41,
+          "ic": 720,
+          "ticket": 720
+        },
+        {
+          "maxKm": 46,
+          "ic": 780,
+          "ticket": 780
+        },
+        {
+          "maxKm": 51,
+          "ic": 840,
+          "ticket": 840
+        },
+        {
+          "maxKm": 56,
+          "ic": 900,
+          "ticket": 900
+        },
+        {
+          "maxKm": 61,
+          "ic": 960,
+          "ticket": 960
+        },
+        {
+          "maxKm": 66,
+          "ic": 1020,
+          "ticket": 1020
+        },
+        {
+          "maxKm": 71,
+          "ic": 1080,
+          "ticket": 1080
+        },
+        {
+          "maxKm": 75,
+          "ic": 1140,
+          "ticket": 1140
         }
       ],
       "names": {
@@ -8252,6 +10188,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#0f766e",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "仙台市地下鉄 2019-10-01",
       "fareTable": [
         {
           "maxKm": 3,
@@ -8265,11 +10204,11 @@
         },
         {
           "maxKm": 9,
-          "ic": 300,
-          "ticket": 300
+          "ic": 310,
+          "ticket": 310
         },
         {
-          "maxKm": 13,
+          "maxKm": 12,
           "ic": 340,
           "ticket": 340
         },
@@ -9572,6 +11511,9 @@
       "isFreeWithToeiPass": false,
       "badgeColor": "#0284c7",
       "fareAccuracy": "exact",
+      "fareUpdatedAt": "2019-10-01",
+      "barrierFreeIncluded": false,
+      "fareSource": "福岡市地下鉄 2019-10-01",
       "fareTable": [
         {
           "maxKm": 3,
@@ -9594,7 +11536,12 @@
           "ticket": 340
         },
         {
-          "maxKm": 20,
+          "maxKm": 19,
+          "ic": 360,
+          "ticket": 360
+        },
+        {
+          "maxKm": 25,
           "ic": 380,
           "ticket": 380
         }

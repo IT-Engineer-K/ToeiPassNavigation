@@ -30,7 +30,55 @@ const {
 
 const ROOT_DIR = path.join(__dirname, "..");
 const CACHE_DIR = path.join(ROOT_DIR, ".cache");
+const OVERRIDES_PATH = path.join(__dirname, "official-fare-overrides.json");
 const SUPPORTED_LOCALES = ["ja", "en", "zh-Hans", "zh-Hant", "ko"];
+
+function loadOfficialOverrides() {
+  if (!fs.existsSync(OVERRIDES_PATH)) return {};
+  return JSON.parse(fs.readFileSync(OVERRIDES_PATH, "utf-8"));
+}
+
+/**
+ * ODPT odpt:RailwayFare 検算（dc:date が operator.fareUpdatedAt 以降の場合のみ採用し、旧データはスキップする）
+ */
+function verifyOdptRailwayFares(odpt6, operators) {
+  const opMap = {
+    Toei: "TOEI",
+    TokyoMetro: "METRO",
+    Yurikamome: "YURIKAMOME",
+    TWR: "TWR",
+    MIR: "MIR",
+    TamaMonorail: "TAMA_MONORAIL"
+  };
+  let verifiedOps = 0;
+  let skippedOps = 0;
+  for (const [odptKey, opId] of Object.entries(opMap)) {
+    const opData = odpt6[odptKey];
+    const opObj = operators[opId];
+    if (!opData || !opObj) continue;
+    const fares = Array.isArray(opData.fares) ? opData.fares : [];
+    if (fares.length === 0) {
+      const sampleDate = opData.railways?.[0]?.["dc:date"] || "unknown";
+      console.log(`ℹ️ ODPT 運賃検算スキップ (${odptKey}): odpt:RailwayFare 未収録 (railways dc:date=${sampleDate})`);
+      skippedOps++;
+      continue;
+    }
+    const minValidDate = opObj.fareUpdatedAt || "1970-01-01";
+    const freshFares = fares.filter((f) => {
+      const d = String(f["dc:date"] || "").slice(0, 10);
+      return d && d >= minValidDate;
+    });
+    if (freshFares.length === 0) {
+      const latestDate = fares.map((f) => String(f["dc:date"] || "").slice(0, 10)).sort().pop() || "unknown";
+      console.log(`ℹ️ ODPT 運賃検算スキップ (${odptKey}): dc:date=${latestDate} < fareUpdatedAt=${minValidDate}`);
+      skippedOps++;
+      continue;
+    }
+    verifiedOps++;
+    console.log(`✅ ODPT 運賃検算対象 (${odptKey}): 最新 ${freshFares.length}/${fares.length} 件 (dc:date >= ${minValidDate})`);
+  }
+  return { verifiedOps, skippedOps };
+}
 
 function makeSlug(str) {
   return (
@@ -347,6 +395,34 @@ function main() {
     addUndirectedEdge(e.from, e.to, e.line, e.minutes, e.km);
   }
 
+  // 3.5 Official operating-km & add-on fare overrides
+  const overrides = loadOfficialOverrides();
+  let kmOverrideCount = 0;
+  for (const ov of overrides.edgeKmOverrides || []) {
+    if (!stationById.has(ov.from) || !stationById.has(ov.to)) continue;
+    const [a, b] = ov.from < ov.to ? [ov.from, ov.to] : [ov.to, ov.from];
+    const key = `${a}|${b}|${ov.line}`;
+    const existing = edgeMap.get(key);
+    if (existing) {
+      existing.km = Math.max(0.1, Math.round(ov.km * 100) / 100);
+      kmOverrideCount++;
+    }
+  }
+  let addOnOverrideCount = 0;
+  for (const ao of overrides.edgeAddOnFares || []) {
+    if (!stationById.has(ao.from) || !stationById.has(ao.to)) continue;
+    const [a, b] = ao.from < ao.to ? [ao.from, ao.to] : [ao.to, ao.from];
+    const key = `${a}|${b}|${ao.line}`;
+    const existing = edgeMap.get(key);
+    if (existing) {
+      existing.addOnIc = ao.ic;
+      existing.addOnTicket = ao.ticket;
+      if (ao.addOnGroup) existing.addOnGroup = ao.addOnGroup;
+      if (ao.addOnMax) existing.addOnMax = ao.addOnMax;
+      addOnOverrideCount++;
+    }
+  }
+
   // 4. Walking transfers: explicit Kanto pairs + nationwide <= 0.35km proximity
   const railPairExists = new Set();
   for (const e of edgeMap.values()) {
@@ -387,7 +463,7 @@ function main() {
 
   const finalLines = {};
   for (const line of Object.values(lineRegistry.staticLines)) {
-    if (usedLineIds.has(line.id)) finalLines[line.id] = line;
+    if (usedLineIds.has(line.id)) finalLines[line.id] = { ...line };
   }
   for (const [lineId, line] of resolvedLinesById) {
     if (usedLineIds.has(lineId) && !finalLines[lineId]) {
@@ -395,13 +471,41 @@ function main() {
       finalLines[lineId] = rest;
     }
   }
+  for (const [fareClass, lineIds] of Object.entries(overrides.lineFareClasses || {})) {
+    for (const lid of lineIds) {
+      if (finalLines[lid]) finalLines[lid].fareClass = fareClass;
+    }
+  }
+  for (const [lid, cfg] of Object.entries(overrides.lineFareTables || {})) {
+    if (finalLines[lid]) {
+      finalLines[lid].fareTable = cfg.fareTable;
+      if (cfg.separateFareGroup) finalLines[lid].separateFareGroup = true;
+    }
+  }
 
   const finalStations = [...stationById.values()].filter((s) => usedStationIds.has(s.id));
   const usedOpIds = new Set(Object.values(finalLines).map((l) => l.operator));
   const finalOperators = {};
   for (const [opId, op] of Object.entries(operatorRegistry.operators)) {
-    if (usedOpIds.has(opId)) finalOperators[opId] = op;
+    if (usedOpIds.has(opId)) {
+      const copy = { ...op };
+      const sfList = overrides.specialFares?.[opId];
+      if (Array.isArray(sfList) && sfList.length > 0) {
+        copy.specialFares = sfList
+          .filter((sf) => usedStationIds.has(sf.from) && usedStationIds.has(sf.to))
+          .map(({ from, to, ic, ticket, lines }) => ({
+            from,
+            to,
+            ic,
+            ticket,
+            ...(Array.isArray(lines) && lines.length > 0 ? { lines } : {})
+          }));
+      }
+      finalOperators[opId] = copy;
+    }
   }
+
+  verifyOdptRailwayFares(odpt6, finalOperators);
 
   // Assertions: 1,570 Kanto pins intact, 5-lang complete, unique names
   for (const st of Object.values(pinsBundle.groupPins)) {
@@ -439,7 +543,7 @@ function main() {
 
   const sizeMb = (fs.statSync(outPath).size / (1024 * 1024)).toFixed(2);
   console.log(
-    `✅ 全国データ生成完了: 事業者 ${Object.keys(finalOperators).length}社 / 路線 ${Object.keys(finalLines).length}路線 / 駅 ${finalStations.length}駅 / 区間 ${finalEdges.length}区間 (同名異駅補記 ${disambiguatedCount}件, ${sizeMb} MB)`
+    `✅ 全国データ生成完了: 事業者 ${Object.keys(finalOperators).length}社 / 路線 ${Object.keys(finalLines).length}路線 / 駅 ${finalStations.length}駅 / 区間 ${finalEdges.length}区間 (同名異駅補記 ${disambiguatedCount}件, 営業キロ補正 ${kmOverrideCount}件, 加算運賃 ${addOnOverrideCount}件, ${sizeMb} MB)`
   );
 }
 

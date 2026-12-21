@@ -5,11 +5,14 @@
 const { KANTO_OPERATORS } = require("./kanto-operators");
 const {
   JR_EAST_EXTENDED,
+  JR_EAST_LOCAL,
   JR_HONSHU_TRUNK,
+  JR_WEST_URBAN_TABLE,
   JR_KYUSHU_TABLE,
   JR_HOKKAIDO_TABLE,
   JR_SHIKOKU_TABLE,
   MAJOR_URBAN_FARE_TABLES,
+  NATIONWIDE_FARE_META,
   STANDARD_LOCAL_RAIL_FARE,
   STANDARD_TRAM_FARE,
   STANDARD_CABLE_FARE
@@ -244,7 +247,10 @@ function makeOperatorRegistry(opKanaSeed = {}) {
   const operators = {};
   for (const [id, op] of Object.entries(KANTO_OPERATORS)) {
     const copy = JSON.parse(JSON.stringify(op));
-    if (id === "JR") copy.fareTable = JR_EAST_EXTENDED;
+    if (id === "JR") {
+      copy.fareTable = JR_EAST_EXTENDED;
+      copy.localFareTable = JR_EAST_LOCAL;
+    }
     if (id !== "TRANSFER_WALK") copy.fareAccuracy = "exact";
     operators[id] = copy;
   }
@@ -265,13 +271,18 @@ function makeOperatorRegistry(opKanaSeed = {}) {
 
     const major = NATIONWIDE_MAJOR_OPS[n02OpName];
     if (major) {
+      const meta = NATIONWIDE_FARE_META[major.id] || {};
       operators[major.id] = {
         id: major.id,
         name: major.name,
         isFreeWithToeiPass: false,
         badgeColor: major.badgeColor,
         fareAccuracy: "exact",
+        ...(meta.fareUpdatedAt ? { fareUpdatedAt: meta.fareUpdatedAt } : {}),
+        ...(meta.barrierFreeIncluded !== undefined ? { barrierFreeIncluded: meta.barrierFreeIncluded } : {}),
+        ...(meta.fareSource ? { fareSource: meta.fareSource } : {}),
         fareTable: major.fareTable,
+        ...(major.id === "JR_WEST" ? { urbanFareTable: JR_WEST_URBAN_TABLE } : {}),
         names: major.names
       };
       n02ToOpId.set(n02OpName, major.id);
