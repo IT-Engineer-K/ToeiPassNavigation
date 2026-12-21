@@ -140,7 +140,7 @@ function runUiIntegrationTest() {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
 
-  const files = ["data.js", "router.js", "delay-vote.js", "history.js", "app.js"];
+  const files = ["data.js", "router.js", "delay-vote.js", "history.js", "analytics.js", "app.js"];
   for (const file of files) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
   }
@@ -281,7 +281,7 @@ async function runAsyncNationwideUiTest() {
   vm.createContext(sandbox);
 
   // Load WITHOUT data.js (mirrors index.html)
-  const files = ["router.js", "delay-vote.js", "history.js", "app.js"];
+  const files = ["router.js", "delay-vote.js", "history.js", "analytics.js", "app.js"];
   for (const file of files) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
   }

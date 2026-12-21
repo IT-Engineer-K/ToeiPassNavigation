@@ -81,6 +81,18 @@
     alert: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>'
   };
 
+  const ROUTE_BADGE_LABELS = {
+    "安": "最安",
+    "早": "最速",
+    "楽": "乗換少",
+    "標準": "標準"
+  };
+
+  function resolveRouteModeLabel(route) {
+    const firstBadge = route && Array.isArray(route.badges) && route.badges[0] ? route.badges[0].text : "";
+    return ROUTE_BADGE_LABELS[firstBadge] || "標準";
+  }
+
   function escapeHtml(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -186,7 +198,7 @@
       suggestEl.classList.remove("open");
       focusedIdx = -1;
       onSelectCallback(st.id);
-      runSearch({ recordHistory: true });
+      runSearch({ recordHistory: true, triggerType: "manual" });
     }
 
     function renderList(query) {
@@ -343,7 +355,7 @@
         selectedFromId = p.from;
         selectedToId = p.to;
         syncInputsFromState();
-        runSearch({ recordHistory: true });
+        runSearch({ recordHistory: true, triggerType: p.isHistory ? "history" : "preset" });
       });
       presetContainer.appendChild(btn);
     }
@@ -357,7 +369,7 @@
     };
     checkbox.addEventListener("change", () => {
       sync();
-      runSearch({ recordHistory: false });
+      runSearch({ recordHistory: false, triggerType: "option" });
     });
     sync();
   }
@@ -441,6 +453,17 @@
     currentOptions = buildSearchOptions();
     currentRoutes = searchRoutes(selectedFromId, selectedToId, currentOptions);
     activeRouteIndex = 0;
+
+    if (opts.triggerType && window.ToeiAnalytics && typeof window.ToeiAnalytics.trackSearch === "function") {
+      window.ToeiAnalytics.trackSearch({
+        trigger_type: opts.triggerType,
+        use_toei_pass: currentOptions.useToeiFreePass,
+        accessible_transfer: currentOptions.accessibleTransfer,
+        include_toei_bus: currentOptions.includeToeiBus,
+        time_mode: currentOptions.timeMode,
+        result_count: currentRoutes.length
+      });
+    }
 
     if (recordHistory && historyManager && currentRoutes.length > 0) {
       historyManager.recordSearch(selectedFromId, selectedToId);
@@ -577,6 +600,12 @@
     routeTabsContainer.querySelectorAll(".route-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeRouteIndex = Number(btn.getAttribute("data-idx"));
+        if (window.ToeiAnalytics && typeof window.ToeiAnalytics.trackTabSelect === "function") {
+          window.ToeiAnalytics.trackTabSelect({
+            route_index: activeRouteIndex,
+            mode_label: resolveRouteModeLabel(currentRoutes[activeRouteIndex])
+          });
+        }
         renderRouteTabs();
         renderActiveRoute(currentOptions || buildSearchOptions());
       });
@@ -734,6 +763,15 @@
           row.querySelectorAll(".delay-vote-btn").forEach((b) => { b.disabled = true; });
         }
         const result = await DelayVoteManager.submitVote(lineId, status);
+        if (window.ToeiAnalytics && typeof window.ToeiAnalytics.trackDelayVote === "function") {
+          const resultState = result && result.ok
+            ? "ok"
+            : (result && result.rateLimited ? "rate_limited" : "error");
+          window.ToeiAnalytics.trackDelayVote({
+            vote_status: status,
+            result_state: resultState
+          });
+        }
         if (result && (result.ok || result.rateLimited)) {
           renderActiveRoute(currentOptions || buildSearchOptions());
         } else {
@@ -760,7 +798,7 @@
   homeQuickBtn.addEventListener("click", () => {
     selectedFromId = "musashi_koganei";
     syncInputsFromState();
-    runSearch({ recordHistory: true });
+    runSearch({ recordHistory: true, triggerType: "quick" });
   });
 
   swapBtn.addEventListener("mousedown", (e) => {
@@ -772,7 +810,7 @@
     selectedFromId = selectedToId;
     selectedToId = temp;
     syncInputsFromState();
-    runSearch({ recordHistory: true });
+    runSearch({ recordHistory: true, triggerType: "quick" });
   });
 
   depModeBtn.addEventListener("click", () => {
@@ -781,7 +819,7 @@
     depModeBtn.setAttribute("aria-pressed", "true");
     arrModeBtn.classList.remove("active");
     arrModeBtn.setAttribute("aria-pressed", "false");
-    runSearch({ recordHistory: false });
+    runSearch({ recordHistory: false, triggerType: "option" });
   });
 
   arrModeBtn.addEventListener("click", () => {
@@ -790,16 +828,16 @@
     arrModeBtn.setAttribute("aria-pressed", "true");
     depModeBtn.classList.remove("active");
     depModeBtn.setAttribute("aria-pressed", "false");
-    runSearch({ recordHistory: false });
+    runSearch({ recordHistory: false, triggerType: "option" });
   });
 
   nowTimeBtn.addEventListener("click", () => {
     setNowTime();
-    runSearch({ recordHistory: false });
+    runSearch({ recordHistory: false, triggerType: "option" });
   });
 
-  timeInput.addEventListener("change", () => runSearch({ recordHistory: false }));
-  searchBtn.addEventListener("click", () => runSearch({ recordHistory: true }));
+  timeInput.addEventListener("change", () => runSearch({ recordHistory: false, triggerType: "option" }));
+  searchBtn.addEventListener("click", () => runSearch({ recordHistory: true, triggerType: "manual" }));
 
   if (clearHistoryBtn) {
     clearHistoryBtn.addEventListener("click", () => {

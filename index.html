@@ -10,6 +10,20 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2315803d'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>都</text></svg>" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./styles.css?v=20261221" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8CSWRM9EYG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var proto = window.location && window.location.protocol;
+      var host = window.location && window.location.hostname;
+      if (proto !== "file:" && host !== "localhost" && host !== "127.0.0.1" && host !== "::1" && host !== "[::1]") {
+        gtag("js", new Date());
+        gtag("config", "G-8CSWRM9EYG");
+      }
+    })();
+  </script>
 </head>
 <body>
   <div class="app-container">
@@ -146,6 +160,7 @@
   <script src="./router.js?v=20261221"></script>
   <script src="./delay-vote.js?v=20261221"></script>
   <script src="./history.js?v=20261221"></script>
+  <script src="./analytics.js?v=20261221"></script>
   <script src="./app.js?v=20261221"></script>
 </body>
 </html>
