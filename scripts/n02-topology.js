@@ -71,6 +71,62 @@ function loadCachedOdpt6(cacheDir) {
   return {};
 }
 
+class N02MinHeap {
+  constructor() {
+    this.items = [];
+  }
+  get length() {
+    return this.items.length;
+  }
+  push(item) {
+    const items = this.items;
+    items.push(item);
+    let idx = items.length - 1;
+    while (idx > 0) {
+      const parent = (idx - 1) >> 1;
+      if (items[parent].d <= items[idx].d) break;
+      const tmp = items[parent];
+      items[parent] = items[idx];
+      items[idx] = tmp;
+      idx = parent;
+    }
+  }
+  pop() {
+    const items = this.items;
+    if (items.length === 0) return null;
+    const top = items[0];
+    const last = items.pop();
+    if (items.length > 0) {
+      items[0] = last;
+      let idx = 0;
+      const len = items.length;
+      while (true) {
+        const left = (idx << 1) + 1;
+        const right = left + 1;
+        let smallest = idx;
+        if (left < len && items[left].d < items[smallest].d) smallest = left;
+        if (right < len && items[right].d < items[smallest].d) smallest = right;
+        if (smallest === idx) break;
+        const tmp = items[idx];
+        items[idx] = items[smallest];
+        items[smallest] = tmp;
+        idx = smallest;
+      }
+    }
+    return top;
+  }
+}
+
+function computePolylineMidOffsets(coords) {
+  const cum = new Array(coords.length);
+  cum[0] = 0;
+  for (let i = 1; i < coords.length; i++) {
+    cum[i] = cum[i - 1] + haversineKm(coords[i - 1], coords[i]);
+  }
+  const mid = cum[coords.length - 1] / 2;
+  return cum.map((c) => Math.abs(c - mid));
+}
+
 function extractLineEdgesFromN02(stFeats, rsFeats, groupResolve, maxSearchKm = 150) {
   const adj = new Map();
   const addCoordEdge = (a, b, len) => {
@@ -81,13 +137,25 @@ function extractLineEdgesFromN02(stFeats, rsFeats, groupResolve, maxSearchKm = 1
   };
 
   const ptToGroups = new Map();
+  const ptToGroupMidDist = new Map();
+  const featMidOffsets = new Map();
+
   for (const f of stFeats) {
     const g = groupResolve(f.properties.N02_005g);
     const coords = f.geometry.coordinates;
-    for (const pt of coords) {
-      const k = coordKey(pt);
+    const midOffsets = computePolylineMidOffsets(coords);
+    featMidOffsets.set(f, midOffsets);
+
+    for (let i = 0; i < coords.length; i++) {
+      const k = coordKey(coords[i]);
       if (!ptToGroups.has(k)) ptToGroups.set(k, new Set());
       ptToGroups.get(k).add(g);
+      if (!ptToGroupMidDist.has(k)) ptToGroupMidDist.set(k, new Map());
+      const gMap = ptToGroupMidDist.get(k);
+      const prev = gMap.get(g);
+      if (prev === undefined || midOffsets[i] < prev) {
+        gMap.set(g, midOffsets[i]);
+      }
     }
     for (let i = 1; i < coords.length; i++) {
       addCoordEdge(coordKey(coords[i - 1]), coordKey(coords[i]), haversineKm(coords[i - 1], coords[i]));
@@ -103,25 +171,32 @@ function extractLineEdgesFromN02(stFeats, rsFeats, groupResolve, maxSearchKm = 1
   const edges = new Map();
   for (const f of stFeats) {
     const startG = groupResolve(f.properties.N02_005g);
-    const q = [];
+    const coords = f.geometry.coordinates;
+    const midOffsets = featMidOffsets.get(f);
+    const heap = new N02MinHeap();
     const dist = new Map();
-    for (const pt of f.geometry.coordinates) {
-      const k = coordKey(pt);
-      if (!dist.has(k)) {
-        dist.set(k, 0);
-        q.push(k);
+    for (let i = 0; i < coords.length; i++) {
+      const k = coordKey(coords[i]);
+      const dMid = midOffsets[i];
+      if (!dist.has(k) || dMid < dist.get(k)) {
+        dist.set(k, dMid);
+        heap.push({ node: k, d: dMid });
       }
     }
-    for (let qi = 0; qi < q.length; qi++) {
-      const u = q[qi];
-      const d = dist.get(u);
-      if (d > maxSearchKm) continue;
+    while (heap.length > 0) {
+      const { node: u, d } = heap.pop();
+      if (d > dist.get(u)) continue;
+      if (d > maxSearchKm) break;
+
       const gs = ptToGroups.get(u);
       if (gs && !gs.has(startG)) {
+        const gMidMap = ptToGroupMidDist.get(u);
         for (const targetG of gs) {
+          const targetMid = gMidMap ? (gMidMap.get(targetG) || 0) : 0;
+          const totalD = d + targetMid;
           const [a, b] = startG < targetG ? [startG, targetG] : [targetG, startG];
           const ek = `${a}|${b}`;
-          if (!edges.has(ek) || d < edges.get(ek)) edges.set(ek, d);
+          if (!edges.has(ek) || totalD < edges.get(ek)) edges.set(ek, totalD);
         }
         continue;
       }
@@ -129,7 +204,7 @@ function extractLineEdgesFromN02(stFeats, rsFeats, groupResolve, maxSearchKm = 1
         const nd = d + nb.len;
         if (!dist.has(nb.to) || nd < dist.get(nb.to)) {
           dist.set(nb.to, nd);
-          q.push(nb.to);
+          heap.push({ node: nb.to, d: nd });
         }
       }
     }

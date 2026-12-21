@@ -305,7 +305,7 @@ function main() {
     const [a, b] = fromId < toId ? [fromId, toId] : [toId, fromId];
     const key = `${a}|${b}|${lineId}`;
     if (onlyIfMissing && edgeMap.has(key)) return;
-    const cleanKm = Math.max(0.1, Math.round(km * 10) / 10);
+    const cleanKm = Math.max(0.1, Math.round(km * 100) / 100);
     const cleanMin = Math.max(1, Math.round(minutes));
     const prev = edgeMap.get(key);
     if (!prev || cleanKm < prev.km) {

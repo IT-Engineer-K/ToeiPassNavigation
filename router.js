@@ -102,9 +102,11 @@ function evaluatePath(steps, options) {
     if (lastSeg && lastSeg.lineId === step.line) {
       lastSeg.to = step.to;
       lastSeg.minutes += step.minutes;
-      lastSeg.km = +(lastSeg.km + step.km).toFixed(1);
+      lastSeg.rawKm = Math.round((lastSeg.rawKm + step.km) * 100) / 100;
+      lastSeg.km = round1(lastSeg.rawKm);
       lastSeg.stops.push({ id: step.to, minutesFromStart: lastSeg.minutes });
     } else {
+      const rawKm = Math.round(step.km * 100) / 100;
       segments.push({
         lineId: step.line,
         lineName: lineObj.name,
@@ -117,7 +119,8 @@ function evaluatePath(steps, options) {
         from: step.from,
         to: step.to,
         minutes: step.minutes,
-        km: +step.km.toFixed(1),
+        rawKm,
+        km: round1(rawKm),
         stops: [
           { id: step.from, minutesFromStart: 0 },
           { id: step.to, minutesFromStart: step.minutes }
@@ -141,17 +144,18 @@ function evaluatePath(steps, options) {
       totalFare += fare;
       i++;
     } else {
-      let combinedKm = segments[i].km;
+      let combinedKm = segments[i].rawKm;
       let j = i + 1;
       while (j < segments.length && getFareGroupId(segments[j].operatorId, segments[j].lineId) === currentFareGroup) {
-        combinedKm += segments[j].km;
+        combinedKm += segments[j].rawKm;
         j++;
       }
+      const roundedCombinedKm = round1(combinedKm);
       const fare = calculateOperatorFare(currentOp, combinedKm, options, segments[i].lineId);
       segments[i].fare = fare;
       segments[i].fareLabel = (opObj.isFreeWithToeiPass && options.useToeiFreePass)
         ? "都営無料乗車券"
-        : `${opObj.name} (${combinedKm.toFixed(1)}km)`;
+        : `${opObj.name} (${roundedCombinedKm.toFixed(1)}km)`;
 
       for (let k = i + 1; k < j; k++) {
         segments[k].fare = 0;
@@ -198,7 +202,7 @@ function evaluatePath(steps, options) {
     totalMinutes,
     departTime: formatMinutesToTime(departTotalMins),
     arriveTime: formatMinutesToTime(arriveTotalMins),
-    totalKm: +segments.reduce((acc, s) => acc + s.km, 0).toFixed(1)
+    totalKm: round1(segments.reduce((acc, s) => acc + s.rawKm, 0))
   };
 }
 
@@ -343,7 +347,7 @@ function buildCompiledGraph(includeToeiBus = true) {
     const fareGroupId = getFareGroupId(lineObj.operator, edge.line);
     const fareGroupIdx = getFareGroupIndex(fareGroupId);
     const isBus = isFlatFareGroup(fareGroupId);
-    const km10 = Math.round((edge.km + Number.EPSILON) * 10);
+    const km100 = Math.round((edge.km + Number.EPSILON) * 100);
     adj[fromIdx].push({
       toIdx,
       toId: edge.to,
@@ -354,7 +358,7 @@ function buildCompiledGraph(includeToeiBus = true) {
       isBus,
       minutes: edge.minutes,
       km: edge.km,
-      km10
+      km100
     });
     adj[toIdx].push({
       toIdx: fromIdx,
@@ -366,7 +370,7 @@ function buildCompiledGraph(includeToeiBus = true) {
       isBus,
       minutes: edge.minutes,
       km: edge.km,
-      km10
+      km100
     });
   }
 
@@ -444,8 +448,8 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
     currentFareGroupIdx: -1,
     committedFare: 0,
     currentOpFare: 0,
-    priorOpSegsKm10: 0,
-    currSegKm10: 0,
+    priorOpSegsKm100: 0,
+    currSegKm100: 0,
     rideMinutes: 0,
     transferCount: 0,
     score: 0
@@ -495,22 +499,22 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
 
       let nextCommittedFare = current.committedFare;
       let nextCurrentOpFare = 0;
-      let nextPriorOpSegsKm10 = 0;
-      let nextCurrSegKm10 = 0;
+      let nextPriorOpSegsKm100 = 0;
+      let nextCurrSegKm100 = 0;
 
       if (edge.isBus) {
         if (!sameLine) {
           nextCommittedFare += current.currentOpFare;
         }
-        nextCurrSegKm10 = sameLine
-          ? current.currSegKm10 + edge.km10
-          : edge.km10;
+        nextCurrSegKm100 = sameLine
+          ? current.currSegKm100 + edge.km100
+          : edge.km100;
         nextCurrentOpFare = sameLine
           ? current.currentOpFare
           : calculateOperatorFareFromRoundedKm(
               graph.opObjs[edge.opIdx],
               graph.opKeys[edge.opIdx],
-              nextCurrSegKm10 / 10,
+              round1(nextCurrSegKm100 / 100),
               isTicket,
               useToeiFreePass,
               edge.lineId
@@ -519,20 +523,20 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
         const sameOp = current.currentFareGroupIdx === edge.fareGroupIdx;
         if (!sameOp) {
           nextCommittedFare += current.currentOpFare;
-          nextPriorOpSegsKm10 = 0;
-          nextCurrSegKm10 = edge.km10;
+          nextPriorOpSegsKm100 = 0;
+          nextCurrSegKm100 = edge.km100;
         } else if (sameLine) {
-          nextPriorOpSegsKm10 = current.priorOpSegsKm10;
-          nextCurrSegKm10 = current.currSegKm10 + edge.km10;
+          nextPriorOpSegsKm100 = current.priorOpSegsKm100;
+          nextCurrSegKm100 = current.currSegKm100 + edge.km100;
         } else {
-          nextPriorOpSegsKm10 = current.priorOpSegsKm10 + current.currSegKm10;
-          nextCurrSegKm10 = edge.km10;
+          nextPriorOpSegsKm100 = current.priorOpSegsKm100 + current.currSegKm100;
+          nextCurrSegKm100 = edge.km100;
         }
-        const combinedKm10 = nextPriorOpSegsKm10 + nextCurrSegKm10;
+        const combinedKm100 = nextPriorOpSegsKm100 + nextCurrSegKm100;
         nextCurrentOpFare = calculateOperatorFareFromRoundedKm(
           graph.opObjs[edge.opIdx],
           graph.opKeys[edge.opIdx],
-          combinedKm10 / 10,
+          round1(combinedKm100 / 100),
           isTicket,
           useToeiFreePass,
           edge.lineId
@@ -577,8 +581,8 @@ function findBestRouteByMode(fromId, toId, options, mode, graph) {
         currentFareGroupIdx: edge.fareGroupIdx,
         committedFare: nextCommittedFare,
         currentOpFare: nextCurrentOpFare,
-        priorOpSegsKm10: nextPriorOpSegsKm10,
-        currSegKm10: nextCurrSegKm10,
+        priorOpSegsKm100: nextPriorOpSegsKm100,
+        currSegKm100: nextCurrSegKm100,
         rideMinutes: nextRideMinutes,
         transferCount: nextTransferCount,
         score

@@ -80,22 +80,22 @@ const EXPLICIT_TRANSFER_PAIRS = [
 ];
 
 const SUPPLEMENTAL_RAIL_EDGES = [
-  { from: "tokyo", to: "kanda", line: "JR_YAMANOTE", minutes: 2, km: 0.9 },
-  { from: "kanda", to: "akihabara", line: "JR_YAMANOTE", minutes: 1, km: 0.6 },
-  { from: "akihabara", to: "okachimachi", line: "JR_YAMANOTE", minutes: 1, km: 0.8 },
-  { from: "okachimachi", to: "ueno", line: "JR_YAMANOTE", minutes: 1, km: 0.4 },
-  { from: "ueno", to: "uguisudani", line: "JR_YAMANOTE", minutes: 1, km: 0.8 },
-  { from: "uguisudani", to: "nippori", line: "JR_YAMANOTE", minutes: 1, km: 0.7 },
-  { from: "nippori", to: "nishi_nippori", line: "JR_YAMANOTE", minutes: 1, km: 0.4 },
-  { from: "nishi_nippori", to: "tabata", line: "JR_YAMANOTE", minutes: 1, km: 0.5 },
-  { from: "shinagawa", to: "takanawa_gateway", line: "JR_YAMANOTE", minutes: 1, km: 0.6 },
-  { from: "takanawa_gateway", to: "tamachi", line: "JR_YAMANOTE", minutes: 2, km: 1.2 },
-  { from: "tamachi", to: "hamamatsuch", line: "JR_YAMANOTE", minutes: 2, km: 1.3 },
-  { from: "hamamatsuch", to: "shimbashi", line: "JR_YAMANOTE", minutes: 2, km: 1.1 },
-  { from: "shimbashi", to: "yurakucho", line: "JR_YAMANOTE", minutes: 2, km: 0.9 },
-  { from: "yurakucho", to: "tokyo", line: "JR_YAMANOTE", minutes: 1, km: 0.5 },
-  { from: "tokyo", to: "kanda", line: "JR_CHUO", minutes: 2, km: 0.9 },
-  { from: "ueno", to: "nippori", line: "JR_JOBAN", minutes: 3, km: 1.6 }
+  { from: "tokyo", to: "kanda", line: "JR_YAMANOTE", minutes: 2, km: 1.3 },
+  { from: "kanda", to: "akihabara", line: "JR_YAMANOTE", minutes: 2, km: 0.7 },
+  { from: "akihabara", to: "okachimachi", line: "JR_YAMANOTE", minutes: 2, km: 1.0 },
+  { from: "okachimachi", to: "ueno", line: "JR_YAMANOTE", minutes: 1, km: 0.6 },
+  { from: "ueno", to: "uguisudani", line: "JR_YAMANOTE", minutes: 2, km: 1.1 },
+  { from: "uguisudani", to: "nippori", line: "JR_YAMANOTE", minutes: 2, km: 1.1 },
+  { from: "nippori", to: "nishi_nippori", line: "JR_YAMANOTE", minutes: 1, km: 0.5 },
+  { from: "nishi_nippori", to: "tabata", line: "JR_YAMANOTE", minutes: 2, km: 0.8 },
+  { from: "shinagawa", to: "takanawa_gateway", line: "JR_YAMANOTE", minutes: 2, km: 0.9 },
+  { from: "takanawa_gateway", to: "tamachi", line: "JR_YAMANOTE", minutes: 2, km: 1.3 },
+  { from: "tamachi", to: "hamamatsuch", line: "JR_YAMANOTE", minutes: 2, km: 1.5 },
+  { from: "hamamatsuch", to: "shimbashi", line: "JR_YAMANOTE", minutes: 2, km: 1.2 },
+  { from: "shimbashi", to: "yurakucho", line: "JR_YAMANOTE", minutes: 2, km: 1.1 },
+  { from: "yurakucho", to: "tokyo", line: "JR_YAMANOTE", minutes: 2, km: 0.8 },
+  { from: "tokyo", to: "kanda", line: "JR_CHUO", minutes: 2, km: 1.3 },
+  { from: "ueno", to: "nippori", line: "JR_JOBAN", minutes: 3, km: 2.2 }
 ];
 
 const ODPT_LINE_ID_MAP = {
