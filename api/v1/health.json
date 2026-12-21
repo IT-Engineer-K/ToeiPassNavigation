@@ -3,7 +3,7 @@
   "service": "toei-pass-navi-api",
   "hosting": "firebase",
   "baseUrl": "https://toei-pass-navi.web.app",
-  "updatedAt": "2026-12-21T21:10:06.713Z",
+  "updatedAt": "2026-12-21T21:19:10.382Z",
   "counts": {
     "operators": 179,
     "lines": 595,
