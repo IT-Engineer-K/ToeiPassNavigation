@@ -9,7 +9,7 @@
   <title>ToeiPassNavigation - 都営交通無料乗車券 対応 乗換案内</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2315803d'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>都</text></svg>" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./styles.css?v=20261221" />
+  <link rel="stylesheet" href="./styles.css?v=20261221-step1" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8CSWRM9EYG"></script>
   <script>
@@ -147,7 +147,29 @@
       </div>
     </main>
 
+    <section class="info-links-card" aria-label="活用ガイド・Androidアプリ案内">
+      <div class="info-links-title">おトクな乗車券ガイド・オフライン対応アプリ</div>
+      <div class="info-links-grid">
+        <a href="/guides/" class="info-link-btn is-guide" data-guide-slug="top" data-cta-type="guide_link">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>乗車券・都営バス活用ガイド（全4本）</span>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.konju.toeipassnavi" target="_blank" rel="noopener noreferrer" class="info-link-btn is-play" data-guide-slug="top" data-cta-type="google_play">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span>Android版アプリ（オフライン・定期券3駅対応）を Google Play で見る</span>
+        </a>
+      </div>
+    </section>
+
     <footer class="app-footer">
+      <a href="/guides/" data-guide-slug="top" data-cta-type="guide_link">乗車券・乗換ガイド</a>
+      <span aria-hidden="true">｜</span>
       <a href="./privacypolicy.html">プライバシーポリシー（Google Play / Web版）</a>
       <span aria-hidden="true">｜</span>
       <a href="./tokushoho.html">特定商取引法に基づく表記</a>
@@ -157,10 +179,10 @@
     </footer>
   </div>
 
-  <script src="./router.js?v=20261221"></script>
-  <script src="./delay-vote.js?v=20261221"></script>
-  <script src="./history.js?v=20261221"></script>
-  <script src="./analytics.js?v=20261221"></script>
-  <script src="./app.js?v=20261221"></script>
+  <script src="./router.js?v=20261221-step1"></script>
+  <script src="./delay-vote.js?v=20261221-step1"></script>
+  <script src="./history.js?v=20261221-step1"></script>
+  <script src="./analytics.js?v=20261221-step1"></script>
+  <script src="./app.js?v=20261221-step1"></script>
 </body>
 </html>

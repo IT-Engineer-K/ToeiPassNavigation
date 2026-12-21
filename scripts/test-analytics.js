@@ -31,6 +31,7 @@ function testEnvironmentGuards() {
     assert.strictEqual(client.trackSearch({ trigger_type: "manual" }), false);
     assert.strictEqual(client.trackTabSelect({ route_index: 0, mode_label: "最安" }), false);
     assert.strictEqual(client.trackDelayVote({ vote_status: "delay", result_state: "ok" }), false);
+    assert.strictEqual(client.trackGuideCta({ guide_slug: "toei-free-pass", cta_type: "google_play" }), false);
   }
   assert.strictEqual(calls.length, 0, "Blocked environments must never invoke gtag");
 
@@ -141,12 +142,86 @@ function testWhitelistAndPiiBlocking() {
   assert.deepStrictEqual(Object.keys(p3).sort(), ["result_state", "vote_status"]);
   assert.deepStrictEqual(p3, { vote_status: "delay", result_state: "rate_limited" });
 
+  // 4) guide_cta_click: enforce guide_slug & cta_type whitelists and strip PII
+  assert.strictEqual(client.trackGuideCta({ guide_slug: "shinjuku", cta_type: "web_tool" }), false);
+  assert.strictEqual(client.trackGuideCta({ guide_slug: "toei-free-pass", cta_type: "adsense" }), false);
+  assert.strictEqual(client.trackGuideCta(null), false);
+  assert.strictEqual(calls.length, 3);
+
+  assert.strictEqual(
+    client.trackGuideCta({
+      guide_slug: "toei-free-pass",
+      cta_type: "google_play",
+      from: "shinjuku",
+      to: "roppongi",
+      station: "新宿",
+      url: "https://example.com/?from=shinjuku",
+      ip: "203.0.113.10",
+      userId: "user-123"
+    }),
+    true
+  );
+  assert.strictEqual(calls.length, 4);
+  const [, ev4, p4] = calls[3];
+  assert.strictEqual(ev4, "guide_cta_click");
+  assert.deepStrictEqual(Object.keys(p4).sort(), ["cta_type", "guide_slug"]);
+  assert.deepStrictEqual(p4, { guide_slug: "toei-free-pass", cta_type: "google_play" });
+
   const serialized = JSON.stringify(calls);
-  for (const forbidden of ["新宿", "六本木", "shinjuku", "roppongi", "09:15", "武蔵小金井", "203.0.113.10", "TOEI_OEDO", "tokyo", "hakata", "user-123"]) {
+  for (const forbidden of ["新宿", "六本木", "shinjuku", "roppongi", "09:15", "武蔵小金井", "203.0.113.10", "TOEI_OEDO", "tokyo", "hakata", "user-123", "example.com"]) {
     assert(!serialized.includes(forbidden), `Forbidden PII/ID leaked into gtag payload: ${forbidden}`);
   }
 
   console.log("PASS: analytics.js whitelist & PII non-transmission tests");
+}
+
+function testGuideCtaDomBinding() {
+  const calls = [];
+  const client = analyticsApi.createAnalyticsClient({
+    location: { protocol: "https:", hostname: "toei-pass-navi.web.app" },
+    gtag: (...args) => calls.push(args)
+  });
+
+  const makeLink = (slug, ctaType) => {
+    const el = createInteractiveFakeElement("a");
+    el.setAttribute("data-guide-slug", slug);
+    el.setAttribute("data-cta-type", ctaType);
+    return el;
+  };
+  const validEl = makeLink("silver-pass", "web_tool");
+  const invalidEl = makeLink("shinjuku", "web_tool");
+  const fakeDoc = {
+    readyState: "complete",
+    querySelectorAll: (sel) => (sel === "[data-guide-slug][data-cta-type]" ? [validEl, invalidEl] : [])
+  };
+
+  assert.strictEqual(client.bindGuideCtaTracking(fakeDoc), 2);
+  assert.strictEqual(client.bindGuideCtaTracking(fakeDoc), 0, "Repeated bind must not duplicate listeners");
+  validEl.dispatchEvent("click");
+  invalidEl.dispatchEvent("click");
+
+  assert.strictEqual(calls.length, 1);
+  assert.strictEqual(calls[0][1], "guide_cta_click");
+  assert.deepStrictEqual(calls[0][2], { guide_slug: "silver-pass", cta_type: "web_tool" });
+
+  // DOMContentLoaded deferred binding
+  const deferredEl = makeLink("top", "guide_link");
+  const docListeners = new Map();
+  const loadingDoc = {
+    readyState: "loading",
+    addEventListener: (type, fn) => {
+      if (!docListeners.has(type)) docListeners.set(type, []);
+      docListeners.get(type).push(fn);
+    },
+    querySelectorAll: () => [deferredEl]
+  };
+  assert.strictEqual(client.bindGuideCtaTracking(loadingDoc), 0);
+  for (const fn of docListeners.get("DOMContentLoaded") || []) fn();
+  deferredEl.dispatchEvent("click");
+  assert.strictEqual(calls.length, 2);
+  assert.deepStrictEqual(calls[1][2], { guide_slug: "top", cta_type: "guide_link" });
+
+  console.log("PASS: analytics.js guide CTA DOM binding tests");
 }
 
 function createInteractiveFakeElement(tagName, id = "") {
@@ -434,9 +509,63 @@ function testHtmlMarkupAndNoApiKey() {
     assert(!html.includes("apiKey"), `${fileName} must NOT embed Firebase apiKey`);
   }
   const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf-8");
-  const analyticsPos = indexHtml.indexOf('./analytics.js?v=20261221');
-  const appPos = indexHtml.indexOf('./app.js?v=20261221');
+  const analyticsPos = indexHtml.indexOf('./analytics.js?v=20261221-step1');
+  const appPos = indexHtml.indexOf('./app.js?v=20261221-step1');
   assert(analyticsPos !== -1 && appPos !== -1 && analyticsPos < appPos, "index.html must load analytics.js before app.js");
+  assert(indexHtml.includes('data-guide-slug="top"') && indexHtml.includes('data-cta-type="guide_link"'), "index.html must include guide CTA");
+  assert(indexHtml.includes('data-cta-type="google_play"') && indexHtml.includes("com.konju.toeipassnavi"), "index.html must include Google Play CTA");
+
+  const guideFiles = [
+    "guides/index.html",
+    "guides/toei-free-pass.html",
+    "guides/silver-pass.html",
+    "guides/toei-bus-barrier-free.html",
+    "guides/tokyo-subway-ticket-en.html"
+  ];
+  for (const relPath of guideFiles) {
+    const html = fs.readFileSync(path.join(rootDir, relPath), "utf-8");
+    assert(html.includes('https://www.googletagmanager.com/gtag/js?id=G-8CSWRM9EYG'), `${relPath} must include GA4`);
+    assert(html.includes('localhost') && html.includes('127.0.0.1') && html.includes('file:'), `${relPath} must include local GA4 guard`);
+    assert(!html.includes("apiKey"), `${relPath} must NOT embed Firebase apiKey`);
+    assert(html.includes('/guides/guides.css?v=20261221-step1'), `${relPath} must load /guides/guides.css`);
+    assert(html.includes('/analytics.js?v=20261221-step1'), `${relPath} must load /analytics.js`);
+    assert(html.includes('<link rel="canonical"'), `${relPath} must include canonical link`);
+    assert(!html.includes('href="./') && !html.includes('href="../'), `${relPath} must use root-relative internal paths`);
+    for (const banned of ["絶対", "必ず最安", "No.1"]) {
+      assert(!html.includes(banned), `${relPath} must not contain banned exaggeration: ${banned}`);
+    }
+    const slugMatches = [...html.matchAll(/data-guide-slug="([^"]+)"/g)];
+    const ctaMatches = [...html.matchAll(/data-cta-type="([^"]+)"/g)];
+    assert(slugMatches.length >= 2 && ctaMatches.length >= 2, `${relPath} must have CTA tracking attributes`);
+    for (const m of slugMatches) {
+      assert(analyticsApi.ALLOWED_GUIDE_SLUGS.has(m[1]), `${relPath} invalid data-guide-slug: ${m[1]}`);
+    }
+    for (const m of ctaMatches) {
+      assert(analyticsApi.ALLOWED_CTA_TYPES.has(m[1]), `${relPath} invalid data-cta-type: ${m[1]}`);
+    }
+  }
+
+  const sitemapXml = fs.readFileSync(path.join(rootDir, "sitemap.xml"), "utf-8");
+  for (const url of [
+    "https://toei-pass-navi.web.app/",
+    "https://toei-pass-navi.web.app/guides/",
+    "https://toei-pass-navi.web.app/guides/toei-free-pass",
+    "https://toei-pass-navi.web.app/guides/silver-pass",
+    "https://toei-pass-navi.web.app/guides/toei-bus-barrier-free",
+    "https://toei-pass-navi.web.app/guides/tokyo-subway-ticket-en",
+    "https://toei-pass-navi.web.app/privacypolicy",
+    "https://toei-pass-navi.web.app/tokushoho"
+  ]) {
+    assert(sitemapXml.includes(`<loc>${url}</loc>`), `sitemap.xml missing ${url}`);
+  }
+  const robotsTxt = fs.readFileSync(path.join(rootDir, "robots.txt"), "utf-8");
+  assert(robotsTxt.includes("Allow: /") && robotsTxt.includes("Sitemap: https://toei-pass-navi.web.app/sitemap.xml"));
+
+  const firebaseJson = JSON.parse(fs.readFileSync(path.join(rootDir, "firebase.json"), "utf-8"));
+  const headerSources = new Set((firebaseJson.hosting.headers || []).map((h) => h.source));
+  for (const expectedSource of ["/guides", "/guides/", "/guides/*.html", "/privacypolicy", "/tokushoho", "/sitemap.xml", "/robots.txt"]) {
+    assert(headerSources.has(expectedSource), `firebase.json missing Cache-Control rule for ${expectedSource}`);
+  }
 
   const ppHtml = fs.readFileSync(path.join(rootDir, "privacypolicy.html"), "utf-8");
   assert(!ppHtml.includes("GitHub Pages"), "privacypolicy.html must not mention unused GitHub Pages");
@@ -444,12 +573,13 @@ function testHtmlMarkupAndNoApiKey() {
   assert(ppHtml.includes("Google Analytics 4"), "privacypolicy.html EN must document GA4");
   assert(ppHtml.includes("gaoptout"), "privacypolicy.html must include GA opt-out link");
 
-  console.log("PASS: HTML GA4 tag & Privacy Policy compliance tests");
+  console.log("PASS: HTML GA4 tag, guides/sitemap/robots & Privacy Policy compliance tests");
 }
 
 (async () => {
   testEnvironmentGuards();
   testWhitelistAndPiiBlocking();
+  testGuideCtaDomBinding();
   await testAppIntegrationAnalytics();
   testHtmlMarkupAndNoApiKey();
 })().catch((err) => {

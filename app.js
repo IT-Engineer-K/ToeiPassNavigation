@@ -51,7 +51,34 @@
   let activeRouteIndex = 0;
   let isDataReady = rootScope.STATIONS.length > 0 && rootScope.EDGES.length > 0;
   let isDataLoading = false;
+  let queryStationsApplied = false;
   let stationByIdMap = new Map();
+
+  function getInitialQueryParams() {
+    const search = rootScope.location && typeof rootScope.location.search === "string" ? rootScope.location.search : "";
+    if (!search || typeof URLSearchParams !== "function") return null;
+    try { return new URLSearchParams(search); } catch (_err) { return null; }
+  }
+
+  function applyInitialToggleQuery(params) {
+    if (!params) return;
+    const applyFlag = (key, el) => {
+      const val = params.get(key);
+      if (el && (val === "0" || val === "1")) el.checked = val === "1";
+    };
+    applyFlag("toei_pass", useToeiFreePassEl);
+    applyFlag("toei_bus", includeToeiBusEl);
+    applyFlag("easy", accessibleTransferEl);
+  }
+
+  function applyInitialStationQuery(params) {
+    if (queryStationsApplied || !params) return;
+    queryStationsApplied = true;
+    const fromId = params.get("from");
+    const toId = params.get("to");
+    if (fromId && getStationById(fromId)) selectedFromId = fromId;
+    if (toId && getStationById(toId)) selectedToId = toId;
+  }
 
   function rebuildStationIndex() {
     const stations = Array.isArray(rootScope.STATIONS) ? rootScope.STATIONS : [];
@@ -848,6 +875,9 @@
     });
   }
 
+  const initialQueryParams = getInitialQueryParams();
+  applyInitialToggleQuery(initialQueryParams);
+
   bindToggleStyle(useToeiFreePassEl, "labelToeiPass");
   bindToggleStyle(accessibleTransferEl, "labelAccessible");
   bindToggleStyle(includeToeiBusEl, "labelToeiBus");
@@ -862,6 +892,7 @@
     rootScope.EDGES = bundle.edges;
     isDataReady = rootScope.STATIONS.length > 0 && rootScope.EDGES.length > 0;
     rebuildStationIndex();
+    applyInitialStationQuery(initialQueryParams);
     return isDataReady;
   }
 
@@ -875,7 +906,7 @@
       if (searchBtn) searchBtn.disabled = true;
       showLoadingState();
     }
-    return fetch("./transit-data.json?v=20261221")
+    return fetch("./transit-data.json?v=20261221-step1")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -907,6 +938,8 @@
   renderPresets();
   if (isDataReady) {
     rebuildStationIndex();
+    applyInitialStationQuery(initialQueryParams);
+    syncInputsFromState();
     runSearch({ recordHistory: false });
     if (window.location.protocol !== "file:") {
       loadTransitData();

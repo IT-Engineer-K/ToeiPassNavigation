@@ -368,9 +368,83 @@ async function runAsyncNationwideUiTest() {
   console.log("✅ app.js 非同期JSON読込・全国9,043駅UI・概算/新幹線注記・遅延投票122路線制限テスト PASS");
 }
 
+async function runQueryParamsInitialStateTest() {
+  const ids = [
+    "fromInput", "toInput", "fromSuggest", "toSuggest",
+    "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
+    "timeInput", "depModeBtn", "arrModeBtn", "nowTimeBtn",
+    "searchBtn", "routeTabsContainer", "resultsContainer",
+    "presetContainer", "clearHistoryBtn",
+    "useToeiFreePass", "accessibleTransfer", "includeToeiBus",
+    "labelToeiPass", "labelAccessible", "labelToeiBus"
+  ];
+  const transitJsonText = fs.readFileSync(path.join(rootDir, "transit-data.json"), "utf-8");
+  const files = ["router.js", "delay-vote.js", "history.js", "analytics.js", "app.js"];
+
+  const bootWithSearch = async (search) => {
+    const elements = new Map(ids.map((id) => [id, createFakeElement("div", id)]));
+    elements.get("timeInput").value = "09:00";
+    const storageMap = new Map();
+    const gtagCalls = [];
+    const sandbox = {
+      console, Map, Set, Uint8Array, Array, Object, Math, Infinity,
+      Number, String, Boolean, Date, JSON, Promise, Error, URLSearchParams,
+      isNaN, setTimeout, clearTimeout,
+      localStorage: {
+        getItem: (k) => (storageMap.has(k) ? storageMap.get(k) : null),
+        setItem: (k, v) => storageMap.set(k, String(v)),
+        removeItem: (k) => storageMap.delete(k)
+      },
+      document: {
+        getElementById: (id) => elements.get(id) || null,
+        createElement: (tag) => createFakeElement(tag),
+        querySelector: () => null
+      },
+      fetch: async (url) => {
+        if (String(url).startsWith("./transit-data.json")) {
+          return { ok: true, status: 200, async json() { return JSON.parse(transitJsonText); } };
+        }
+        return { ok: true, status: 200, async json() { return { lines: {} }; } };
+      },
+      location: { protocol: "https:", hostname: "toei-pass-navi.web.app", search },
+      gtag: (...args) => gtagCalls.push(args)
+    };
+    sandbox.window = sandbox;
+    sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    for (const file of files) {
+      vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
+    }
+    await new Promise((r) => setTimeout(r, 40));
+    return { elements, gtagCalls };
+  };
+
+  // 1) Valid stations + flag overrides
+  const res1 = await bootWithSearch("?from=shinjuku&to=asakusa&toei_bus=0&easy=0&toei_pass=1");
+  assert.strictEqual(res1.elements.get("fromInput").value, "新宿");
+  assert.strictEqual(res1.elements.get("toInput").value, "浅草");
+  assert.strictEqual(res1.elements.get("includeToeiBus").checked, false);
+  assert.strictEqual(res1.elements.get("labelToeiBus").classList.contains("active"), false);
+  assert.strictEqual(res1.elements.get("accessibleTransfer").checked, false);
+  assert.strictEqual(res1.elements.get("labelAccessible").classList.contains("active"), false);
+  assert.strictEqual(res1.elements.get("useToeiFreePass").checked, true);
+  assert.strictEqual(res1.elements.get("labelToeiPass").classList.contains("active"), true);
+  assert(res1.elements.get("resultsContainer").innerHTML.includes("route-card"));
+  assert.strictEqual(res1.gtagCalls.length, 0, "Initial query load must NOT fire GA4 route_search");
+
+  // 2) Unknown station ID safely falls back to default while applying valid toId
+  const res2 = await bootWithSearch("?from=invalid_station_id&to=asakusa");
+  assert.strictEqual(res2.elements.get("fromInput").value, "武蔵小金井");
+  assert.strictEqual(res2.elements.get("toInput").value, "浅草");
+  assert.strictEqual(res2.gtagCalls.length, 0);
+
+  console.log("✅ app.js クエリパラメータ初期値・GA4初期非発火回帰テスト PASS");
+}
+
 (async () => {
   runUiIntegrationTest();
   await runAsyncNationwideUiTest();
+  await runQueryParamsInitialStateTest();
 })().catch((err) => {
   console.error(err);
   process.exit(1);
