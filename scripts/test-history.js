@@ -3,9 +3,16 @@
  */
 
 const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
 const {
   ROUTE_HISTORY_STORAGE_KEY,
-  createRouteHistoryManager
+  SEARCH_STATE_STORAGE_KEY,
+  createRouteHistoryManager,
+  createSearchStateManager,
+  normalizeSearchText,
+  buildStationSearchIndex,
+  filterAndRankStations
 } = require("../history.js");
 
 function createMemoryStorage() {
@@ -107,7 +114,52 @@ function runTests() {
   manager.clearHistory();
   assert.deepStrictEqual(manager.loadHistory(), []);
 
-  console.log("✅ history.js 検索履歴マネージャー単体テスト PASS");
+  // 8) SearchStateManager saves, loads, sanitizes, and preserves valid station pair on partial same-station update
+  const stateManager = createSearchStateManager({ storage });
+  assert.deepStrictEqual(stateManager.loadState(), {});
+  stateManager.saveState({
+    from: "tokyo",
+    fromName: "東京",
+    to: "shinjuku",
+    toName: "新宿",
+    useToeiFreePass: false,
+    accessibleTransfer: false,
+    includeToeiBus: true
+  });
+  assert.deepStrictEqual(stateManager.loadState(), {
+    from: "tokyo",
+    fromName: "東京",
+    to: "shinjuku",
+    toName: "新宿",
+    useToeiFreePass: false,
+    accessibleTransfer: false,
+    includeToeiBus: true
+  });
+  storage.setItem(SEARCH_STATE_STORAGE_KEY, "{broken");
+  assert.deepStrictEqual(stateManager.loadState(), {});
+  stateManager.clearState();
+
+  // 9) Station search ranking + Katakana normalization on full 9,043-station dataset
+  const transit = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "transit-data.json"), "utf-8"));
+  const searchIndex = buildStationSearchIndex(transit.stations);
+  assert.strictEqual(normalizeSearchText("トウキョウ"), "とうきょう");
+  assert.strictEqual(normalizeSearchText("ﾄｳｷｮｳ"), "とうきょう");
+
+  const tokyoMatches = filterAndRankStations(searchIndex, transit.stations, "東京");
+  assert.strictEqual(tokyoMatches[0].id, "tokyo");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "トウキョウ")[0].id, "tokyo");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "ﾄｳｷｮｳ")[0].id, "tokyo");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "Tokyo")[0].id, "tokyo");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "上野")[0].id, "ueno");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "池袋")[0].id, "ikebukuro");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "新宿")[0].id, "shinjuku");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "品川")[0].id, "shinagawa");
+
+  const bigSightIdx = tokyoMatches.findIndex((s) => s.id === "tokyo_big_sight");
+  const shibuyaIdx = tokyoMatches.findIndex((s) => s.id === "shibuya");
+  assert(bigSightIdx > 0 && (shibuyaIdx === -1 || bigSightIdx < shibuyaIdx), "area match must rank after station name match");
+
+  console.log("✅ history.js 検索履歴・状態永続化・駅ランキング単体テスト PASS");
 }
 
 runTests();

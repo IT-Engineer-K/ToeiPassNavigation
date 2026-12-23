@@ -53,6 +53,7 @@
   let isDataLoading = false;
   let queryStationsApplied = false;
   let stationByIdMap = new Map();
+  let stationSearchIndex = [];
 
   function getInitialQueryParams() {
     const search = rootScope.location && typeof rootScope.location.search === "string" ? rootScope.location.search : "";
@@ -71,13 +72,39 @@
     applyFlag("easy", accessibleTransferEl);
   }
 
+  function applySavedInitialState(params) {
+    const saved = searchStateManager ? searchStateManager.loadState() : {};
+    const history = historyManager ? historyManager.loadHistory() : [];
+    if (typeof saved.useToeiFreePass === "boolean" && useToeiFreePassEl) useToeiFreePassEl.checked = saved.useToeiFreePass;
+    if (typeof saved.accessibleTransfer === "boolean" && accessibleTransferEl) accessibleTransferEl.checked = saved.accessibleTransfer;
+    if (typeof saved.includeToeiBus === "boolean" && includeToeiBusEl) includeToeiBusEl.checked = saved.includeToeiBus;
+    if (saved.from && saved.to && saved.from !== saved.to) {
+      selectedFromId = saved.from;
+      selectedToId = saved.to;
+      if (saved.fromName) INITIAL_STATION_LABELS[saved.from] = saved.fromName;
+      if (saved.toName) INITIAL_STATION_LABELS[saved.to] = saved.toName;
+    } else if (history.length > 0 && history[0].from !== history[0].to) {
+      selectedFromId = history[0].from;
+      selectedToId = history[0].to;
+    }
+    applyInitialToggleQuery(params);
+  }
+
   function applyInitialStationQuery(params) {
-    if (queryStationsApplied || !params) return;
+    if (queryStationsApplied) return;
     queryStationsApplied = true;
-    const fromId = params.get("from");
-    const toId = params.get("to");
-    if (fromId && getStationById(fromId)) selectedFromId = fromId;
-    if (toId && getStationById(toId)) selectedToId = toId;
+    if (!getStationById(selectedFromId)) selectedFromId = "musashi_koganei";
+    if (!getStationById(selectedToId)) selectedToId = "roppongi";
+    if (params) {
+      const fromId = params.get("from");
+      const toId = params.get("to");
+      if (fromId && getStationById(fromId)) selectedFromId = fromId;
+      if (toId && getStationById(toId)) selectedToId = toId;
+    }
+    if (selectedFromId === selectedToId) {
+      selectedFromId = "musashi_koganei";
+      selectedToId = selectedFromId === "roppongi" ? "asakusa" : "roppongi";
+    }
   }
 
   function rebuildStationIndex() {
@@ -85,22 +112,41 @@
     const nextMap = new Map();
     for (let i = 0; i < stations.length; i++) {
       const st = stations[i];
-      if (st && st.id) {
-        nextMap.set(st.id, st);
-      }
+      if (st && st.id) nextMap.set(st.id, st);
     }
     stationByIdMap = nextMap;
+    stationSearchIndex = historyApi && typeof historyApi.buildStationSearchIndex === "function"
+      ? historyApi.buildStationSearchIndex(stations)
+      : [];
   }
 
   function getPresetQueries() {
     return Array.isArray(rootScope.PRESET_QUERIES) ? rootScope.PRESET_QUERIES : DEFAULT_PRESET_QUERIES;
   }
 
-  const historyManager = window.RouteHistoryManagerFactory
-    ? window.RouteHistoryManagerFactory.createRouteHistoryManager({
-        isValidStationId: (id) => Boolean(getStationById(id))
-      })
+  const historyApi = window.RouteHistoryManagerFactory || null;
+  const historyManager = historyApi
+    ? historyApi.createRouteHistoryManager({ isValidStationId: (id) => Boolean(getStationById(id)) })
     : null;
+  const searchStateManager = historyApi && typeof historyApi.createSearchStateManager === "function"
+    ? historyApi.createSearchStateManager()
+    : null;
+
+  function persistCurrentSearchState() {
+    if (!searchStateManager) return;
+    const payload = {
+      useToeiFreePass: Boolean(useToeiFreePassEl && useToeiFreePassEl.checked),
+      accessibleTransfer: Boolean(accessibleTransferEl && accessibleTransferEl.checked),
+      includeToeiBus: Boolean(includeToeiBusEl && includeToeiBusEl.checked)
+    };
+    if (selectedFromId && selectedToId && selectedFromId !== selectedToId) {
+      payload.from = selectedFromId;
+      payload.fromName = getStationName(selectedFromId);
+      payload.to = selectedToId;
+      payload.toName = getStationName(selectedToId);
+    }
+    searchStateManager.saveState(payload);
+  }
 
   const SVG_ICONS = {
     history: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>',
@@ -170,13 +216,11 @@
 
   function filterStations(query) {
     const stations = Array.isArray(rootScope.STATIONS) ? rootScope.STATIONS : [];
+    if (historyApi && typeof historyApi.filterAndRankStations === "function") {
+      return historyApi.filterAndRankStations(stationSearchIndex, stations, query);
+    }
     const q = (query || "").trim().toLowerCase();
-    if (!q) return stations;
-    return stations.filter((st) =>
-      st.name.toLowerCase().includes(q) ||
-      (st.kana && st.kana.toLowerCase().includes(q)) ||
-      (st.area && st.area.toLowerCase().includes(q))
-    );
+    return q ? stations.filter((st) => st.name.toLowerCase().includes(q)) : stations;
   }
 
   function resolveTypedStation(inputEl, currentId) {
@@ -225,7 +269,8 @@
       suggestEl.classList.remove("open");
       focusedIdx = -1;
       onSelectCallback(st.id);
-      runSearch({ recordHistory: true, triggerType: "manual" });
+      persistCurrentSearchState();
+      runSearch({ recordHistory: false, triggerType: "manual" });
     }
 
     function renderList(query) {
@@ -396,6 +441,7 @@
     };
     checkbox.addEventListener("change", () => {
       sync();
+      persistCurrentSearchState();
       runSearch({ recordHistory: false, triggerType: "option" });
     });
     sync();
@@ -493,6 +539,7 @@
     }
 
     if (recordHistory && historyManager && currentRoutes.length > 0) {
+      persistCurrentSearchState();
       historyManager.recordSearch(selectedFromId, selectedToId);
       renderPresets();
     }
@@ -537,27 +584,17 @@
       if (flags.isShinkansen) hasShinkansen = true;
     }
     const notices = [];
-    if (hasApproxFare) {
-      notices.push("「概算運賃」表示の区間は、標準距離制や未対応の加算・特例等に基づく目安運賃です。実際の運賃とは異なる場合があります。");
-    }
-    if (hasShinkansen) {
-      notices.push("新幹線区間の表示金額は乗車券（運賃）のみです。特急料金（指定席・自由席等）は別途必要です。");
-    }
+    if (hasApproxFare) notices.push("「概算運賃」表示の区間は、標準距離制や未対応の加算・特例等に基づく目安運賃です。実際の運賃とは異なる場合があります。");
+    if (hasShinkansen) notices.push("新幹線区間の表示金額は乗車券（運賃）のみです。特急料金（指定席・自由席等）は別途必要です。");
     let headlineNote = "";
-    if (hasApproxFare && hasShinkansen) {
-      headlineNote = "概算運賃含む・新幹線特急料金別";
-    } else if (hasApproxFare) {
-      headlineNote = "概算運賃を含む目安です";
-    } else if (hasShinkansen) {
-      headlineNote = "乗車券のみ（新幹線特急料金別）";
-    }
+    if (hasApproxFare && hasShinkansen) headlineNote = "概算運賃含む・新幹線特急料金別";
+    else if (hasApproxFare) headlineNote = "概算運賃を含む目安です";
+    else if (hasShinkansen) headlineNote = "乗車券のみ（新幹線特急料金別）";
     return { hasApproxFare, hasShinkansen, headlineNote, notices };
   }
 
   function refreshDelayStatusAsync() {
-    if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) {
-      return;
-    }
+    if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) return;
     DelayVoteManager.fetchDelayStatus()
       .then((res) => {
         if (res && res.configured && !res.fromCache && currentRoutes.length > 0) {
@@ -568,15 +605,9 @@
   }
 
   function renderDelaySegmentHtml(seg) {
-    if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) {
-      return "";
-    }
-    if (!seg.lineId || seg.lineId === "TRANSFER_WALK_LINE") {
-      return "";
-    }
-    if (typeof DelayVoteManager.isLineSupported === "function" && !DelayVoteManager.isLineSupported(seg.lineId)) {
-      return "";
-    }
+    if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) return "";
+    if (!seg.lineId || seg.lineId === "TRANSFER_WALK_LINE") return "";
+    if (typeof DelayVoteManager.isLineSupported === "function" && !DelayVoteManager.isLineSupported(seg.lineId)) return "";
     const delayInfo = DelayVoteManager.getDelayInfo(seg.lineId);
     const remainingMin = DelayVoteManager.getCooldownRemainingMinutes(seg.lineId);
     const alertHtml = delayInfo
@@ -826,6 +857,7 @@
   homeQuickBtn.addEventListener("click", () => {
     selectedFromId = "musashi_koganei";
     syncInputsFromState();
+    persistCurrentSearchState();
     runSearch({ recordHistory: true, triggerType: "quick" });
   });
 
@@ -838,6 +870,7 @@
     selectedFromId = selectedToId;
     selectedToId = temp;
     syncInputsFromState();
+    persistCurrentSearchState();
     runSearch({ recordHistory: true, triggerType: "quick" });
   });
 
@@ -877,7 +910,7 @@
   }
 
   const initialQueryParams = getInitialQueryParams();
-  applyInitialToggleQuery(initialQueryParams);
+  applySavedInitialState(initialQueryParams);
 
   bindToggleStyle(useToeiFreePassEl, "labelToeiPass");
   bindToggleStyle(accessibleTransferEl, "labelAccessible");

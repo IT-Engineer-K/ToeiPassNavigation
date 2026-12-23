@@ -2,6 +2,7 @@
   "use strict";
 
   const ROUTE_HISTORY_STORAGE_KEY = "toei_route_history_v1";
+  const SEARCH_STATE_STORAGE_KEY = "toei_search_state_v1";
   const MAX_ROUTE_HISTORY_ITEMS = 8;
 
   function getDefaultStorage() {
@@ -145,10 +146,169 @@
     };
   }
 
+  function normalizeSearchText(text) {
+    if (text === null || text === undefined) return "";
+    const raw = String(text);
+    const nfkc = typeof raw.normalize === "function" ? raw.normalize("NFKC") : raw;
+    return nfkc
+      .replace(/[\u30A1-\u30F6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+      .trim()
+      .toLowerCase();
+  }
+
+  function stripStationParen(text) {
+    return String(text || "").replace(/[（(].*?[)）]/g, "").trim();
+  }
+
+  function buildStationSearchIndex(stations) {
+    const list = Array.isArray(stations) ? stations : [];
+    const index = new Array(list.length);
+    for (let i = 0; i < list.length; i++) {
+      const st = list[i] || {};
+      const nameStr = String(st.name || "");
+      const normName = normalizeSearchText(nameStr);
+      const baseName = normalizeSearchText(stripStationParen(nameStr));
+      const namesVals = st.names && typeof st.names === "object" ? Object.values(st.names) : [];
+      const normNames = [];
+      const baseNames = [];
+      for (let j = 0; j < namesVals.length; j++) {
+        const nn = normalizeSearchText(namesVals[j]);
+        if (nn) normNames.push(nn);
+        const bn = normalizeSearchText(stripStationParen(namesVals[j]));
+        if (bn) baseNames.push(bn);
+      }
+      const normKana = normalizeSearchText(st.kana || "");
+      const kanaTokens = normKana ? normKana.split(/\s+/).filter(Boolean) : [];
+      const normArea = normalizeSearchText(st.area || "");
+      const areasVals = st.areas && typeof st.areas === "object" ? Object.values(st.areas) : [];
+      const normAreas = [];
+      for (let j = 0; j < areasVals.length; j++) {
+        const na = normalizeSearchText(areasVals[j]);
+        if (na) normAreas.push(na);
+      }
+      index[i] = {
+        st,
+        idx: i,
+        len: nameStr.length,
+        normName,
+        baseName,
+        normNames,
+        baseNames,
+        kanaTokens,
+        normKana,
+        normArea,
+        normAreas
+      };
+    }
+    return index;
+  }
+
+  function scoreIndexedStation(entry, q) {
+    if (entry.normName === q) return 0;
+    if (entry.baseName === q) return 1;
+    if (entry.normNames.includes(q) || entry.baseNames.includes(q)) return 2;
+    if (entry.kanaTokens.length > 0 && entry.kanaTokens[0] === q) return 3;
+    if (entry.kanaTokens.includes(q)) return 4;
+    if (entry.normName.startsWith(q)) return 5;
+    if (entry.normNames.some((v) => v.startsWith(q))) return 6;
+    if (entry.kanaTokens.length > 0 && entry.kanaTokens[0].startsWith(q)) return 7;
+    if (entry.kanaTokens.some((t) => t.startsWith(q))) return 8;
+    if (entry.normName.includes(q)) return 9;
+    if (entry.normNames.some((v) => v.includes(q))) return 10;
+    if (entry.normKana.includes(q)) return 11;
+    if (entry.normArea.includes(q) || entry.normAreas.some((v) => v.includes(q))) return 12;
+    return -1;
+  }
+
+  function filterAndRankStations(stationIndex, stations, query) {
+    const list = Array.isArray(stations) ? stations : [];
+    const q = normalizeSearchText(query);
+    if (!q) return list;
+    const index = Array.isArray(stationIndex) && stationIndex.length === list.length
+      ? stationIndex
+      : buildStationSearchIndex(list);
+    const hits = [];
+    for (let i = 0; i < index.length; i++) {
+      const entry = index[i];
+      const score = scoreIndexedStation(entry, q);
+      if (score >= 0) {
+        hits.push({ entry, score });
+      }
+    }
+    hits.sort((a, b) => a.score - b.score || a.entry.len - b.entry.len || a.entry.idx - b.entry.idx);
+    return hits.map((h) => h.entry.st);
+  }
+
+  function createSearchStateManager(options = {}) {
+    const storage = options.storage !== undefined ? options.storage : getDefaultStorage();
+
+    function sanitizeState(raw) {
+      if (!raw || typeof raw !== "object") return {};
+      const next = {};
+      if (typeof raw.from === "string" && raw.from.trim()) {
+        next.from = raw.from.trim();
+      }
+      if (typeof raw.fromName === "string" && raw.fromName.trim()) {
+        next.fromName = raw.fromName.trim();
+      }
+      if (typeof raw.to === "string" && raw.to.trim()) {
+        next.to = raw.to.trim();
+      }
+      if (typeof raw.toName === "string" && raw.toName.trim()) {
+        next.toName = raw.toName.trim();
+      }
+      if (typeof raw.useToeiFreePass === "boolean") {
+        next.useToeiFreePass = raw.useToeiFreePass;
+      }
+      if (typeof raw.accessibleTransfer === "boolean") {
+        next.accessibleTransfer = raw.accessibleTransfer;
+      }
+      if (typeof raw.includeToeiBus === "boolean") {
+        next.includeToeiBus = raw.includeToeiBus;
+      }
+      return next;
+    }
+
+    function loadState() {
+      const raw = safeReadJson(storage, SEARCH_STATE_STORAGE_KEY);
+      return sanitizeState(raw);
+    }
+
+    function saveState(nextState) {
+      const current = loadState();
+      const incoming = sanitizeState(nextState);
+      const merged = { ...current, ...incoming };
+      if (merged.from && merged.to && merged.from === merged.to) {
+        merged.from = current.from;
+        merged.fromName = current.fromName;
+        merged.to = current.to;
+        merged.toName = current.toName;
+      }
+      safeWriteJson(storage, SEARCH_STATE_STORAGE_KEY, merged);
+      return merged;
+    }
+
+    function clearState() {
+      safeRemoveKey(storage, SEARCH_STATE_STORAGE_KEY);
+      return {};
+    }
+
+    return {
+      loadState,
+      saveState,
+      clearState
+    };
+  }
+
   const exported = {
     ROUTE_HISTORY_STORAGE_KEY,
+    SEARCH_STATE_STORAGE_KEY,
     MAX_ROUTE_HISTORY_ITEMS,
-    createRouteHistoryManager
+    createRouteHistoryManager,
+    createSearchStateManager,
+    normalizeSearchText,
+    buildStationSearchIndex,
+    filterAndRankStations
   };
 
   if (typeof module !== "undefined" && module.exports) {

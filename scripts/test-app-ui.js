@@ -381,10 +381,10 @@ async function runQueryParamsInitialStateTest() {
   const transitJsonText = fs.readFileSync(path.join(rootDir, "transit-data.json"), "utf-8");
   const files = ["router.js", "delay-vote.js", "history.js", "analytics.js", "app.js"];
 
-  const bootWithSearch = async (search) => {
+  const bootWithSearch = async (search, initialStorageEntries = null) => {
     const elements = new Map(ids.map((id) => [id, createFakeElement("div", id)]));
-    elements.get("timeInput").value = "09:00";
-    const storageMap = new Map();
+    elements.get("timeInput").value = "01:23";
+    const storageMap = new Map(initialStorageEntries || []);
     const gtagCalls = [];
     const sandbox = {
       console, Map, Set, Uint8Array, Array, Object, Math, Infinity,
@@ -416,7 +416,7 @@ async function runQueryParamsInitialStateTest() {
       vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
     }
     await new Promise((r) => setTimeout(r, 40));
-    return { elements, gtagCalls };
+    return { elements, gtagCalls, storageMap };
   };
 
   // 1) Valid stations + flag overrides
@@ -438,7 +438,52 @@ async function runQueryParamsInitialStateTest() {
   assert.strictEqual(res2.elements.get("toInput").value, "浅草");
   assert.strictEqual(res2.gtagCalls.length, 0);
 
-  console.log("✅ app.js クエリパラメータ初期値・GA4初期非発火回帰テスト PASS");
+  // 3) Selecting stations via autocomplete (東京 / トウキョウ) picks Tokyo within top-60 and does NOT pollute history before Search click
+  const res3 = await bootWithSearch("");
+  const fromEl = res3.elements.get("fromInput");
+  const toEl = res3.elements.get("toInput");
+  const fromSuggest = res3.elements.get("fromSuggest");
+  const presetsEl = res3.elements.get("presetContainer");
+  fromEl.value = "東京";
+  fromEl.dispatchEvent("input");
+  assert(fromSuggest.innerHTML.includes('data-id="tokyo"'), "東京 must appear in top 60 suggestions");
+  fromEl.dispatchEvent("keydown", { key: "Enter" });
+  assert.strictEqual(fromEl.value, "東京");
+  assert(presetsEl.children.every((c) => !c.classList.contains("is-history")), "Selecting from-station alone must not pollute history");
+
+  toEl.value = "トウキョウ";
+  toEl.dispatchEvent("input");
+  assert(res3.elements.get("toSuggest").innerHTML.includes('data-id="tokyo"'), "トウキョウ must match Tokyo");
+  toEl.value = "渋谷";
+  toEl.dispatchEvent("input");
+  toEl.dispatchEvent("keydown", { key: "Enter" });
+  assert(presetsEl.children.every((c) => !c.classList.contains("is-history")), "Selecting to-station must not pollute history until explicit search");
+
+  res3.elements.get("useToeiFreePass").checked = false;
+  res3.elements.get("useToeiFreePass").dispatchEvent("change");
+  res3.elements.get("accessibleTransfer").checked = false;
+  res3.elements.get("accessibleTransfer").dispatchEvent("change");
+  res3.elements.get("searchBtn").dispatchEvent("click");
+  assert.strictEqual(presetsEl.children[0].classList.contains("is-history"), true);
+  assert(presetsEl.children[0].textContent.includes("東京 → 渋谷"));
+
+  // 4) Reload restores saved stations & toggles while keeping current time, and URL query still takes precedence
+  const res4 = await bootWithSearch("", Array.from(res3.storageMap.entries()));
+  assert.strictEqual(res4.elements.get("fromInput").value, "東京");
+  assert.strictEqual(res4.elements.get("toInput").value, "渋谷");
+  assert.strictEqual(res4.elements.get("useToeiFreePass").checked, false);
+  assert.strictEqual(res4.elements.get("accessibleTransfer").checked, false);
+  assert.strictEqual(res4.elements.get("includeToeiBus").checked, true);
+  const now = new Date();
+  const expectedNow = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  assert.strictEqual(res4.elements.get("timeInput").value, expectedNow, "Reload must initialize time to current time");
+
+  const res5 = await bootWithSearch("?from=ueno&to=asakusa&toei_pass=1", Array.from(res3.storageMap.entries()));
+  assert.strictEqual(res5.elements.get("fromInput").value, "上野");
+  assert.strictEqual(res5.elements.get("toInput").value, "浅草");
+  assert.strictEqual(res5.elements.get("useToeiFreePass").checked, true);
+
+  console.log("✅ app.js クエリパラメータ初期値・前回状態復元・駅ランキング・履歴非汚染・GA4非発火テスト PASS");
 }
 
 (async () => {

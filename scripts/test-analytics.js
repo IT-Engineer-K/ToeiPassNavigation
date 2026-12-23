@@ -510,7 +510,7 @@ function testHtmlMarkupAndNoApiKey() {
   }
   const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf-8");
   const analyticsPos = indexHtml.indexOf('./analytics.js?v=20261221-step1');
-  const appPos = indexHtml.indexOf('./app.js?v=20261221-step1');
+  const appPos = indexHtml.indexOf('./app.js?v=20261224');
   assert(analyticsPos !== -1 && appPos !== -1 && analyticsPos < appPos, "index.html must load analytics.js before app.js");
   assert(indexHtml.includes('data-guide-slug="top"') && indexHtml.includes('data-cta-type="guide_link"'), "index.html must include guide CTA");
   assert(indexHtml.includes('data-cta-type="google_play"') && indexHtml.includes("com.konju.toeipassnavi"), "index.html must include Google Play CTA");
