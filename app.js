@@ -30,12 +30,12 @@
   if (!Array.isArray(rootScope.EDGES)) rootScope.EDGES = [];
 
   const DEFAULT_PRESET_QUERIES = [
-    { from: "musashi_koganei", to: "roppongi", label: "武蔵小金井 → 六本木" },
-    { from: "musashi_koganei", to: "higashi_ginza", label: "武蔵小金井 → 東銀座" },
-    { from: "musashi_koganei", to: "asakusa", label: "武蔵小金井 → 浅草" },
-    { from: "musashi_koganei", to: "otemachi", label: "武蔵小金井 → 大手町" },
-    { from: "musashi_koganei", to: "daiba", label: "武蔵小金井 → お台場" },
-    { from: "musashi_koganei", to: "haneda_airport", label: "武蔵小金井 → 羽田空港" }
+    { from: "musashi_koganei", to: "roppongi", via: [], label: "武蔵小金井 → 六本木" },
+    { from: "musashi_koganei", to: "higashi_ginza", via: [], label: "武蔵小金井 → 東銀座" },
+    { from: "musashi_koganei", to: "asakusa", via: [], label: "武蔵小金井 → 浅草" },
+    { from: "musashi_koganei", to: "otemachi", via: [], label: "武蔵小金井 → 大手町" },
+    { from: "musashi_koganei", to: "daiba", via: [], label: "武蔵小金井 → お台場" },
+    { from: "musashi_koganei", to: "haneda_airport", via: [], label: "武蔵小金井 → 羽田空港" }
   ];
 
   const INITIAL_STATION_LABELS = {
@@ -45,6 +45,7 @@
 
   let selectedFromId = "musashi_koganei";
   let selectedToId = "roppongi";
+  let selectedViaIds = [];
   let timeMode = "departure";
   let currentRoutes = [];
   let currentOptions = null;
@@ -83,9 +84,15 @@
       selectedToId = saved.to;
       if (saved.fromName) INITIAL_STATION_LABELS[saved.from] = saved.fromName;
       if (saved.toName) INITIAL_STATION_LABELS[saved.to] = saved.toName;
+      if (Array.isArray(saved.via)) {
+        selectedViaIds = saved.via.slice(0, 3);
+      }
     } else if (history.length > 0 && history[0].from !== history[0].to) {
       selectedFromId = history[0].from;
       selectedToId = history[0].to;
+      if (Array.isArray(history[0].via)) {
+        selectedViaIds = history[0].via.slice(0, 3);
+      }
     }
     applyInitialToggleQuery(params);
   }
@@ -95,16 +102,29 @@
     queryStationsApplied = true;
     if (!getStationById(selectedFromId)) selectedFromId = "musashi_koganei";
     if (!getStationById(selectedToId)) selectedToId = "roppongi";
+    selectedViaIds = selectedViaIds.filter((id) => Boolean(getStationById(id)) && id !== selectedFromId && id !== selectedToId);
     if (params) {
       const fromId = params.get("from");
       const toId = params.get("to");
+      const viaParam = params.get("via");
       if (fromId && getStationById(fromId)) selectedFromId = fromId;
       if (toId && getStationById(toId)) selectedToId = toId;
+      if ((fromId || toId) && viaParam === null) {
+        selectedViaIds = [];
+      }
+      if (typeof viaParam === "string" && viaParam.trim()) {
+        selectedViaIds = viaParam
+          .split(",")
+          .map((s) => s.trim())
+          .filter((id) => id && id !== selectedFromId && id !== selectedToId && Boolean(getStationById(id)))
+          .slice(0, 3);
+      }
     }
     if (selectedFromId === selectedToId) {
       selectedFromId = "musashi_koganei";
       selectedToId = selectedFromId === "roppongi" ? "asakusa" : "roppongi";
     }
+    selectedViaIds = selectedViaIds.filter((id) => id !== selectedFromId && id !== selectedToId);
   }
 
   function rebuildStationIndex() {
@@ -124,9 +144,12 @@
     return Array.isArray(rootScope.PRESET_QUERIES) ? rootScope.PRESET_QUERIES : DEFAULT_PRESET_QUERIES;
   }
 
-  const historyApi = window.RouteHistoryManagerFactory || null;
+  const historyApi = rootScope.RouteHistoryManagerFactory || null;
   const historyManager = historyApi
     ? historyApi.createRouteHistoryManager({ isValidStationId: (id) => Boolean(getStationById(id)) })
+    : null;
+  const favoriteViaManager = historyApi && typeof historyApi.createFavoriteViaManager === "function"
+    ? historyApi.createFavoriteViaManager({ isValidStationId: (id) => Boolean(getStationById(id)) })
     : null;
   const searchStateManager = historyApi && typeof historyApi.createSearchStateManager === "function"
     ? historyApi.createSearchStateManager()
@@ -134,7 +157,10 @@
 
   function persistCurrentSearchState() {
     if (!searchStateManager) return;
+    const currentVias = viaUi ? viaUi.getViaIds() : selectedViaIds;
+    selectedViaIds = currentVias.slice();
     const payload = {
+      via: currentVias,
       useToeiFreePass: Boolean(useToeiFreePassEl && useToeiFreePassEl.checked),
       accessibleTransfer: Boolean(accessibleTransferEl && accessibleTransferEl.checked),
       includeToeiBus: Boolean(includeToeiBusEl && includeToeiBusEl.checked)
@@ -223,174 +249,32 @@
     return q ? stations.filter((st) => st.name.toLowerCase().includes(q)) : stations;
   }
 
+  const viaUiApi = rootScope.ViaUiManagerFactory || null;
+  const viaUi = viaUiApi
+    ? viaUiApi.createViaUiController({
+        document: rootScope.document,
+        window: rootScope,
+        isDataReady: () => isDataReady,
+        filterStations,
+        getStationById,
+        getStationName,
+        getSelectedFromId: () => selectedFromId,
+        getSelectedToId: () => selectedToId,
+        favoriteViaManager,
+        onStateChanged: () => persistCurrentSearchState()
+      })
+    : null;
+
   function resolveTypedStation(inputEl, currentId) {
+    if (viaUi) return viaUi.resolveTypedStation(inputEl, currentId);
     const typed = inputEl.value.trim();
-    if (!typed) {
-      return { ok: false, empty: true, typed: "" };
-    }
+    if (!typed) return { ok: false, empty: true, typed: "" };
     const exactExisting = getStationById(currentId);
-    if (exactExisting && exactExisting.name === typed) {
-      return { ok: true, id: exactExisting.id };
-    }
+    if (exactExisting && exactExisting.name === typed) return { ok: true, id: exactExisting.id };
     const matches = filterStations(typed);
-    if (matches.length === 0) {
-      return { ok: false, typed };
-    }
+    if (matches.length === 0) return { ok: false, typed };
     const picked = matches.find((s) => s.name === typed) || matches[0];
     return { ok: true, id: picked.id };
-  }
-
-  function setupAutocomplete(inputEl, suggestEl, clearBtn, getSelectedId, onSelectCallback) {
-    let focusedIdx = -1;
-    let currentMatches = [];
-    let blurTimerId = null;
-
-    function cancelPendingBlur() {
-      if (blurTimerId !== null) {
-        clearTimeout(blurTimerId);
-        blurTimerId = null;
-      }
-    }
-
-    function updateFocusHighlight() {
-      const items = suggestEl.querySelectorAll(".suggest-item[data-id]");
-      items.forEach((el, idx) => {
-        el.classList.toggle("focused", idx === focusedIdx);
-        if (idx === focusedIdx) {
-          el.scrollIntoView({ block: "nearest" });
-        }
-      });
-    }
-
-    function selectStation(st) {
-      if (!st) return;
-      cancelPendingBlur();
-      inputEl.value = st.name;
-      suggestEl.classList.remove("open");
-      focusedIdx = -1;
-      onSelectCallback(st.id);
-      persistCurrentSearchState();
-      runSearch({ recordHistory: false, triggerType: "manual" });
-    }
-
-    function renderList(query) {
-      if (!isDataReady) {
-        currentMatches = [];
-        focusedIdx = -1;
-        suggestEl.innerHTML = `<div class="suggest-item" style="color:var(--muted); cursor:default;">路線データを読み込み中です...</div>`;
-        suggestEl.classList.add("open");
-        return;
-      }
-      currentMatches = filterStations(query);
-      focusedIdx = -1;
-      if (currentMatches.length === 0) {
-        suggestEl.innerHTML = `<div class="suggest-item" style="color:var(--muted); cursor:default;">該当する駅が見つかりません</div>`;
-        suggestEl.classList.add("open");
-        return;
-      }
-      const displayMatches = currentMatches.slice(0, 60);
-      suggestEl.innerHTML =
-        displayMatches
-          .map(
-            (st) => `
-          <div class="suggest-item" role="option" data-id="${escapeHtml(st.id)}">
-            <span>${escapeHtml(st.name)}</span>
-            <span class="suggest-area">${escapeHtml(st.area || "")}</span>
-          </div>
-        `
-          )
-          .join("") +
-        (currentMatches.length > 60
-          ? `<div class="suggest-item" style="color:var(--muted); cursor:default; font-size:0.76rem;">全${currentMatches.length}件中 上位60件を表示中（駅名入力で絞り込み）</div>`
-          : "");
-      suggestEl.classList.add("open");
-
-      suggestEl.querySelectorAll(".suggest-item[data-id]").forEach((item) => {
-        item.addEventListener("mousedown", (e) => {
-          // フォーカス移動による blur 先行を防ぐ
-          e.preventDefault();
-        });
-        item.addEventListener("click", () => {
-          const id = item.getAttribute("data-id");
-          const st = getStationById(id);
-          selectStation(st);
-        });
-      });
-    }
-
-    inputEl.addEventListener("focus", () => {
-      cancelPendingBlur();
-      renderList(inputEl.value);
-    });
-
-    inputEl.addEventListener("input", () => {
-      renderList(inputEl.value);
-      const exact = currentMatches.find((st) => st.name === inputEl.value.trim());
-      if (exact) {
-        onSelectCallback(exact.id);
-      }
-    });
-
-    inputEl.addEventListener("keydown", (e) => {
-      const visibleCount = Math.min(currentMatches.length, 60);
-      if (e.key === "ArrowDown") {
-        if (!suggestEl.classList.contains("open")) renderList(inputEl.value);
-        const count = Math.min(currentMatches.length, 60);
-        if (count > 0) {
-          e.preventDefault();
-          focusedIdx = (focusedIdx + 1) % count;
-          updateFocusHighlight();
-        }
-      } else if (e.key === "ArrowUp") {
-        if (visibleCount > 0) {
-          e.preventDefault();
-          focusedIdx = focusedIdx <= 0 ? visibleCount - 1 : focusedIdx - 1;
-          updateFocusHighlight();
-        }
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        const target = focusedIdx >= 0 ? currentMatches[focusedIdx] : currentMatches[0];
-        if (target) {
-          selectStation(target);
-        }
-      } else if (e.key === "Escape") {
-        suggestEl.classList.remove("open");
-        focusedIdx = -1;
-      }
-    });
-
-    inputEl.addEventListener("blur", () => {
-      cancelPendingBlur();
-      const valueAtBlur = inputEl.value;
-      blurTimerId = setTimeout(() => {
-        blurTimerId = null;
-        suggestEl.classList.remove("open");
-        focusedIdx = -1;
-        if (!isDataReady) return;
-        if (inputEl.value !== valueAtBlur) return;
-        const typed = inputEl.value.trim();
-        if (!typed) {
-          return;
-        }
-        const matches = filterStations(typed);
-        if (matches.length > 0) {
-          const exact = matches.find((s) => s.name === typed) || matches[0];
-          inputEl.value = exact.name;
-          onSelectCallback(exact.id);
-        }
-      }, 160);
-    });
-
-    clearBtn.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-    });
-
-    clearBtn.addEventListener("click", () => {
-      cancelPendingBlur();
-      inputEl.value = "";
-      inputEl.focus();
-      renderList("");
-    });
   }
 
   function syncInputsFromState() {
@@ -403,7 +287,7 @@
     const presets = getPresetQueries();
     const items = isDataReady && historyManager
       ? historyManager.buildQuickQueries(presets, getStationName)
-      : presets.map((p) => ({ ...p, isHistory: false }));
+      : presets.map((p) => ({ ...p, via: Array.isArray(p.via) ? p.via : [], isHistory: false }));
 
     const hasHistory = items.some((item) => item.isHistory);
     if (clearHistoryBtn) {
@@ -426,8 +310,18 @@
       btn.addEventListener("click", () => {
         selectedFromId = p.from;
         selectedToId = p.to;
+        const chipVias = Array.isArray(p.via) ? p.via.slice(0, 3) : [];
+        selectedViaIds = chipVias;
+        if (viaUi) {
+          viaUi.setViaIds(chipVias);
+          viaUi.clearValidationMessage();
+        }
         syncInputsFromState();
-        runSearch({ recordHistory: true, triggerType: p.isHistory ? "history" : "preset" });
+        runSearch({
+          recordHistory: true,
+          triggerType: p.isHistory ? "history" : "preset",
+          viaIds: chipVias
+        });
       });
       presetContainer.appendChild(btn);
     }
@@ -436,18 +330,22 @@
   function bindToggleStyle(checkbox, labelId) {
     const label = document.getElementById(labelId);
     const sync = () => {
+      if (!label) return;
       if (checkbox.checked) label.classList.add("active");
       else label.classList.remove("active");
     };
     checkbox.addEventListener("change", () => {
       sync();
       persistCurrentSearchState();
-      runSearch({ recordHistory: false, triggerType: "option" });
     });
     sync();
   }
 
   function showValidationMessage(message) {
+    if (viaUi) {
+      viaUi.showValidationMessage(message);
+      return;
+    }
     routeTabsContainer.textContent = "";
     resultsContainer.textContent = "";
     const card = document.createElement("div");
@@ -460,28 +358,14 @@
   }
 
   function showLoadingState() {
-    routeTabsContainer.textContent = "";
-    resultsContainer.innerHTML = `
-      <div class="route-card loading-card" role="status" aria-live="polite">
-        <div class="loading-spinner" aria-hidden="true"></div>
-        <div class="loading-title">全国路線データを読み込み中...</div>
-        <div class="loading-sub">初回のみデータの取得に数秒かかる場合があります</div>
-      </div>
-    `;
+    if (viaUi) {
+      viaUi.setDataLoadStatus({ loading: true });
+    }
   }
 
   function showLoadErrorState() {
-    routeTabsContainer.textContent = "";
-    resultsContainer.innerHTML = `
-      <div class="route-card loading-card" role="alert">
-        <div class="loading-title">路線データの読み込みに失敗しました</div>
-        <div class="loading-sub">通信環境をご確認の上、再読み込みしてください</div>
-        <button type="button" id="retryLoadBtn" class="retry-load-btn">再読み込み</button>
-      </div>
-    `;
-    const retryBtn = document.getElementById("retryLoadBtn");
-    if (retryBtn) {
-      retryBtn.addEventListener("click", () => loadTransitData());
+    if (viaUi) {
+      viaUi.setDataLoadStatus({ error: true, onRetry: () => loadTransitData() });
     }
   }
 
@@ -523,12 +407,30 @@
       return;
     }
 
+    let activeViaIds = Array.isArray(opts.viaIds) ? opts.viaIds.slice(0, 3) : selectedViaIds.slice();
+    if (viaUi && !Array.isArray(opts.viaIds)) {
+      const viaRes = viaUi.resolveViaSlots();
+      if (!viaRes.ok) {
+        showValidationMessage(viaRes.message);
+        return;
+      }
+      activeViaIds = viaRes.ids;
+    }
+    selectedViaIds = activeViaIds.slice();
+    if (viaUi) viaUi.clearValidationMessage();
+
     currentOptions = buildSearchOptions();
-    currentRoutes = searchRoutes(selectedFromId, selectedToId, currentOptions);
+    if (activeViaIds.length > 0 && typeof rootScope.searchRoutesThrough === "function") {
+      currentRoutes = rootScope.searchRoutesThrough(selectedFromId, selectedToId, activeViaIds, currentOptions);
+    } else if (typeof rootScope.searchRoutes === "function") {
+      currentRoutes = rootScope.searchRoutes(selectedFromId, selectedToId, currentOptions);
+    } else {
+      currentRoutes = [];
+    }
     activeRouteIndex = 0;
 
-    if (opts.triggerType && window.ToeiAnalytics && typeof window.ToeiAnalytics.trackSearch === "function") {
-      window.ToeiAnalytics.trackSearch({
+    if (opts.triggerType && rootScope.ToeiAnalytics && typeof rootScope.ToeiAnalytics.trackSearch === "function") {
+      rootScope.ToeiAnalytics.trackSearch({
         trigger_type: opts.triggerType,
         use_toei_pass: currentOptions.useToeiFreePass,
         accessible_transfer: currentOptions.accessibleTransfer,
@@ -540,24 +442,37 @@
 
     if (recordHistory && historyManager && currentRoutes.length > 0) {
       persistCurrentSearchState();
-      historyManager.recordSearch(selectedFromId, selectedToId);
+      historyManager.recordSearch(selectedFromId, selectedToId, activeViaIds);
       renderPresets();
     }
 
     renderRouteTabs();
     renderActiveRoute(currentOptions);
+    if (viaUi) {
+      viaUi.showResultsView({
+        fromId: selectedFromId,
+        toId: selectedToId,
+        viaIds: activeViaIds,
+        timeValue: timeInput ? timeInput.value : "",
+        timeMode: currentOptions.timeMode,
+        useToeiFreePass: currentOptions.useToeiFreePass,
+        accessibleTransfer: currentOptions.accessibleTransfer,
+        includeToeiBus: currentOptions.includeToeiBus
+      });
+    }
     if (hasSupportedDelayLine(currentRoutes)) {
       refreshDelayStatusAsync();
     }
   }
 
   function hasSupportedDelayLine(routes) {
-    if (!window.DelayVoteManager || typeof DelayVoteManager.isLineSupported !== "function") {
+    const dvm = rootScope.DelayVoteManager;
+    if (!dvm || typeof dvm.isLineSupported !== "function") {
       return true;
     }
     for (const route of routes || []) {
       for (const seg of route.segments || []) {
-        if (DelayVoteManager.isLineSupported(seg.lineId)) {
+        if (dvm.isLineSupported(seg.lineId)) {
           return true;
         }
       }
@@ -594,8 +509,9 @@
   }
 
   function refreshDelayStatusAsync() {
-    if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) return;
-    DelayVoteManager.fetchDelayStatus()
+    const dvm = rootScope.DelayVoteManager;
+    if (!dvm || !dvm.isConfigured()) return;
+    dvm.fetchDelayStatus()
       .then((res) => {
         if (res && res.configured && !res.fromCache && currentRoutes.length > 0) {
           renderActiveRoute(currentOptions || buildSearchOptions());
@@ -605,11 +521,12 @@
   }
 
   function renderDelaySegmentHtml(seg) {
-    if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) return "";
+    const dvm = rootScope.DelayVoteManager;
+    if (!dvm || !dvm.isConfigured()) return "";
     if (!seg.lineId || seg.lineId === "TRANSFER_WALK_LINE") return "";
-    if (typeof DelayVoteManager.isLineSupported === "function" && !DelayVoteManager.isLineSupported(seg.lineId)) return "";
-    const delayInfo = DelayVoteManager.getDelayInfo(seg.lineId);
-    const remainingMin = DelayVoteManager.getCooldownRemainingMinutes(seg.lineId);
+    if (typeof dvm.isLineSupported === "function" && !dvm.isLineSupported(seg.lineId)) return "";
+    const delayInfo = dvm.getDelayInfo(seg.lineId);
+    const remainingMin = dvm.getCooldownRemainingMinutes(seg.lineId);
     const alertHtml = delayInfo
       ? `<div class="delay-alert-badge">${SVG_ICONS.alert}<span>遅延の報告あり（直近30分 ${Number(delayInfo.delay)}件・ユーザー投稿）</span></div>`
       : "";
@@ -622,7 +539,7 @@
         ${alertHtml}
         <div class="delay-vote-row">${controlsHtml}</div>
         <div class="delay-vote-error" hidden></div>
-        <div class="delay-disclaimer">${escapeHtml(DelayVoteManager.DISCLAIMER_JA)}</div>
+        <div class="delay-disclaimer">${escapeHtml(dvm.DISCLAIMER_JA)}</div>
       </div>
     `;
   }
@@ -659,8 +576,8 @@
     routeTabsContainer.querySelectorAll(".route-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeRouteIndex = Number(btn.getAttribute("data-idx"));
-        if (window.ToeiAnalytics && typeof window.ToeiAnalytics.trackTabSelect === "function") {
-          window.ToeiAnalytics.trackTabSelect({
+        if (rootScope.ToeiAnalytics && typeof rootScope.ToeiAnalytics.trackTabSelect === "function") {
+          rootScope.ToeiAnalytics.trackTabSelect({
             route_index: activeRouteIndex,
             mode_label: resolveRouteModeLabel(currentRoutes[activeRouteIndex])
           });
@@ -808,7 +725,8 @@
 
     resultsContainer.querySelectorAll(".delay-vote-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        if (!window.DelayVoteManager || !DelayVoteManager.isConfigured()) return;
+        const dvm = rootScope.DelayVoteManager;
+        if (!dvm || !dvm.isConfigured()) return;
         const lineId = btn.getAttribute("data-line-id");
         const status = btn.getAttribute("data-vote-status");
         const panel = btn.closest(".segment-delay-panel");
@@ -821,12 +739,12 @@
         if (row) {
           row.querySelectorAll(".delay-vote-btn").forEach((b) => { b.disabled = true; });
         }
-        const result = await DelayVoteManager.submitVote(lineId, status);
-        if (window.ToeiAnalytics && typeof window.ToeiAnalytics.trackDelayVote === "function") {
+        const result = await dvm.submitVote(lineId, status);
+        if (rootScope.ToeiAnalytics && typeof rootScope.ToeiAnalytics.trackDelayVote === "function") {
           const resultState = result && result.ok
             ? "ok"
             : (result && result.rateLimited ? "rate_limited" : "error");
-          window.ToeiAnalytics.trackDelayVote({
+          rootScope.ToeiAnalytics.trackDelayVote({
             vote_status: status,
             result_state: resultState
           });
@@ -847,8 +765,27 @@
   }
 
   // イベント初期化
-  setupAutocomplete(fromInput, fromSuggest, clearFromBtn, () => selectedFromId, (id) => { selectedFromId = id; });
-  setupAutocomplete(toInput, toSuggest, clearToBtn, () => selectedToId, (id) => { selectedToId = id; });
+  if (viaUi) {
+    viaUi.setupAutocomplete(fromInput, fromSuggest, clearFromBtn, {
+      onSelect: (id) => {
+        selectedFromId = id;
+        viaUi.clearValidationMessage();
+      },
+      onClear: () => {
+        viaUi.clearValidationMessage();
+      }
+    });
+    viaUi.setupAutocomplete(toInput, toSuggest, clearToBtn, {
+      onSelect: (id) => {
+        selectedToId = id;
+        viaUi.clearValidationMessage();
+      },
+      onClear: () => {
+        viaUi.clearValidationMessage();
+      }
+    });
+    viaUi.bindNavigation();
+  }
 
   homeQuickBtn.addEventListener("mousedown", (e) => {
     e.preventDefault();
@@ -857,8 +794,8 @@
   homeQuickBtn.addEventListener("click", () => {
     selectedFromId = "musashi_koganei";
     syncInputsFromState();
+    if (viaUi) viaUi.clearValidationMessage();
     persistCurrentSearchState();
-    runSearch({ recordHistory: true, triggerType: "quick" });
   });
 
   swapBtn.addEventListener("mousedown", (e) => {
@@ -869,9 +806,14 @@
     const temp = selectedFromId;
     selectedFromId = selectedToId;
     selectedToId = temp;
+    if (viaUi) {
+      viaUi.reverseViaSlots();
+      viaUi.clearValidationMessage();
+    } else {
+      selectedViaIds = selectedViaIds.slice().reverse();
+    }
     syncInputsFromState();
     persistCurrentSearchState();
-    runSearch({ recordHistory: true, triggerType: "quick" });
   });
 
   depModeBtn.addEventListener("click", () => {
@@ -880,7 +822,6 @@
     depModeBtn.setAttribute("aria-pressed", "true");
     arrModeBtn.classList.remove("active");
     arrModeBtn.setAttribute("aria-pressed", "false");
-    runSearch({ recordHistory: false, triggerType: "option" });
   });
 
   arrModeBtn.addEventListener("click", () => {
@@ -889,15 +830,13 @@
     arrModeBtn.setAttribute("aria-pressed", "true");
     depModeBtn.classList.remove("active");
     depModeBtn.setAttribute("aria-pressed", "false");
-    runSearch({ recordHistory: false, triggerType: "option" });
   });
 
   nowTimeBtn.addEventListener("click", () => {
     setNowTime();
-    runSearch({ recordHistory: false, triggerType: "option" });
   });
 
-  timeInput.addEventListener("change", () => runSearch({ recordHistory: false, triggerType: "option" }));
+  timeInput.addEventListener("change", () => {});
   searchBtn.addEventListener("click", () => runSearch({ recordHistory: true, triggerType: "manual" }));
 
   if (clearHistoryBtn) {
@@ -951,9 +890,12 @@
         }
         isDataLoading = false;
         if (searchBtn) searchBtn.disabled = false;
+        if (viaUi) {
+          viaUi.setDataLoadStatus({ loading: false, error: false });
+          viaUi.setViaIds(selectedViaIds);
+        }
         syncInputsFromState();
         renderPresets();
-        runSearch({ recordHistory: false });
         return true;
       })
       .catch(() => {
@@ -966,16 +908,22 @@
       });
   }
 
-  // 初期表示（全国9,043駅データ transit-data.json を非同期読込）
+  // 初期表示（View 1 のみ表示し、自動検索・自動遷移は行わない）
   setNowTime();
+  if (viaUi) {
+    viaUi.setViaIds(selectedViaIds);
+    viaUi.showInputView({ fromPopstate: true });
+  }
   syncInputsFromState();
   renderPresets();
   if (isDataReady) {
     rebuildStationIndex();
     applyInitialStationQuery(initialQueryParams);
+    if (viaUi) {
+      viaUi.setViaIds(selectedViaIds);
+    }
     syncInputsFromState();
-    runSearch({ recordHistory: false });
-    if (window.location.protocol !== "file:") {
+    if (rootScope.location && rootScope.location.protocol !== "file:") {
       loadTransitData();
     }
   } else {

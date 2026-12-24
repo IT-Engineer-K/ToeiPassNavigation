@@ -3,7 +3,10 @@
 
   const ROUTE_HISTORY_STORAGE_KEY = "toei_route_history_v1";
   const SEARCH_STATE_STORAGE_KEY = "toei_search_state_v1";
+  const FAVORITE_VIA_STORAGE_KEY = "toei_favorite_via_stations_v1";
   const MAX_ROUTE_HISTORY_ITEMS = 8;
+  const MAX_VIA_STATIONS = 3;
+  const MAX_FAVORITE_VIA_STATIONS = 5;
 
   function getDefaultStorage() {
     try {
@@ -49,6 +52,41 @@
     }
   }
 
+  function normalizeViaList(viaList, fromId = "", toId = "", isValidStationId = () => true, maxItems = MAX_VIA_STATIONS) {
+    if (!Array.isArray(viaList)) return [];
+    const from = typeof fromId === "string" ? fromId.trim() : "";
+    const to = typeof toId === "string" ? toId.trim() : "";
+    const seen = new Set();
+    const cleaned = [];
+    for (let i = 0; i < viaList.length; i++) {
+      const raw = viaList[i];
+      if (typeof raw !== "string") continue;
+      const id = raw.trim();
+      if (!id || (from && id === from) || (to && id === to)) continue;
+      if (!isValidStationId(id)) continue;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      cleaned.push(id);
+      if (cleaned.length >= maxItems) break;
+    }
+    return cleaned;
+  }
+
+  function buildHistoryKey(from, via, to) {
+    const viaKey = Array.isArray(via) && via.length > 0 ? via.join(",") : "";
+    return `${from}->${viaKey}->${to}`;
+  }
+
+  function formatRouteLabel(from, via, to, getStationName = (id) => id) {
+    const fromName = getStationName(from);
+    const toName = getStationName(to);
+    if (!Array.isArray(via) || via.length === 0) {
+      return `${fromName} → ${toName}`;
+    }
+    const viaNames = via.map((id) => getStationName(id)).join("・");
+    return `${fromName} → (経由: ${viaNames}) → ${toName}`;
+  }
+
   function createRouteHistoryManager(options = {}) {
     const storage = options.storage !== undefined ? options.storage : getDefaultStorage();
     const maxItems = Number.isFinite(options.maxItems) && options.maxItems > 0
@@ -68,11 +106,12 @@
         const to = typeof item.to === "string" ? item.to.trim() : "";
         if (!from || !to || from === to) continue;
         if (!isValidStationId(from) || !isValidStationId(to)) continue;
-        const key = `${from}->${to}`;
+        const via = normalizeViaList(item.via, from, to, isValidStationId, MAX_VIA_STATIONS);
+        const key = buildHistoryKey(from, via, to);
         if (seen.has(key)) continue;
         seen.add(key);
         const updatedAt = Number.isFinite(Number(item.updatedAt)) ? Number(item.updatedAt) : 0;
-        cleaned.push({ from, to, updatedAt });
+        cleaned.push({ from, to, via, updatedAt });
         if (cleaned.length >= maxItems) break;
       }
       return cleaned;
@@ -83,17 +122,30 @@
       return normalizeEntries(raw);
     }
 
-    function recordSearch(fromId, toId, nowMs = Date.now()) {
+    function recordSearch(fromId, toId, viaIdsOrNow = [], maybeNow = undefined) {
       const from = typeof fromId === "string" ? fromId.trim() : "";
       const to = typeof toId === "string" ? toId.trim() : "";
+      let rawVia = [];
+      let nowMs = Date.now();
+      if (Array.isArray(viaIdsOrNow)) {
+        rawVia = viaIdsOrNow;
+        if (maybeNow !== undefined && Number.isFinite(Number(maybeNow))) {
+          nowMs = Number(maybeNow);
+        }
+      } else if (typeof viaIdsOrNow === "number" && Number.isFinite(viaIdsOrNow)) {
+        nowMs = viaIdsOrNow;
+      }
+
       if (!from || !to || from === to) {
         return loadHistory();
       }
       if (!isValidStationId(from) || !isValidStationId(to)) {
         return loadHistory();
       }
-      const existing = loadHistory().filter((item) => !(item.from === from && item.to === to));
-      const updated = [{ from, to, updatedAt: nowMs }, ...existing].slice(0, maxItems);
+      const via = normalizeViaList(rawVia, from, to, isValidStationId, MAX_VIA_STATIONS);
+      const targetKey = buildHistoryKey(from, via, to);
+      const existing = loadHistory().filter((item) => buildHistoryKey(item.from, item.via, item.to) !== targetKey);
+      const updated = [{ from, to, via, updatedAt: nowMs }, ...existing].slice(0, maxItems);
       safeWriteJson(storage, ROUTE_HISTORY_STORAGE_KEY, updated);
       return updated;
     }
@@ -109,12 +161,14 @@
       const merged = [];
 
       for (const item of history) {
-        const key = `${item.from}->${item.to}`;
+        const via = Array.isArray(item.via) ? item.via : [];
+        const key = buildHistoryKey(item.from, via, item.to);
         seen.add(key);
         merged.push({
           from: item.from,
           to: item.to,
-          label: `${getStationName(item.from)} → ${getStationName(item.to)}`,
+          via,
+          label: formatRouteLabel(item.from, via, item.to, getStationName),
           isHistory: true,
           updatedAt: item.updatedAt
         });
@@ -123,13 +177,15 @@
       if (Array.isArray(presets)) {
         for (const p of presets) {
           if (!p || typeof p.from !== "string" || typeof p.to !== "string") continue;
-          const key = `${p.from}->${p.to}`;
+          const via = normalizeViaList(p.via, p.from, p.to, isValidStationId, MAX_VIA_STATIONS);
+          const key = buildHistoryKey(p.from, via, p.to);
           if (seen.has(key)) continue;
           seen.add(key);
           merged.push({
             from: p.from,
             to: p.to,
-            label: p.label || `${getStationName(p.from)} → ${getStationName(p.to)}`,
+            via,
+            label: p.label || formatRouteLabel(p.from, via, p.to, getStationName),
             isHistory: false
           });
         }
@@ -143,6 +199,79 @@
       recordSearch,
       clearHistory,
       buildQuickQueries
+    };
+  }
+
+  function createFavoriteViaManager(options = {}) {
+    const storage = options.storage !== undefined ? options.storage : getDefaultStorage();
+    const maxItems = Number.isFinite(options.maxItems) && options.maxItems > 0
+      ? Math.floor(options.maxItems)
+      : MAX_FAVORITE_VIA_STATIONS;
+    const isValidStationId = typeof options.isValidStationId === "function"
+      ? options.isValidStationId
+      : () => true;
+
+    function normalizeFavorites(rawList) {
+      return normalizeViaList(rawList, "", "", isValidStationId, maxItems);
+    }
+
+    function loadFavorites() {
+      const raw = safeReadJson(storage, FAVORITE_VIA_STORAGE_KEY);
+      return normalizeFavorites(raw);
+    }
+
+    function saveFavorites(list) {
+      const cleaned = normalizeFavorites(list);
+      safeWriteJson(storage, FAVORITE_VIA_STORAGE_KEY, cleaned);
+      return cleaned;
+    }
+
+    function addFavorite(stationId) {
+      const id = typeof stationId === "string" ? stationId.trim() : "";
+      const current = loadFavorites();
+      if (!id || !isValidStationId(id)) {
+        return current;
+      }
+      if (current.includes(id)) {
+        return current;
+      }
+      const next = current.length >= maxItems
+        ? [...current.slice(current.length - maxItems + 1), id]
+        : [...current, id];
+      return saveFavorites(next);
+    }
+
+    function removeFavorite(stationId) {
+      const id = typeof stationId === "string" ? stationId.trim() : "";
+      const current = loadFavorites();
+      if (!id) return current;
+      const next = current.filter((item) => item !== id);
+      return saveFavorites(next);
+    }
+
+    function toggleFavorite(stationId) {
+      const id = typeof stationId === "string" ? stationId.trim() : "";
+      const current = loadFavorites();
+      if (!id || !isValidStationId(id)) {
+        return current;
+      }
+      if (current.includes(id)) {
+        return removeFavorite(id);
+      }
+      return addFavorite(id);
+    }
+
+    function clearFavorites() {
+      safeRemoveKey(storage, FAVORITE_VIA_STORAGE_KEY);
+      return [];
+    }
+
+    return {
+      loadFavorites,
+      addFavorite,
+      removeFavorite,
+      toggleFavorite,
+      clearFavorites
     };
   }
 
@@ -257,6 +386,9 @@
       if (typeof raw.toName === "string" && raw.toName.trim()) {
         next.toName = raw.toName.trim();
       }
+      if (Array.isArray(raw.via)) {
+        next.via = normalizeViaList(raw.via, next.from || "", next.to || "", () => true, MAX_VIA_STATIONS);
+      }
       if (typeof raw.useToeiFreePass === "boolean") {
         next.useToeiFreePass = raw.useToeiFreePass;
       }
@@ -284,6 +416,9 @@
         merged.to = current.to;
         merged.toName = current.toName;
       }
+      if (Array.isArray(merged.via)) {
+        merged.via = normalizeViaList(merged.via, merged.from || "", merged.to || "", () => true, MAX_VIA_STATIONS);
+      }
       safeWriteJson(storage, SEARCH_STATE_STORAGE_KEY, merged);
       return merged;
     }
@@ -303,8 +438,14 @@
   const exported = {
     ROUTE_HISTORY_STORAGE_KEY,
     SEARCH_STATE_STORAGE_KEY,
+    FAVORITE_VIA_STORAGE_KEY,
     MAX_ROUTE_HISTORY_ITEMS,
+    MAX_VIA_STATIONS,
+    MAX_FAVORITE_VIA_STATIONS,
+    normalizeViaList,
+    formatRouteLabel,
     createRouteHistoryManager,
+    createFavoriteViaManager,
     createSearchStateManager,
     normalizeSearchText,
     buildStationSearchIndex,

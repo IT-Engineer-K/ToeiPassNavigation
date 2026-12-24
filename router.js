@@ -343,6 +343,7 @@ function evaluatePath(steps, options) {
 
   return {
     segments,
+    steps: steps.slice(),
     totalFare,
     rideMinutes,
     transferCount,
@@ -983,12 +984,8 @@ function searchRoutes(fromId, toId, options = {}) {
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
-    calculateOperatorFare,
-    resolveLineFareAccuracy,
-    formatMinutesToTime,
-    evaluatePath,
-    buildAdjacencyList,
-    buildCompiledGraph,
-    searchRoutes
+    calculateOperatorFare, resolveLineFareAccuracy, formatMinutesToTime,
+    evaluatePath, buildAdjacencyList, buildCompiledGraph,
+    findBestRouteByMode, pickBestRouteForMode, searchRoutes
   };
 }

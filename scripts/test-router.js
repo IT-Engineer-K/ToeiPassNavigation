@@ -15,10 +15,13 @@ const rootDir = path.join(__dirname, "..");
 
 function createRouterContext(dataCode) {
   const routerCode = fs.readFileSync(path.join(rootDir, "router.js"), "utf-8");
+  const routerViaCode = fs.readFileSync(path.join(rootDir, "router-via.js"), "utf-8");
   const sandbox = { console, Map, Set, Uint8Array, Array, Object, Math, Infinity };
+  sandbox.globalThis = sandbox;
+  sandbox.window = sandbox;
   vm.createContext(sandbox);
   vm.runInContext(
-    `${dataCode}\n${routerCode}\nthis.__EXPORTS = { searchRoutes, evaluatePath, calculateOperatorFare, buildCompiledGraph };`,
+    `${dataCode}\n${routerCode}\n${routerViaCode}\nthis.__EXPORTS = { searchRoutes, searchRoutesThrough, normalizeViaStationIds, evaluatePath, calculateOperatorFare, buildCompiledGraph };`,
     sandbox
   );
   return sandbox.__EXPORTS;
@@ -443,6 +446,67 @@ function testSubTenthKmAccumulationPrecision() {
   console.log("✅ 0.01km高精度合算＆UI 0.1km丸めテスト PASS");
 }
 
+function testSearchRoutesThrough() {
+  const transitPath = path.join(rootDir, "transit-data.json");
+  const bundle = JSON.parse(fs.readFileSync(transitPath, "utf-8"));
+  const dataCode = `
+    const OPERATORS = ${JSON.stringify(bundle.operators)};
+    const LINES = ${JSON.stringify(bundle.lines)};
+    const STATIONS = ${JSON.stringify(bundle.stations)};
+    const EDGES = ${JSON.stringify(bundle.edges)};
+  `;
+  const api = createRouterContext(dataCode);
+  const opts = { useToeiFreePass: true, accessibleTransfer: true, includeToeiBus: true, baseTimeMinutes: 9 * 60 };
+
+  // 1) Empty / invalid / duplicate / endpoint via falls back cleanly to searchRoutes
+  const direct = api.searchRoutes("musashi_koganei", "roppongi", opts);
+  const viaEmpty = api.searchRoutesThrough("musashi_koganei", "roppongi", [], opts);
+  const viaGuarded = api.searchRoutesThrough(
+    "musashi_koganei",
+    "roppongi",
+    ["", "musashi_koganei", "roppongi", "nonexistent_station_xyz"],
+    opts
+  );
+  assert.strictEqual(viaEmpty.length, direct.length);
+  assert.strictEqual(viaGuarded.length, direct.length);
+  assert.strictEqual(viaEmpty[0].totalFare, direct[0].totalFare);
+  assert.strictEqual(viaGuarded[0].totalMinutes, direct[0].totalMinutes);
+
+  // 2) Single via station visits via in order and computes end-to-end totals
+  const viaTokyo = api.searchRoutesThrough("musashi_koganei", "roppongi", ["tokyo"], opts);
+  assert(viaTokyo.length > 0, "Route via Tokyo must succeed");
+  for (const r of viaTokyo) {
+    const allStops = r.segments.flatMap((s) => s.stops.map((st) => st.id));
+    assert(allStops.includes("tokyo"), "Route must pass through tokyo");
+    assert.deepStrictEqual(Array.from(r.viaStationIds), ["tokyo"]);
+    assert.strictEqual(r.totalMinutes, r.rideMinutes + r.transferCount * r.transferMargin);
+  }
+
+  // 3) Multiple via stations (up to 3, 4th capped) visited in order
+  const viaMulti = api.searchRoutesThrough(
+    "musashi_koganei",
+    "asakusa",
+    ["shinjuku", "shinjuku", "kanda", "ueno", "tokyo"],
+    opts
+  );
+  assert(viaMulti.length > 0, "Multi-via route must succeed");
+  assert.deepStrictEqual(Array.from(viaMulti[0].viaStationIds), ["shinjuku", "kanda", "ueno"]);
+  const orderedStops = viaMulti[0].segments.flatMap((s) => s.stops.map((st) => st.id));
+  const idxShinjuku = orderedStops.indexOf("shinjuku");
+  const idxKanda = orderedStops.indexOf("kanda", idxShinjuku);
+  const idxUeno = orderedStops.indexOf("ueno", idxKanda);
+  assert(idxShinjuku >= 0 && idxKanda > idxShinjuku && idxUeno > idxKanda, "Via stations must be visited in sequence");
+
+  // 4) Toei Free Pass applies across via legs
+  const toeiViaFree = api.searchRoutesThrough("shinjuku", "asakusa", ["roppongi"], { useToeiFreePass: true, includeToeiBus: false });
+  assert(toeiViaFree.length > 0);
+  assert.strictEqual(toeiViaFree[0].totalFare, 0, "Toei-only via route must be 0 yen with Toei pass");
+  const toeiViaPaid = api.searchRoutesThrough("shinjuku", "asakusa", ["roppongi"], { useToeiFreePass: false, includeToeiBus: false });
+  assert(toeiViaPaid.length > 0 && toeiViaPaid[0].totalFare > 0, "Toei-only via route must cost > 0 without pass");
+
+  console.log("✅ searchRoutesThrough (途中駅経由・重複/無効ガード・最大3駅・運賃通算) テスト PASS");
+}
+
 testExistingDatasetAndParity();
 testOver42StepsRoute();
 testSubTenthKmAccumulationPrecision();
@@ -451,4 +515,5 @@ benchmarkScale(9000, 2000);
 benchmarkRealisticRailNetwork(100, 90);
 testI18nPreservation();
 testKantoAndNationwideData();
+testSearchRoutesThrough();
 console.log("🎉 全 JS ルーター＆データパイプラインテスト PASS");

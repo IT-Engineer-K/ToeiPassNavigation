@@ -1,0 +1,376 @@
+[hidden] {
+  display: none !important;
+}
+
+/* 途中駅（経由駅）指定エリア */
+.via-section {
+  margin: 4px 0 10px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.via-rows-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.via-row {
+  margin-bottom: 0;
+  gap: 6px;
+}
+
+.via-label {
+  font-size: 0.78rem;
+  color: var(--primary-hover);
+}
+
+.via-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.via-rows-container:not(:empty) + .via-controls-row {
+  margin-top: 8px;
+}
+
+.add-via-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #86efac;
+  background: #ffffff;
+  color: #14532d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add-via-btn:hover:not(:disabled) {
+  background: var(--primary-light);
+}
+
+.add-via-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.via-icon-btn {
+  min-width: 40px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.via-fav-btn.is-favorite {
+  background: #fefce8;
+  border-color: #facc15;
+  color: #ca8a04;
+}
+
+.via-fav-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.via-remove-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+/* よく使う途中駅チップ */
+.favorite-via-section {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.favorite-via-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.favorite-via-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fav-via-chip-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.fav-via-chip-group.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.fav-via-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 5px 8px 5px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fav-via-chip .ui-icon {
+  color: #eab308;
+  width: 13px;
+  height: 13px;
+}
+
+.fav-via-chip-group.is-selected .fav-via-chip {
+  color: #14532d;
+  font-weight: 800;
+}
+
+.fav-via-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 36px;
+  padding: 0 6px;
+  border: none;
+  border-left: 1px solid #e2e8f0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.fav-via-remove-btn:hover {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* View 1 状態・バリデーション */
+.data-load-status {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.data-load-status.is-loading {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.data-load-status.is-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.loading-spinner-inline {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid #cbd5e1;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: toei-spin 0.8s linear infinite;
+}
+
+.form-validation-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* View 2 戻りバー */
+.results-view {
+  margin-top: -10px;
+}
+
+.results-back-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--card);
+  margin: 0 12px 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.back-to-input-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--primary);
+  background: var(--primary-light);
+  color: #14532d;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.back-to-input-btn:hover {
+  background: #bbf7d0;
+}
+
+.results-condition-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.results-condition-summary {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.results-condition-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ガイド・アプリ誘導ストリップ */
+.info-links-card {
+  background: var(--card);
+  margin: 16px 12px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.info-links-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.info-links-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.info-link-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.info-link-btn .ui-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.info-link-btn.is-guide {
+  background: var(--primary-light);
+  color: #14532d;
+  border: 1px solid #86efac;
+}
+
+.info-link-btn.is-guide:hover {
+  background: #bbf7d0;
+}
+
+.info-link-btn.is-play {
+  background: #f8fafc;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.info-link-btn.is-play:hover {
+  background: #eef2ff;
+  border-color: #94a3b8;
+}
+
+/* フッター */
+.app-footer {
+  margin: 20px 12px 0;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.app-footer a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 380px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .via-row .station-label {
+    width: 34px;
+  }
+
+  .results-back-bar {
+    gap: 8px;
+  }
+}

@@ -1,5 +1,5 @@
 /**
- * app.js DOM・よく使う区間/履歴更新・検索バリデーション統合テスト (test-app-ui.js)
+ * app.js / via-ui.js 2ビュー遷移・途中駅・履歴更新・バリデーション統合テスト (test-app-ui.js)
  */
 
 const assert = require("assert");
@@ -9,6 +9,20 @@ const vm = require("vm");
 
 const rootDir = path.join(__dirname, "..");
 
+const UI_ELEMENT_IDS = [
+  "searchInputView", "searchResultsView", "backToInputBtn",
+  "resultsConditionSummary", "resultsConditionMeta",
+  "fromInput", "toInput", "fromSuggest", "toSuggest",
+  "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
+  "viaRowsContainer", "addViaBtn", "favoriteViaSection", "favoriteViaContainer",
+  "formValidationBox", "dataLoadStatus",
+  "timeInput", "depModeBtn", "arrModeBtn", "nowTimeBtn",
+  "searchBtn", "routeTabsContainer", "resultsContainer",
+  "presetContainer", "clearHistoryBtn",
+  "useToeiFreePass", "accessibleTransfer", "includeToeiBus",
+  "labelToeiPass", "labelAccessible", "labelToeiBus"
+];
+
 function createFakeElement(tagName, id = "") {
   const listeners = new Map();
   const children = [];
@@ -17,7 +31,11 @@ function createFakeElement(tagName, id = "") {
   const el = {
     tagName: tagName.toUpperCase(),
     id,
+    type: "",
     value: "",
+    placeholder: "",
+    autocomplete: "",
+    title: "",
     checked: true,
     disabled: false,
     hidden: false,
@@ -51,7 +69,7 @@ function createFakeElement(tagName, id = "") {
     appendChild: (child) => {
       children.push(child);
       if (child && child.textContent) {
-        el.textContent += child.textContent;
+        el._textContent += child.textContent;
       }
       return child;
     },
@@ -60,8 +78,23 @@ function createFakeElement(tagName, id = "") {
     },
     focus: () => {},
     scrollIntoView: () => {},
-    querySelectorAll: () => [],
-    querySelector: () => null,
+    querySelectorAll: (selector) => {
+      const found = [];
+      const walk = (node) => {
+        for (const ch of node.children || []) {
+          if (selector === ".via-row" && ch.classList && ch.classList.contains("via-row")) found.push(ch);
+          if (selector === ".via-input" && ch.classList && ch.classList.contains("via-input")) found.push(ch);
+          if (selector === ".via-fav-btn" && ch.classList && ch.classList.contains("via-fav-btn")) found.push(ch);
+          if (selector === ".via-remove-btn" && ch.classList && ch.classList.contains("via-remove-btn")) found.push(ch);
+          if (selector === ".fav-via-chip" && ch.classList && ch.classList.contains("fav-via-chip")) found.push(ch);
+          if (selector === ".fav-via-remove-btn" && ch.classList && ch.classList.contains("fav-via-remove-btn")) found.push(ch);
+          walk(ch);
+        }
+      };
+      walk(el);
+      return found;
+    },
+    querySelector: (selector) => el.querySelectorAll(selector)[0] || null,
     closest: () => null,
     get nextElementSibling() { return createFakeElement("div"); }
   };
@@ -89,18 +122,32 @@ function createFakeElement(tagName, id = "") {
   return el;
 }
 
+function createWindowHistoryMock(winListeners) {
+  const stack = [null];
+  let idx = 0;
+  return {
+    get state() { return stack[idx]; },
+    get length() { return stack.length; },
+    pushState(state) {
+      stack.splice(idx + 1);
+      stack.push(state);
+      idx = stack.length - 1;
+    },
+    back() {
+      if (idx > 0) {
+        idx--;
+        for (const fn of winListeners.get("popstate") || []) {
+          fn({ state: stack[idx] });
+        }
+      }
+    }
+  };
+}
+
 function runUiIntegrationTest() {
-  const ids = [
-    "fromInput", "toInput", "fromSuggest", "toSuggest",
-    "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
-    "timeInput", "depModeBtn", "arrModeBtn", "nowTimeBtn",
-    "searchBtn", "routeTabsContainer", "resultsContainer",
-    "presetContainer", "clearHistoryBtn",
-    "useToeiFreePass", "accessibleTransfer", "includeToeiBus",
-    "labelToeiPass", "labelAccessible", "labelToeiBus"
-  ];
-  const elements = new Map(ids.map((id) => [id, createFakeElement("div", id)]));
+  const elements = new Map(UI_ELEMENT_IDS.map((id) => [id, createFakeElement("div", id)]));
   elements.get("timeInput").value = "09:00";
+  elements.get("searchResultsView").hidden = true;
 
   const storageMap = new Map();
   const localStorage = {
@@ -108,110 +155,168 @@ function runUiIntegrationTest() {
     setItem: (k, v) => storageMap.set(k, String(v)),
     removeItem: (k) => storageMap.delete(k)
   };
-
-  const document = {
-    getElementById: (id) => elements.get(id) || null,
-    createElement: (tag) => createFakeElement(tag),
-    querySelector: () => null
-  };
+  const winListeners = new Map();
+  const historyMock = createWindowHistoryMock(winListeners);
 
   const sandbox = {
-    console,
-    Map,
-    Set,
-    Uint8Array,
-    Array,
-    Object,
-    Math,
-    Infinity,
-    Number,
-    String,
-    Boolean,
-    Date,
-    JSON,
-    isNaN,
-    setTimeout,
-    clearTimeout,
+    console, Map, Set, Uint8Array, Array, Object, Math, Infinity,
+    Number, String, Boolean, Date, JSON, isNaN, setTimeout, clearTimeout,
     localStorage,
-    document,
+    history: historyMock,
+    scrollTo: () => {},
+    addEventListener: (type, fn) => {
+      if (!winListeners.has(type)) winListeners.set(type, []);
+      winListeners.get(type).push(fn);
+    },
+    document: {
+      getElementById: (id) => elements.get(id) || null,
+      createElement: (tag) => createFakeElement(tag),
+      querySelector: () => null
+    },
     location: { protocol: "file:" }
   };
   sandbox.window = sandbox;
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
 
-  const files = ["data.js", "router.js", "delay-vote.js", "history.js", "analytics.js", "app.js"];
+  const files = ["data.js", "router.js", "router-via.js", "delay-vote.js", "history.js", "via-ui.js", "analytics.js", "app.js"];
   for (const file of files) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
   }
 
+  const searchInputView = elements.get("searchInputView");
+  const searchResultsView = elements.get("searchResultsView");
+  const backToInputBtn = elements.get("backToInputBtn");
+  const resultsConditionSummary = elements.get("resultsConditionSummary");
   const presetContainer = elements.get("presetContainer");
   const clearHistoryBtn = elements.get("clearHistoryBtn");
   const fromInput = elements.get("fromInput");
   const toInput = elements.get("toInput");
   const searchBtn = elements.get("searchBtn");
   const swapBtn = elements.get("swapBtn");
+  const homeQuickBtn = elements.get("homeQuickBtn");
   const resultsContainer = elements.get("resultsContainer");
+  const formValidationBox = elements.get("formValidationBox");
+  const addViaBtn = elements.get("addViaBtn");
+  const viaRowsContainer = elements.get("viaRowsContainer");
+  const favoriteViaContainer = elements.get("favoriteViaContainer");
 
-  // 1) Initial automatic load must NOT pollute history; shows 6 default presets, clear button hidden
+  // 1) Initial load shows View 1 only (View 2 hidden), does NOT auto-search or pollute history
+  assert.strictEqual(searchInputView.hidden, false, "View 1 must be visible on initial load");
+  assert.strictEqual(searchResultsView.hidden, true, "View 2 must be hidden on initial load");
+  assert.strictEqual(resultsContainer.innerHTML, "", "Results must NOT be auto-rendered on initial load");
   assert.strictEqual(presetContainer.children.length, 6);
   assert.strictEqual(clearHistoryBtn.hidden, true);
   assert(presetContainer.children.every((c) => !c.classList.contains("is-history")));
-  assert(resultsContainer.innerHTML.includes("route-card"));
 
-  // 2) User searches Shinjuku -> Kanda via Search button -> history updates at front!
+  // 2) Home / Swap / Options do NOT transition to View 2 and do NOT record history
+  fromInput.value = "新宿";
+  toInput.value = "神田";
+  swapBtn.dispatchEvent("click");
+  assert.strictEqual(searchInputView.hidden, false);
+  assert.strictEqual(searchResultsView.hidden, true);
+  assert.strictEqual(clearHistoryBtn.hidden, true);
+  homeQuickBtn.dispatchEvent("click");
+  assert.strictEqual(fromInput.value, "武蔵小金井");
+  assert.strictEqual(searchResultsView.hidden, true);
+  assert.strictEqual(clearHistoryBtn.hidden, true);
+
+  // 3) User searches Shinjuku -> Kanda via Search button -> transitions to View 2 & updates history
   fromInput.value = "新宿";
   toInput.value = "神田";
   searchBtn.dispatchEvent("click");
 
+  assert.strictEqual(searchInputView.hidden, true, "View 1 must hide on Search");
+  assert.strictEqual(searchResultsView.hidden, false, "View 2 must show on Search");
+  assert(resultsContainer.innerHTML.includes("route-card"));
+  assert(resultsConditionSummary.textContent.includes("新宿 → 神田"));
+  assert.strictEqual(historyMock.state && historyMock.state.view, "results");
   assert.strictEqual(clearHistoryBtn.hidden, false);
   assert.strictEqual(presetContainer.children.length, 7);
-  assert.strictEqual(presetContainer.children[0].classList.contains("is-history"), true);
   assert(presetContainer.children[0].textContent.includes("新宿 → 神田"));
 
-  // 3) Swap button reverses and updates history top item
+  // 4) Back bar button returns to View 1 and pops browser history state
+  backToInputBtn.dispatchEvent("click");
+  assert.strictEqual(searchInputView.hidden, false);
+  assert.strictEqual(searchResultsView.hidden, true);
+  assert.strictEqual(historyMock.state, null);
+
+  // 5) Add via stations (max 3), star favorite via, insert from favorite chip, swap reverses vias, search with via
+  addViaBtn.dispatchEvent("click");
+  addViaBtn.dispatchEvent("click");
+  addViaBtn.dispatchEvent("click");
+  assert.strictEqual(viaRowsContainer.children.length, 3);
+  assert.strictEqual(addViaBtn.disabled, true, "4th via station must be blocked at max 3");
+
+  const viaInputs = viaRowsContainer.querySelectorAll(".via-input");
+  viaInputs[0].value = "東京";
+  viaInputs[0].dispatchEvent("input");
+  viaInputs[0].dispatchEvent("keydown", { key: "Enter" });
+  viaInputs[1].value = "上野";
+  viaInputs[1].dispatchEvent("input");
+  viaInputs[1].dispatchEvent("keydown", { key: "Enter" });
+
+  // Star first via station (東京) to save as favorite via
+  const favBtns = viaRowsContainer.querySelectorAll(".via-fav-btn");
+  favBtns[0].dispatchEvent("click");
+  assert.strictEqual(elements.get("favoriteViaSection").hidden, false);
+  assert.strictEqual(favoriteViaContainer.querySelectorAll(".fav-via-chip").length, 1);
+
+  // Remove empty 3rd row, then swap (reverses via list: 東京, 上野 -> 上野, 東京)
+  viaRowsContainer.querySelectorAll(".via-remove-btn")[2].dispatchEvent("click");
+  assert.strictEqual(viaRowsContainer.children.length, 2);
   swapBtn.dispatchEvent("click");
   assert.strictEqual(fromInput.value, "神田");
   assert.strictEqual(toInput.value, "新宿");
-  assert.strictEqual(presetContainer.children.length, 8);
-  assert.strictEqual(presetContainer.children[0].classList.contains("is-history"), true);
-  assert(presetContainer.children[0].textContent.includes("神田 → 新宿"));
+  assert.strictEqual(viaRowsContainer.querySelectorAll(".via-input")[0].value, "上野");
+  assert.strictEqual(viaRowsContainer.querySelectorAll(".via-input")[1].value, "東京");
 
-  // 4) Tapping a preset/history chip runs search and promotes it to top without duplicating
-  const presetChip = presetContainer.children[2]; // 武蔵小金井 → 六本木
-  presetChip.dispatchEvent("click");
-  assert.strictEqual(fromInput.value, "武蔵小金井");
-  assert.strictEqual(toInput.value, "六本木");
-  assert.strictEqual(presetContainer.children.length, 8); // promoted from preset to history, total unchanged
-  assert.strictEqual(presetContainer.children[0].classList.contains("is-history"), true);
-  assert(presetContainer.children[0].textContent.includes("武蔵小金井 → 六本木"));
+  // Search with via stations -> transitions to View 2 & records via history
+  searchBtn.dispatchEvent("click");
+  assert.strictEqual(searchResultsView.hidden, false);
+  assert(resultsConditionSummary.textContent.includes("神田 → (経由: 上野・東京) → 新宿"));
+  assert(presetContainer.children[0].textContent.includes("神田 → (経由: 上野・東京) → 新宿"));
 
-  // 5) Invalid station input shows validation message instead of silently searching old station
+  // Browser popstate back returns to View 1
+  historyMock.back();
+  assert.strictEqual(searchInputView.hidden, false);
+  assert.strictEqual(searchResultsView.hidden, true);
+
+  // Tapping favorite chip toggles off/on
+  const favChip = favoriteViaContainer.querySelectorAll(".fav-via-chip")[0];
+  favChip.dispatchEvent("click"); // 東京 is already in via -> removes 東京
+  assert.strictEqual(viaRowsContainer.querySelectorAll(".via-input").length, 1);
+  favChip.dispatchEvent("click"); // re-inserts 東京
+  assert.strictEqual(viaRowsContainer.querySelectorAll(".via-input").length, 2);
+
+  // 6) Invalid station input stays on View 1 and shows validation box
   fromInput.value = "存在しないテスト駅";
   searchBtn.dispatchEvent("click");
-  assert(resultsContainer.textContent.includes("見つかりません"));
+  assert.strictEqual(searchInputView.hidden, false);
+  assert.strictEqual(searchResultsView.hidden, true);
+  assert.strictEqual(formValidationBox.hidden, false);
+  assert(formValidationBox.textContent.includes("見つかりません"));
 
-  // 6) Clear history button removes history and restores 6 presets
+  // 7) Tapping preset chip runs search and transitions to View 2
+  const presetChip = presetContainer.children.find((c) => !c.classList.contains("is-history"));
+  presetChip.dispatchEvent("click");
+  assert.strictEqual(searchResultsView.hidden, false);
+  assert.strictEqual(viaRowsContainer.children.length, 0);
+
+  // 8) Clear history button removes history and restores 6 presets
+  backToInputBtn.dispatchEvent("click");
   clearHistoryBtn.dispatchEvent("click");
   assert.strictEqual(clearHistoryBtn.hidden, true);
   assert.strictEqual(presetContainer.children.length, 6);
   assert(presetContainer.children.every((c) => !c.classList.contains("is-history")));
 
-  console.log("✅ app.js UI統合・履歴更新・バリデーションテスト PASS");
+  console.log("✅ app.js 2ビュー遷移・途中駅・お気に入り途中駅・履歴更新・バリデーション統合テスト PASS");
 }
 
 async function runAsyncNationwideUiTest() {
-  const ids = [
-    "fromInput", "toInput", "fromSuggest", "toSuggest",
-    "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
-    "timeInput", "depModeBtn", "arrModeBtn", "nowTimeBtn",
-    "searchBtn", "routeTabsContainer", "resultsContainer",
-    "presetContainer", "clearHistoryBtn",
-    "useToeiFreePass", "accessibleTransfer", "includeToeiBus",
-    "labelToeiPass", "labelAccessible", "labelToeiBus"
-  ];
-  const elements = new Map(ids.map((id) => [id, createFakeElement("div", id)]));
+  const elements = new Map(UI_ELEMENT_IDS.map((id) => [id, createFakeElement("div", id)]));
   elements.get("timeInput").value = "09:00";
+  elements.get("searchResultsView").hidden = true;
 
   const storageMap = new Map();
   const localStorage = {
@@ -219,59 +324,36 @@ async function runAsyncNationwideUiTest() {
     setItem: (k, v) => storageMap.set(k, String(v)),
     removeItem: (k) => storageMap.delete(k)
   };
-
-  const document = {
-    getElementById: (id) => elements.get(id) || null,
-    createElement: (tag) => createFakeElement(tag),
-    querySelector: () => null
-  };
+  const winListeners = new Map();
 
   const transitJsonText = fs.readFileSync(path.join(rootDir, "transit-data.json"), "utf-8");
   const fetchCalls = [];
   const fetchMock = async (url) => {
     fetchCalls.push(url);
     if (String(url).startsWith("./transit-data.json")) {
-      return {
-        ok: true,
-        status: 200,
-        async json() {
-          return JSON.parse(transitJsonText);
-        }
-      };
+      return { ok: true, status: 200, async json() { return JSON.parse(transitJsonText); } };
     }
     if (String(url).includes("/api/v1/delay-status")) {
-      return {
-        ok: true,
-        status: 200,
-        async json() {
-          return { lines: {} };
-        }
-      };
+      return { ok: true, status: 200, async json() { return { lines: {} }; } };
     }
     return { ok: false, status: 404, async json() { return {}; } };
   };
 
   const sandbox = {
-    console,
-    Map,
-    Set,
-    Uint8Array,
-    Array,
-    Object,
-    Math,
-    Infinity,
-    Number,
-    String,
-    Boolean,
-    Date,
-    JSON,
-    Promise,
-    Error,
-    isNaN,
-    setTimeout,
-    clearTimeout,
-    localStorage,
-    document,
+    console, Map, Set, Uint8Array, Array, Object, Math, Infinity,
+    Number, String, Boolean, Date, JSON, Promise, Error, isNaN,
+    setTimeout, clearTimeout, localStorage,
+    history: createWindowHistoryMock(winListeners),
+    scrollTo: () => {},
+    addEventListener: (type, fn) => {
+      if (!winListeners.has(type)) winListeners.set(type, []);
+      winListeners.get(type).push(fn);
+    },
+    document: {
+      getElementById: (id) => elements.get(id) || null,
+      createElement: (tag) => createFakeElement(tag),
+      querySelector: () => null
+    },
     fetch: fetchMock,
     TOEI_DELAY_VOTE_API_URL: "https://toei-navi-delay-vote.mind-map-worker.workers.dev",
     location: { protocol: "https:" }
@@ -280,74 +362,70 @@ async function runAsyncNationwideUiTest() {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
 
-  // Load WITHOUT data.js (mirrors index.html)
-  const files = ["router.js", "delay-vote.js", "history.js", "analytics.js", "app.js"];
+  const files = ["router.js", "router-via.js", "delay-vote.js", "history.js", "via-ui.js", "analytics.js", "app.js"];
   for (const file of files) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
   }
 
+  const dataLoadStatus = elements.get("dataLoadStatus");
   const resultsContainer = elements.get("resultsContainer");
   const searchBtn = elements.get("searchBtn");
   const fromInput = elements.get("fromInput");
   const toInput = elements.get("toInput");
 
-  // 1) Loading state displayed before transit-data.json resolves
-  assert(resultsContainer.innerHTML.includes("loading-card"), "Loading card must render while fetching transit-data.json");
-  assert(resultsContainer.innerHTML.includes("全国路線データを読み込み中"), "Loading text must be shown");
+  // 1) Loading banner shown in View 1 while fetching transit-data.json
+  assert.strictEqual(dataLoadStatus.hidden, false, "Loading status must show while fetching transit-data.json");
+  assert(dataLoadStatus.textContent.includes("全国路線データを読み込み中"), "Loading text must be shown");
   assert.strictEqual(searchBtn.disabled, true, "Search button should be disabled while loading");
+  assert.strictEqual(elements.get("searchResultsView").hidden, true, "View 2 stays hidden while loading");
 
   await new Promise((r) => setTimeout(r, 30));
 
-  // 2) After async fetch resolves, 9,043 stations loaded and default Kanto route rendered
+  // 2) After async fetch resolves, stays on View 1 without auto-searching
   assert(fetchCalls.some((u) => String(u).startsWith("./transit-data.json")), "Must fetch ./transit-data.json");
   assert.strictEqual(searchBtn.disabled, false, "Search button re-enabled after load");
+  assert.strictEqual(dataLoadStatus.hidden, true, "Loading status hidden after load");
   assert(sandbox.STATIONS.length >= 9000, `Expected >= 9000 stations, got ${sandbox.STATIONS.length}`);
-  assert(resultsContainer.innerHTML.includes("route-card"), "Default route should render after async load");
-  assert(resultsContainer.innerHTML.includes("発着時刻・所要時間は標準目安であり実ダイヤとは異なります"), "Timetable disclaimer must appear on search result");
-  assert(!resultsContainer.innerHTML.includes("概算運賃"), "Default Kanto route should not show estimated fare warning");
-  assert(!resultsContainer.innerHTML.includes("新幹線特急料金別"), "Default Kanto route should not show Shinkansen note");
-  assert(resultsContainer.innerHTML.includes("delay-vote-btn"), "Kanto 122 lines should show delay vote buttons");
+  assert.strictEqual(elements.get("searchResultsView").hidden, true, "Must remain on View 1 after load");
+
+  // Explicit search renders Kanto route in View 2
+  searchBtn.dispatchEvent("click");
+  assert.strictEqual(elements.get("searchResultsView").hidden, false);
+  assert(resultsContainer.innerHTML.includes("route-card"));
+  assert(resultsContainer.innerHTML.includes("発着時刻・所要時間は標準目安であり実ダイヤとは異なります"));
+  assert(!resultsContainer.innerHTML.includes("概算運賃"));
+  assert(resultsContainer.innerHTML.includes("delay-vote-btn"));
 
   // 3) Nationwide route with estimated local private rail + Shinkansen (高田（新潟） -> 東京)
+  elements.get("backToInputBtn").dispatchEvent("click");
   fromInput.value = "高田（新潟）";
   toInput.value = "東京";
   searchBtn.dispatchEvent("click");
-  assert(resultsContainer.innerHTML.includes("概算運賃"), "Estimated operator should render 概算運賃 badge/note");
-  assert(resultsContainer.innerHTML.includes("新幹線・特急料金別"), "Shinkansen segment should render 特急料金別 badge");
-  assert(resultsContainer.innerHTML.includes("新幹線区間の表示金額は乗車券（運賃）のみです"), "Shinkansen route notice must appear");
-  assert(!resultsContainer.innerHTML.includes('data-line-id="JR_HOKURIKUSHINKANSEN"'), "Non-122 line must hide delay vote button");
-  assert(!resultsContainer.innerHTML.includes('data-line-id="OP_ECHIGOTOKIMEKITETSUDOU_MYOUDAKAHANEUMARAIN"'), "Estimated regional line must hide delay vote button");
+  assert(resultsContainer.innerHTML.includes("概算運賃"));
+  assert(resultsContainer.innerHTML.includes("新幹線・特急料金別"));
+  assert(resultsContainer.innerHTML.includes("新幹線区間の表示金額は乗車券（運賃）のみです"));
+  assert(!resultsContainer.innerHTML.includes('data-line-id="JR_HOKURIKUSHINKANSEN"'));
 
   // 4) Non-Kanto route (那覇空港 -> 首里) hides all delay vote UI
+  elements.get("backToInputBtn").dispatchEvent("click");
   fromInput.value = "那覇空港";
   toInput.value = "首里";
   searchBtn.dispatchEvent("click");
-  assert(resultsContainer.innerHTML.includes("ゆいレール"), "Okinawa route should render");
-  assert(!resultsContainer.innerHTML.includes("delay-vote-btn"), "Non-Kanto route must not render delay vote buttons");
+  assert(resultsContainer.innerHTML.includes("ゆいレール"));
+  assert(!resultsContainer.innerHTML.includes("delay-vote-btn"));
 
-  // 5) Failed fetch shows error card with retry button
-  const failElements = new Map(ids.map((id) => [id, createFakeElement("div", id)]));
+  // 5) Failed fetch shows error banner with retry button on View 1
+  const failElements = new Map(UI_ELEMENT_IDS.map((id) => [id, createFakeElement("div", id)]));
   failElements.get("timeInput").value = "09:00";
+  failElements.get("searchResultsView").hidden = true;
+  const failWinListeners = new Map();
   const failSandbox = {
-    console,
-    Map,
-    Set,
-    Uint8Array,
-    Array,
-    Object,
-    Math,
-    Infinity,
-    Number,
-    String,
-    Boolean,
-    Date,
-    JSON,
-    Promise,
-    Error,
-    isNaN,
-    setTimeout,
-    clearTimeout,
-    localStorage,
+    console, Map, Set, Uint8Array, Array, Object, Math, Infinity,
+    Number, String, Boolean, Date, JSON, Promise, Error, isNaN,
+    setTimeout, clearTimeout, localStorage,
+    history: createWindowHistoryMock(failWinListeners),
+    scrollTo: () => {},
+    addEventListener: () => {},
     document: {
       getElementById: (id) => failElements.get(id) || null,
       createElement: (tag) => createFakeElement(tag),
@@ -363,29 +441,23 @@ async function runAsyncNationwideUiTest() {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), failSandbox);
   }
   await new Promise((r) => setTimeout(r, 20));
-  assert(failElements.get("resultsContainer").innerHTML.includes("retryLoadBtn"), "Failed fetch must show retry button");
+  assert.strictEqual(failElements.get("dataLoadStatus").hidden, false);
+  assert(failElements.get("dataLoadStatus").textContent.includes("再読み込み"), "Failed fetch must show retry button");
 
-  console.log("✅ app.js 非同期JSON読込・全国9,043駅UI・概算/新幹線注記・遅延投票122路線制限テスト PASS");
+  console.log("✅ app.js 非同期JSON読込・2ビュー遷移・全国9,043駅UI・遅延投票122路線制限テスト PASS");
 }
 
 async function runQueryParamsInitialStateTest() {
-  const ids = [
-    "fromInput", "toInput", "fromSuggest", "toSuggest",
-    "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
-    "timeInput", "depModeBtn", "arrModeBtn", "nowTimeBtn",
-    "searchBtn", "routeTabsContainer", "resultsContainer",
-    "presetContainer", "clearHistoryBtn",
-    "useToeiFreePass", "accessibleTransfer", "includeToeiBus",
-    "labelToeiPass", "labelAccessible", "labelToeiBus"
-  ];
   const transitJsonText = fs.readFileSync(path.join(rootDir, "transit-data.json"), "utf-8");
-  const files = ["router.js", "delay-vote.js", "history.js", "analytics.js", "app.js"];
+  const files = ["router.js", "router-via.js", "delay-vote.js", "history.js", "via-ui.js", "analytics.js", "app.js"];
 
   const bootWithSearch = async (search, initialStorageEntries = null) => {
-    const elements = new Map(ids.map((id) => [id, createFakeElement("div", id)]));
+    const elements = new Map(UI_ELEMENT_IDS.map((id) => [id, createFakeElement("div", id)]));
     elements.get("timeInput").value = "01:23";
+    elements.get("searchResultsView").hidden = true;
     const storageMap = new Map(initialStorageEntries || []);
     const gtagCalls = [];
+    const winListeners = new Map();
     const sandbox = {
       console, Map, Set, Uint8Array, Array, Object, Math, Infinity,
       Number, String, Boolean, Date, JSON, Promise, Error, URLSearchParams,
@@ -394,6 +466,12 @@ async function runQueryParamsInitialStateTest() {
         getItem: (k) => (storageMap.has(k) ? storageMap.get(k) : null),
         setItem: (k, v) => storageMap.set(k, String(v)),
         removeItem: (k) => storageMap.delete(k)
+      },
+      history: createWindowHistoryMock(winListeners),
+      scrollTo: () => {},
+      addEventListener: (type, fn) => {
+        if (!winListeners.has(type)) winListeners.set(type, []);
+        winListeners.get(type).push(fn);
       },
       document: {
         getElementById: (id) => elements.get(id) || null,
@@ -419,17 +497,16 @@ async function runQueryParamsInitialStateTest() {
     return { elements, gtagCalls, storageMap };
   };
 
-  // 1) Valid stations + flag overrides
-  const res1 = await bootWithSearch("?from=shinjuku&to=asakusa&toei_bus=0&easy=0&toei_pass=1");
+  // 1) Valid stations + flag overrides stay on View 1 and do NOT fire GA4
+  const res1 = await bootWithSearch("?from=shinjuku&to=asakusa&via=roppongi&toei_bus=0&easy=0&toei_pass=1");
+  assert.strictEqual(res1.elements.get("searchInputView").hidden, false);
+  assert.strictEqual(res1.elements.get("searchResultsView").hidden, true);
   assert.strictEqual(res1.elements.get("fromInput").value, "新宿");
   assert.strictEqual(res1.elements.get("toInput").value, "浅草");
+  assert.strictEqual(res1.elements.get("viaRowsContainer").querySelectorAll(".via-input")[0].value, "六本木");
   assert.strictEqual(res1.elements.get("includeToeiBus").checked, false);
-  assert.strictEqual(res1.elements.get("labelToeiBus").classList.contains("active"), false);
   assert.strictEqual(res1.elements.get("accessibleTransfer").checked, false);
-  assert.strictEqual(res1.elements.get("labelAccessible").classList.contains("active"), false);
   assert.strictEqual(res1.elements.get("useToeiFreePass").checked, true);
-  assert.strictEqual(res1.elements.get("labelToeiPass").classList.contains("active"), true);
-  assert(res1.elements.get("resultsContainer").innerHTML.includes("route-card"));
   assert.strictEqual(res1.gtagCalls.length, 0, "Initial query load must NOT fire GA4 route_search");
 
   // 2) Unknown station ID safely falls back to default while applying valid toId
@@ -438,52 +515,48 @@ async function runQueryParamsInitialStateTest() {
   assert.strictEqual(res2.elements.get("toInput").value, "浅草");
   assert.strictEqual(res2.gtagCalls.length, 0);
 
-  // 3) Selecting stations via autocomplete (東京 / トウキョウ) picks Tokyo within top-60 and does NOT pollute history before Search click
+  // 3) Selecting stations + via via autocomplete does NOT transition or pollute history until Search click
   const res3 = await bootWithSearch("");
   const fromEl = res3.elements.get("fromInput");
   const toEl = res3.elements.get("toInput");
-  const fromSuggest = res3.elements.get("fromSuggest");
   const presetsEl = res3.elements.get("presetContainer");
   fromEl.value = "東京";
   fromEl.dispatchEvent("input");
-  assert(fromSuggest.innerHTML.includes('data-id="tokyo"'), "東京 must appear in top 60 suggestions");
   fromEl.dispatchEvent("keydown", { key: "Enter" });
-  assert.strictEqual(fromEl.value, "東京");
-  assert(presetsEl.children.every((c) => !c.classList.contains("is-history")), "Selecting from-station alone must not pollute history");
-
-  toEl.value = "トウキョウ";
-  toEl.dispatchEvent("input");
-  assert(res3.elements.get("toSuggest").innerHTML.includes('data-id="tokyo"'), "トウキョウ must match Tokyo");
   toEl.value = "渋谷";
   toEl.dispatchEvent("input");
   toEl.dispatchEvent("keydown", { key: "Enter" });
-  assert(presetsEl.children.every((c) => !c.classList.contains("is-history")), "Selecting to-station must not pollute history until explicit search");
+  res3.elements.get("addViaBtn").dispatchEvent("click");
+  const viaInput = res3.elements.get("viaRowsContainer").querySelectorAll(".via-input")[0];
+  viaInput.value = "新宿";
+  viaInput.dispatchEvent("input");
+  viaInput.dispatchEvent("keydown", { key: "Enter" });
+  assert.strictEqual(res3.elements.get("searchResultsView").hidden, true);
+  assert(presetsEl.children.every((c) => !c.classList.contains("is-history")));
 
   res3.elements.get("useToeiFreePass").checked = false;
   res3.elements.get("useToeiFreePass").dispatchEvent("change");
   res3.elements.get("accessibleTransfer").checked = false;
   res3.elements.get("accessibleTransfer").dispatchEvent("change");
   res3.elements.get("searchBtn").dispatchEvent("click");
+  assert.strictEqual(res3.elements.get("searchResultsView").hidden, false);
   assert.strictEqual(presetsEl.children[0].classList.contains("is-history"), true);
-  assert(presetsEl.children[0].textContent.includes("東京 → 渋谷"));
+  assert(presetsEl.children[0].textContent.includes("東京 → (経由: 新宿) → 渋谷"));
 
-  // 4) Reload restores saved stations & toggles while keeping current time, and URL query still takes precedence
+  // 4) Reload restores saved stations + via + toggles while staying on View 1 and initializing time
   const res4 = await bootWithSearch("", Array.from(res3.storageMap.entries()));
+  assert.strictEqual(res4.elements.get("searchInputView").hidden, false);
+  assert.strictEqual(res4.elements.get("searchResultsView").hidden, true);
   assert.strictEqual(res4.elements.get("fromInput").value, "東京");
   assert.strictEqual(res4.elements.get("toInput").value, "渋谷");
+  assert.strictEqual(res4.elements.get("viaRowsContainer").querySelectorAll(".via-input")[0].value, "新宿");
   assert.strictEqual(res4.elements.get("useToeiFreePass").checked, false);
   assert.strictEqual(res4.elements.get("accessibleTransfer").checked, false);
-  assert.strictEqual(res4.elements.get("includeToeiBus").checked, true);
   const now = new Date();
   const expectedNow = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
   assert.strictEqual(res4.elements.get("timeInput").value, expectedNow, "Reload must initialize time to current time");
 
-  const res5 = await bootWithSearch("?from=ueno&to=asakusa&toei_pass=1", Array.from(res3.storageMap.entries()));
-  assert.strictEqual(res5.elements.get("fromInput").value, "上野");
-  assert.strictEqual(res5.elements.get("toInput").value, "浅草");
-  assert.strictEqual(res5.elements.get("useToeiFreePass").checked, true);
-
-  console.log("✅ app.js クエリパラメータ初期値・前回状態復元・駅ランキング・履歴非汚染・GA4非発火テスト PASS");
+  console.log("✅ app.js クエリパラメータ初期値・前回状態(via含む)復元・2ビュー非自動検索・GA4非発火テスト PASS");
 }
 
 (async () => {

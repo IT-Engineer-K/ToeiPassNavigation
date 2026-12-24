@@ -8,7 +8,9 @@ const path = require("path");
 const {
   ROUTE_HISTORY_STORAGE_KEY,
   SEARCH_STATE_STORAGE_KEY,
+  FAVORITE_VIA_STORAGE_KEY,
   createRouteHistoryManager,
+  createFavoriteViaManager,
   createSearchStateManager,
   normalizeSearchText,
   buildStationSearchIndex,
@@ -109,12 +111,28 @@ function runTests() {
       { from: "shinjuku", to: "kanda", updatedAt: 1 }
     ])
   );
-  assert.deepStrictEqual(manager.loadHistory(), [{ from: "shinjuku", to: "kanda", updatedAt: 2 }]);
+  assert.deepStrictEqual(manager.loadHistory(), [{ from: "shinjuku", to: "kanda", via: [], updatedAt: 2 }]);
+
+  // 7b) Via history entries: separate dedup keys by via list, format labels with via, clean invalid vias
+  manager.clearHistory();
+  manager.recordSearch("musashi_koganei", "roppongi", 1000);
+  manager.recordSearch("musashi_koganei", "roppongi", ["shinjuku", "bad_id", "musashi_koganei", "kanda", "shinjuku"], 2000);
+  const viaHistory = manager.loadHistory();
+  assert.strictEqual(viaHistory.length, 2);
+  assert.deepStrictEqual(viaHistory[0], {
+    from: "musashi_koganei",
+    to: "roppongi",
+    via: ["shinjuku", "kanda"],
+    updatedAt: 2000
+  });
+  const quickWithVia = manager.buildQuickQueries(presets, getStationName);
+  assert.strictEqual(quickWithVia[0].label, "武蔵小金井 → (経由: 新宿・神田) → 六本木");
+  assert.deepStrictEqual(quickWithVia[0].via, ["shinjuku", "kanda"]);
 
   manager.clearHistory();
   assert.deepStrictEqual(manager.loadHistory(), []);
 
-  // 8) SearchStateManager saves, loads, sanitizes, and preserves valid station pair on partial same-station update
+  // 8) SearchStateManager saves, loads, sanitizes, and preserves valid station pair + via list
   const stateManager = createSearchStateManager({ storage });
   assert.deepStrictEqual(stateManager.loadState(), {});
   stateManager.saveState({
@@ -122,6 +140,7 @@ function runTests() {
     fromName: "東京",
     to: "shinjuku",
     toName: "新宿",
+    via: ["kanda", "tokyo", "shinjuku", "ueno", "kanda", "otemachi", "asakusa"],
     useToeiFreePass: false,
     accessibleTransfer: false,
     includeToeiBus: true
@@ -131,6 +150,7 @@ function runTests() {
     fromName: "東京",
     to: "shinjuku",
     toName: "新宿",
+    via: ["kanda", "ueno", "otemachi"],
     useToeiFreePass: false,
     accessibleTransfer: false,
     includeToeiBus: true
@@ -138,6 +158,32 @@ function runTests() {
   storage.setItem(SEARCH_STATE_STORAGE_KEY, "{broken");
   assert.deepStrictEqual(stateManager.loadState(), {});
   stateManager.clearState();
+
+  // 8b) FavoriteViaManager: max 5 cap, toggle, remove, invalid ID guard, corrupted JSON tolerance
+  const favManager = createFavoriteViaManager({
+    storage,
+    isValidStationId: (id) => validStations.has(id)
+  });
+  assert.deepStrictEqual(favManager.loadFavorites(), []);
+  favManager.addFavorite("unknown_station");
+  assert.deepStrictEqual(favManager.loadFavorites(), []);
+  favManager.addFavorite("shinjuku");
+  favManager.addFavorite("kanda");
+  favManager.addFavorite("asakusa");
+  favManager.addFavorite("otemachi");
+  favManager.addFavorite("roppongi");
+  favManager.addFavorite("musashi_koganei"); // 6th pushes oldest out, keeping max 5
+  assert.strictEqual(favManager.loadFavorites().length, 5);
+  assert.deepStrictEqual(favManager.loadFavorites(), ["kanda", "asakusa", "otemachi", "roppongi", "musashi_koganei"]);
+  favManager.toggleFavorite("kanda");
+  assert.deepStrictEqual(favManager.loadFavorites(), ["asakusa", "otemachi", "roppongi", "musashi_koganei"]);
+  favManager.toggleFavorite("shinjuku");
+  assert.deepStrictEqual(favManager.loadFavorites(), ["asakusa", "otemachi", "roppongi", "musashi_koganei", "shinjuku"]);
+  favManager.removeFavorite("otemachi");
+  assert.deepStrictEqual(favManager.loadFavorites(), ["asakusa", "roppongi", "musashi_koganei", "shinjuku"]);
+  storage.setItem(FAVORITE_VIA_STORAGE_KEY, "{broken");
+  assert.deepStrictEqual(favManager.loadFavorites(), []);
+  favManager.clearFavorites();
 
   // 9) Station search ranking + Katakana normalization on full 9,043-station dataset
   const transit = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "transit-data.json"), "utf-8"));

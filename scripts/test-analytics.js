@@ -332,8 +332,12 @@ function createInteractiveFakeElement(tagName, id = "") {
 
 async function testAppIntegrationAnalytics() {
   const ids = [
+    "searchInputView", "searchResultsView", "backToInputBtn",
+    "resultsConditionSummary", "resultsConditionMeta",
     "fromInput", "toInput", "fromSuggest", "toSuggest",
     "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
+    "viaRowsContainer", "addViaBtn", "favoriteViaSection", "favoriteViaContainer",
+    "formValidationBox", "dataLoadStatus",
     "timeInput", "depModeBtn", "arrModeBtn", "nowTimeBtn",
     "searchBtn", "routeTabsContainer", "resultsContainer",
     "presetContainer", "clearHistoryBtn",
@@ -391,6 +395,9 @@ async function testAppIntegrationAnalytics() {
     setTimeout,
     clearTimeout,
     localStorage,
+    history: { state: null, pushState() {}, back() {} },
+    scrollTo: () => {},
+    addEventListener: () => {},
     document: {
       getElementById: (id) => elements.get(id) || null,
       createElement: (tag) => createInteractiveFakeElement(tag),
@@ -405,87 +412,78 @@ async function testAppIntegrationAnalytics() {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
 
-  for (const file of ["router.js", "delay-vote.js", "history.js", "analytics.js", "app.js"]) {
+  for (const file of ["router.js", "router-via.js", "delay-vote.js", "history.js", "via-ui.js", "analytics.js", "app.js"]) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
   }
 
-  // Wait for async transit-data.json load and initial automatic search
+  // Wait for async transit-data.json load (Phase 2 must NOT auto-search)
   await new Promise((r) => setTimeout(r, 40));
-  assert.strictEqual(gtagCalls.length, 0, "Initial load auto-search must NOT fire route_search");
+  assert.strictEqual(gtagCalls.length, 0, "Initial load must NOT fire route_search");
 
   const fromInput = elements.get("fromInput");
   const toInput = elements.get("toInput");
   const searchBtn = elements.get("searchBtn");
   const swapBtn = elements.get("swapBtn");
   const homeQuickBtn = elements.get("homeQuickBtn");
+  const backToInputBtn = elements.get("backToInputBtn");
   const presetContainer = elements.get("presetContainer");
   const useToeiFreePass = elements.get("useToeiFreePass");
   const arrModeBtn = elements.get("arrModeBtn");
   const routeTabsContainer = elements.get("routeTabsContainer");
   const resultsContainer = elements.get("resultsContainer");
 
-  // 1) Manual search -> trigger_type: "manual"
+  // 1) Swap / Home / Option changes on View 1 must NOT auto-search or fire GA4
+  await swapBtn.dispatchEvent("click");
+  await homeQuickBtn.dispatchEvent("click");
+  useToeiFreePass.checked = false;
+  await useToeiFreePass.dispatchEvent("change");
+  await arrModeBtn.dispatchEvent("click");
+  assert.strictEqual(gtagCalls.length, 0, "Input updates on View 1 must NOT auto-search");
+
+  // 2) Manual search -> trigger_type: "manual" (carries updated options)
   fromInput.value = "新宿";
   toInput.value = "神田";
   await searchBtn.dispatchEvent("click");
   assert.strictEqual(gtagCalls.length, 1);
   assert.strictEqual(gtagCalls[0][1], "route_search");
   assert.strictEqual(gtagCalls[0][2].trigger_type, "manual");
+  assert.strictEqual(gtagCalls[0][2].use_toei_pass, false);
+  assert.strictEqual(gtagCalls[0][2].time_mode, "arrival");
   assert(gtagCalls[0][2].result_count >= 1);
 
-  // 2) Swap button -> trigger_type: "quick"
-  await swapBtn.dispatchEvent("click");
-  assert.strictEqual(gtagCalls.length, 2);
-  assert.strictEqual(gtagCalls[1][2].trigger_type, "quick");
-
-  // 3) Home button -> trigger_type: "quick"
-  await homeQuickBtn.dispatchEvent("click");
-  assert.strictEqual(gtagCalls.length, 3);
-  assert.strictEqual(gtagCalls[2][2].trigger_type, "quick");
-
-  // 4) History chip -> trigger_type: "history"
+  // 3) History chip -> trigger_type: "history"
+  await backToInputBtn.dispatchEvent("click");
   const historyChip = presetContainer.children.find((c) => c.classList.contains("is-history"));
   assert(historyChip, "History chip should exist");
   await historyChip.dispatchEvent("click");
-  assert.strictEqual(gtagCalls.length, 4);
-  assert.strictEqual(gtagCalls[3][2].trigger_type, "history");
+  assert.strictEqual(gtagCalls.length, 2);
+  assert.strictEqual(gtagCalls[1][2].trigger_type, "history");
 
-  // 5) Preset chip -> trigger_type: "preset"
+  // 4) Preset chip -> trigger_type: "preset"
+  await backToInputBtn.dispatchEvent("click");
   const presetChip = presetContainer.children.find((c) => !c.classList.contains("is-history"));
   assert(presetChip, "Preset chip should exist");
   await presetChip.dispatchEvent("click");
-  assert.strictEqual(gtagCalls.length, 5);
-  assert.strictEqual(gtagCalls[4][2].trigger_type, "preset");
+  assert.strictEqual(gtagCalls.length, 3);
+  assert.strictEqual(gtagCalls[2][2].trigger_type, "preset");
 
-  // 6) Option toggle & arrival mode -> trigger_type: "option"
-  useToeiFreePass.checked = false;
-  await useToeiFreePass.dispatchEvent("change");
-  assert.strictEqual(gtagCalls.length, 6);
-  assert.strictEqual(gtagCalls[5][2].trigger_type, "option");
-  assert.strictEqual(gtagCalls[5][2].use_toei_pass, false);
-
-  await arrModeBtn.dispatchEvent("click");
-  assert.strictEqual(gtagCalls.length, 7);
-  assert.strictEqual(gtagCalls[6][2].trigger_type, "option");
-  assert.strictEqual(gtagCalls[6][2].time_mode, "arrival");
-
-  // 7) Route tab select -> route_tab_select
+  // 5) Route tab select -> route_tab_select
   const tabs = routeTabsContainer.querySelectorAll(".route-tab");
   assert(tabs.length > 0, "Route tabs should be rendered");
   const targetTab = tabs[tabs.length > 1 ? 1 : 0];
   await targetTab.dispatchEvent("click");
-  assert.strictEqual(gtagCalls.length, 8);
-  assert.strictEqual(gtagCalls[7][1], "route_tab_select");
-  assert.strictEqual(gtagCalls[7][2].route_index, Number(targetTab.getAttribute("data-idx")));
-  assert(analyticsApi.ALLOWED_MODE_LABELS.has(gtagCalls[7][2].mode_label));
+  assert.strictEqual(gtagCalls.length, 4);
+  assert.strictEqual(gtagCalls[3][1], "route_tab_select");
+  assert.strictEqual(gtagCalls[3][2].route_index, Number(targetTab.getAttribute("data-idx")));
+  assert(analyticsApi.ALLOWED_MODE_LABELS.has(gtagCalls[3][2].mode_label));
 
-  // 8) Delay vote submit -> delay_vote_submit without lineId
+  // 6) Delay vote submit -> delay_vote_submit without lineId
   const voteButtons = resultsContainer.querySelectorAll(".delay-vote-btn");
   assert(voteButtons.length > 0, "Delay vote buttons should be rendered on Kanto route");
   await voteButtons[0].dispatchEvent("click");
-  assert.strictEqual(gtagCalls.length, 9);
-  assert.strictEqual(gtagCalls[8][1], "delay_vote_submit");
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(gtagCalls[8][2])), {
+  assert.strictEqual(gtagCalls.length, 5);
+  assert.strictEqual(gtagCalls[4][1], "delay_vote_submit");
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(gtagCalls[4][2])), {
     vote_status: "delay",
     result_state: "ok"
   });
