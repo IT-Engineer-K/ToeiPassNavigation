@@ -12,8 +12,6 @@
       '<svg class="rl-chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>',
     stepSep:
       '<svg class="rl-step-sep-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>',
-    alert:
-      '<svg class="rl-delay-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
     walk:
       '<svg class="rl-walk-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><path d="M9 20l2-6 3 2v4"></path><path d="M14 14l-2-4-3 2"></path></svg>'
   };
@@ -54,19 +52,6 @@
       if (backToListBtn) backToListBtn.hidden = !isDetail;
       if (routeListSection) routeListSection.hidden = isDetail;
       if (resultsContainer) resultsContainer.hidden = !isDetail;
-    }
-
-    function hasDelayOnRoute(route) {
-      const dvm = win && win.DelayVoteManager;
-      if (!dvm || !dvm.isConfigured() || typeof dvm.getDelayInfo !== "function") return false;
-      const segs = Array.isArray(route && route.segments) ? route.segments : [];
-      for (let i = 0; i < segs.length; i++) {
-        const lid = segs[i].lineId;
-        if (!lid || lid === "TRANSFER_WALK_LINE") continue;
-        if (typeof dvm.isLineSupported === "function" && !dvm.isLineSupported(lid)) continue;
-        if (dvm.getDelayInfo(lid)) return true;
-      }
-      return false;
     }
 
     function renderLineSummaryHtml(route) {
@@ -156,9 +141,6 @@
         const badgesHtml = (route.badges || [])
           .map((b) => `<span class="badge" style="background:${escapeHtml(b.color)}">${escapeHtml(b.text)}</span>`)
           .join("");
-        const delayHtml = hasDelayOnRoute(route)
-          ? `<span class="rl-delay-pill">${SVG_ICONS.alert}<span>遅延報告</span></span>`
-          : "";
         const fareClass = route.totalFare === 0 ? "rl-fare is-free" : "rl-fare";
         const approxTag = notes.hasApproxFare ? '<span class="rl-tag-approx">概算</span>' : "";
         const surchargeTag = notes.hasShinkansen ? '<span class="rl-tag-surcharge">特急別</span>' : "";
@@ -175,7 +157,6 @@
               <span class="rl-rank${rank === 1 ? " is-top" : ""}">${rank}</span>
               <span class="rl-time-range">${escapeHtml(route.departTime)} → ${escapeHtml(route.arriveTime)}</span>
               <span class="rl-duration">${route.totalMinutes}分</span>
-              ${delayHtml}
             </div>
             <div class="rl-row-mid">
               <span class="${fareClass}">${notes.hasApproxFare ? "約" : ""}${route.totalFare}円</span>

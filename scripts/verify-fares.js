@@ -116,23 +116,7 @@ function verifyOperatorTableBoundaries(api) {
     ["SEIBU", 24.6, "ic", 402],
     ["SEIBU", 24.6, "ticket", 410],
     ["SEIBU", 80.0, "ic", 800],
-    // JR北海道 (JR_HOKKAIDO, 2025-04-01)
-    ["JR_HOKKAIDO", 3.0, "ic", 210],
-    ["JR_HOKKAIDO", 33.7, "ic", 800],
-    ["JR_HOKKAIDO", 136.8, "ic", 3080],
-    ["JR_HOKKAIDO", 480.0, "ticket", 8800],
-    ["JR_HOKKAIDO", 520.0, "ticket", 9460],
-    // JR九州 (JR_KYUSHU, 2025-04-01)
-    ["JR_KYUSHU", 3.0, "ic", 200],
-    ["JR_KYUSHU", 35.7, "ic", 870],
-    ["JR_KYUSHU", 80.0, "ticket", 1730],
-    ["JR_KYUSHU", 100.0, "ticket", 2130],
-    ["JR_KYUSHU", 200.0, "ticket", 4180],
-    ["JR_KYUSHU", 400.0, "ticket", 7700],
-    // JR四国 (2023-04-01) / JR東海 / JR西日本
-    ["JR_SHIKOKU", 3.0, "ic", 190],
-    ["JR_SHIKOKU", 10.0, "ic", 280],
-    ["JR_WEST", 3.0, "ic", 150],
+    // JR東海 (1都6県内 東海道新幹線利用時 基礎テーブル)
     ["JR_CENTRAL", 6.0, "ic", 190],
     // 関東大手・準大手私鉄 (2023〜2026改定・バリアフリー料金込)
     ["KEIO", 8.0, "ic", 188],
@@ -146,17 +130,7 @@ function verifyOperatorTableBoundaries(api) {
     ["HOKUSO", 3.0, "ic", 188],
     ["TOYO_RAPID", 5.0, "ic", 293],
     ["TOKYO_MONORAIL", 17.0, "ic", 519],
-    ["SHONAN_MONORAIL", 2.0, "ic", 220],
-    // 全国主要私鉄・公営 (2023〜2026改定)
-    ["KEIHAN", 3.0, "ic", 180],
-    ["NISHITETSU", 3.0, "ic", 180],
-    ["MEITETSU", 3.0, "ic", 180],
-    ["KINTETSU", 3.0, "ic", 180],
-    ["NANKAI", 3.0, "ic", 180],
-    ["HANKYU", 4.0, "ic", 170],
-    ["HANSHIN", 4.0, "ic", 160],
-    ["OSAKA_METRO", 3.0, "ic", 190],
-    ["HIROSHIMA_TRAM", 10.0, "ic", 240]
+    ["SHONAN_MONORAIL", 2.0, "ic", 220]
   ];
 
   for (const [opId, km, fareType, expected] of cases) {
@@ -172,17 +146,6 @@ function verifyOperatorTableBoundaries(api) {
     220,
     "JR_EAST_LOCAL (JR_HACHIKO 8km) must be 220"
   );
-
-  // JR西日本 京阪神拡大電車特定区間 (2025-04-01 鉄道駅BF+10円込) 16〜400km
-  const jrwUrbanCases = [
-    [20.0, 330], [25.0, 420], [30.0, 500], [35.0, 590],
-    [40.0, 670], [45.0, 760], [50.0, 850], [60.0, 970],
-    [100.0, 1650], [200.0, 3210], [400.0, 6290]
-  ];
-  for (const [km, expected] of jrwUrbanCases) {
-    const actual = api.calculateOperatorFare("JR_WEST", km, { useToeiFreePass: false, fareType: "ic" }, "JR_WEST_TOUKAIDOUSEN", "urban");
-    assert.strictEqual(actual, expected, `JR_WEST urban (${km}km): expected ¥${expected}, got ¥${actual}`);
-  }
 
   // 京成松戸線 (2023-10-01 別運賃表)
   const matsudCases = [
@@ -207,7 +170,7 @@ function verifyOperatorTableBoundaries(api) {
     assert.strictEqual(actual, expected, `HAKONE_CABLE (${km}km): expected ¥${expected}, got ¥${actual}`);
   }
 
-  console.log(`✅ 主要事業者 運賃テーブル境界値検証 PASS (${cases.length + 1 + jrwUrbanCases.length + matsudCases.length + cableCases.length}件)`);
+  console.log(`✅ 首都圏1都6県 運賃テーブル境界値検証 PASS (${cases.length + 1 + matsudCases.length + cableCases.length}件)`);
 }
 
 function verifyMusashiKoganeiToKitaSenjuFiveRoutes(data, api) {
@@ -344,42 +307,6 @@ function verifyReferenceRoutes(data, api) {
       expectedFare: 410
     },
     {
-      name: "JR北海道 札幌→小樽 (函館本線)",
-      fromId: "sapporo_2",
-      toId: "otaru",
-      lineIds: ["JR_HOKKAIDO_HAKODATESEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 800
-    },
-    {
-      name: "JR北海道 札幌→旭川 (函館本線)",
-      fromId: "sapporo_2",
-      toId: "asahikawa",
-      lineIds: ["JR_HOKKAIDO_HAKODATESEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 3080
-    },
-    {
-      name: "JR九州 博多→久留米 (鹿児島本線)",
-      fromId: "hakata",
-      toId: "kurume",
-      lineIds: ["JR_KYUSHU_KAGOSHIMASEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 870
-    },
-    {
-      name: "JR九州 博多→小倉 (鹿児島本線)",
-      fromId: "hakata",
-      toId: "kokura",
-      lineIds: ["JR_KYUSHU_KAGOSHIMASEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 1510
-    },
-    {
       name: "都営大江戸線 東中野→上野御徒町 (パスOFF)",
       fromId: "higashi_nakano",
       toId: "ueno_okachimachi",
@@ -432,51 +359,6 @@ function verifyReferenceRoutes(data, api) {
       fareType: "ic",
       useToeiFreePass: false,
       expectedFare: 180
-    },
-    {
-      name: "Osaka Metro コスモスクエア→夢洲 (+90円加算)",
-      fromId: "cosmosquare",
-      toId: "yumeshima",
-      lineIds: ["OSAKA_METRO_4GOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 330
-    },
-    {
-      name: "南海 泉佐野→関西空港 (+230円加算)",
-      fromId: "izumisano",
-      toId: "kansai_airport",
-      lineIds: ["NANKAI_KUUKOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 520
-    },
-    {
-      name: "JR北海道 南千歳→新千歳空港 (+20円加算)",
-      fromId: "minami_chitose",
-      toId: "new_chitose_airport",
-      lineIds: ["JR_HOKKAIDO_CHITOSESEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 230
-    },
-    {
-      name: "JR西日本 大阪→三ノ宮 (東海道線・京阪神拡大電車特定区間 BF込)",
-      fromId: "osaka",
-      toId: "sannomiya_2",
-      lineIds: ["JR_WEST_TOUKAIDOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 590
-    },
-    {
-      name: "JR西日本 大阪→京都 (東海道線・京阪神拡大電車特定区間 BF込)",
-      fromId: "osaka",
-      toId: "kyoto",
-      lineIds: ["JR_WEST_TOUKAIDOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 760
     },
     {
       name: "京成松戸線 松戸→新鎌ヶ谷 (2023-10-01別表 IC)",
@@ -567,114 +449,6 @@ function verifyReferenceRoutes(data, api) {
       fareType: "ticket",
       useToeiFreePass: false,
       expectedFare: 1060
-    },
-    {
-      name: "京阪 淀屋橋→出町柳 (鴨東線+60円加算)",
-      fromId: "yodoyabashi",
-      toId: "demachiyanagi",
-      lineIds: ["KEIHAN_KEIHANHONSEN", "KEIHAN_OUTOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 550
-    },
-    {
-      name: "京阪 京橋→中之島 (中之島線+60円加算)",
-      fromId: "kyobashi_2",
-      toId: "nakanoshima_3",
-      lineIds: ["KEIHAN_KEIHANHONSEN", "KEIHAN_NAKANOSHIMASEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 300
-    },
-    {
-      name: "近鉄けいはんな線 長田→荒本 (+40円加算)",
-      fromId: "nagata_2",
-      toId: "aramoto",
-      lineIds: ["KINTETSU_KEIHANNASEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 220
-    },
-    {
-      name: "近鉄けいはんな線 荒本→学研奈良登美ヶ丘 (+110円加算)",
-      fromId: "aramoto",
-      toId: "gakken_nara_tomigaoka",
-      lineIds: ["KINTETSU_KEIHANNASEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 540
-    },
-    {
-      name: "近鉄けいはんな線 長田→学研奈良登美ヶ丘 (+130円加算)",
-      fromId: "nagata_2",
-      toId: "gakken_nara_tomigaoka",
-      lineIds: ["KINTETSU_KEIHANNASEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 620
-    },
-    {
-      name: "南海空港線 りんくうタウン→関西空港 (特定運賃370円)",
-      fromId: "rinku_town",
-      toId: "kansai_airport",
-      lineIds: ["NANKAI_KUUKOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 370
-    },
-    {
-      name: "南海 難波→関西空港 (+230円加算)",
-      fromId: "namba_2",
-      toId: "kansai_airport",
-      lineIds: ["NANKAI_NANKAIHONSEN", "NANKAI_KUUKOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 970
-    },
-    {
-      name: "JR東海 名古屋→金山 (特定+名古屋BF+10円)",
-      fromId: "nagoya",
-      toId: "kanayama",
-      lineIds: ["JR_CENTRAL_TOUKAIDOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 180
-    },
-    {
-      name: "JR東海 名古屋→岐阜 (特定+名古屋BF+10円)",
-      fromId: "nagoya",
-      toId: "gifu",
-      lineIds: ["JR_CENTRAL_TOUKAIDOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 480
-    },
-    {
-      name: "JR東海 名古屋→多治見 (名古屋BF+10円)",
-      fromId: "nagoya",
-      toId: "tajimi",
-      lineIds: ["JR_CENTRAL_CHUUOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 690
-    },
-    {
-      name: "JR東海 大府→武豊 (名古屋BF+10円)",
-      fromId: "obu",
-      toId: "taketoyo",
-      lineIds: ["JR_CENTRAL_TAKETOYOSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 340
-    },
-    {
-      name: "JR東海 静岡→浜松 (名古屋BF対象外)",
-      fromId: "shizuoka",
-      toId: "hamamatsu",
-      lineIds: ["JR_CENTRAL_TOUKAIDOUSEN"],
-      fareType: "ic",
-      useToeiFreePass: false,
-      expectedFare: 1340
     }
   ];
 
@@ -690,45 +464,24 @@ function verifyReferenceRoutes(data, api) {
       `${tc.name}: expected ¥${tc.expectedFare}, got ¥${route.totalFare} (${route.totalKm}km)`
     );
   }
-  // 京阪 鴨東線＋中之島線通し乗車で加算上限60円（重複加算なし）を検証
-  const keihanThroughSteps = [
-    ...findLineRestrictedPath(edges, "demachiyanagi", "sanjo", ["KEIHAN_OUTOUSEN"]),
-    ...findLineRestrictedPath(edges, "sanjo", "temmabashi", ["KEIHAN_KEIHANHONSEN"]),
-    ...findLineRestrictedPath(edges, "temmabashi", "nakanoshima_3", ["KEIHAN_NAKANOSHIMASEN"])
-  ];
-  const keihanThroughRoute = api.evaluatePath(keihanThroughSteps, { useToeiFreePass: false, fareType: "ic" });
-  assert.strictEqual(keihanThroughRoute.totalFare, 560, `KEIHAN 出町柳->中之島 expected 560 (53km 500 + max 60), got ${keihanThroughRoute.totalFare}`);
 
-  // searchRoutes でも addOnTable / bfZoneAddOn / specialFare が一致することを検証
-  const keihannaSearch = api.searchRoutes("nagata_2", "gakken_nara_tomigaoka", { useToeiFreePass: false, fareType: "ic" });
-  assert(keihannaSearch.some((r) => r.totalFare === 620), "searchRoutes(長田->学研奈良登美ヶ丘) must include 620");
-  const jrcSearch = api.searchRoutes("nagoya", "tajimi", { useToeiFreePass: false, fareType: "ic" });
-  assert(jrcSearch.some((r) => r.totalFare === 690), "searchRoutes(名古屋->多治見) must include 690 (with Nagoya BF+10)");
-
-  console.log(`✅ 主要基準区間 運賃検証 PASS (${referenceCases.length + 3}区間)`);
+  console.log(`✅ 主要基準区間 運賃検証 PASS (${referenceCases.length}区間)`);
 }
 
 function verifyFareAccuracyAndMetadata(data, api) {
-  assert.strictEqual(data.operators.JR_SHIKOKU.fareUpdatedAt, "2023-05-20", "JR_SHIKOKU fareUpdatedAt must be 2023-05-20");
-  assert.strictEqual(data.operators.JR_CENTRAL.fareUpdatedAt, "2024-04-01", "JR_CENTRAL fareUpdatedAt must be 2024-04-01");
   assert.strictEqual(data.lines.KEISEI_MATSUDO.separateFareGroup, true, "KEISEI_MATSUDO must have separateFareGroup=true");
   assert.strictEqual(data.lines.HAKONE_CABLE.separateFareGroup, true, "HAKONE_CABLE must have separateFareGroup=true");
   assert.strictEqual(data.lines.HAKONE_CABLE.fareAccuracy, "estimated", "HAKONE_CABLE must carry fareAccuracy=estimated");
-  assert.strictEqual(data.lines.NANKAI_SEMBOKUSEN.fareAccuracy, "estimated", "NANKAI_SEMBOKUSEN must carry fareAccuracy=estimated");
 
   const expectedExactOps = [
     "TOEI", "TOEI_BUS", "METRO", "JR", "SEIBU", "TOBU", "TOKYU", "ODAKYU", "KEIKYU",
     "KEISEI", "MIR", "YURIKAMOME", "TWR", "HOKUSO", "TOYO_RAPID", "SAITAMA_RAILWAY",
     "MINATOMIRAI", "YOKOHAMA_SUBWAY", "ENODEN", "SHONAN_MONORAIL", "TOKYO_MONORAIL",
-    "CHIBA_MONORAIL", "SHIBAYAMA", "RYUTETSU", "DISNEY_RESORT", "YAMAMAN",
-    "OSAKA_METRO", "KYOTO_SUBWAY", "NAGOYA_SUBWAY", "FUKUOKA_SUBWAY", "SAPPORO_SUBWAY",
-    "SENDAI_SUBWAY", "NANKAI", "NISHITETSU", "HIROSHIMA_TRAM"
+    "CHIBA_MONORAIL", "SHIBAYAMA", "RYUTETSU", "DISNEY_RESORT", "YAMAMAN"
   ];
   const expectedEstimatedOps = [
     "KEIO", "SOTETSU", "HAKONE_TOZAN",
-    "NEW_SHUTTLE", "SEASIDE_LINE", "KEIO_BUS", "TAMA_MONORAIL", "KOBE_SUBWAY",
-    "KINTETSU", "HANKYU", "HANSHIN", "MEITETSU", "KEIHAN",
-    "JR_CENTRAL", "JR_WEST", "JR_HOKKAIDO", "JR_KYUSHU", "JR_SHIKOKU"
+    "NEW_SHUTTLE", "SEASIDE_LINE", "KEIO_BUS", "TAMA_MONORAIL", "JR_CENTRAL"
   ];
   for (const opId of expectedExactOps) {
     assert.strictEqual(data.operators[opId].fareAccuracy, "exact", `${opId} must have fareAccuracy=exact`);
@@ -750,12 +503,6 @@ function verifyFareAccuracyAndMetadata(data, api) {
     straddleRoute.segments.every((s) => s.fareAccuracy === "estimated"),
     "JR trunk + local straddle must downgrade segment fareAccuracy to estimated"
   );
-
-  const jrwRoute = api.evaluatePath(
-    findLineRestrictedPath(edges, "osaka", "sannomiya_2", ["JR_WEST_TOUKAIDOUSEN"]),
-    { useToeiFreePass: false, fareType: "ic" }
-  );
-  assert.strictEqual(jrwRoute.segments[0].fareAccuracy, "estimated", "JR_WEST segment must carry fareAccuracy=estimated");
 
   const matsudRoute = api.evaluatePath(
     findLineRestrictedPath(edges, "matsudo", "keisei_tsudanuma", ["KEISEI_MATSUDO"]),

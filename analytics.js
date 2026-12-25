@@ -5,8 +5,6 @@
   const ALLOWED_TRIGGER_TYPES = new Set(["manual", "preset", "history", "quick", "option"]);
   const ALLOWED_TIME_MODES = new Set(["departure", "arrival"]);
   const ALLOWED_MODE_LABELS = new Set(["最安", "最速", "乗換少", "標準"]);
-  const ALLOWED_VOTE_STATUSES = new Set(["delay", "normal"]);
-  const ALLOWED_RESULT_STATES = new Set(["ok", "rate_limited", "error"]);
   const ALLOWED_GUIDE_SLUGS = new Set([
     "top",
     "guides-index",
@@ -93,20 +91,6 @@
       return sendEvent("route_tab_select", safeParams);
     }
 
-    function trackDelayVote(rawParams = {}) {
-      if (!rawParams || typeof rawParams !== "object") {
-        return false;
-      }
-      if (!ALLOWED_VOTE_STATUSES.has(rawParams.vote_status)) {
-        return false;
-      }
-      const safeParams = {
-        vote_status: rawParams.vote_status,
-        result_state: ALLOWED_RESULT_STATES.has(rawParams.result_state) ? rawParams.result_state : "error"
-      };
-      return sendEvent("delay_vote_submit", safeParams);
-    }
-
     function trackGuideCta(rawParams = {}) {
       if (!rawParams || typeof rawParams !== "object") {
         return false;
@@ -165,7 +149,6 @@
       isEnabled,
       trackSearch,
       trackTabSelect,
-      trackDelayVote,
       trackGuideCta,
       bindGuideCtaTracking
     };
@@ -176,8 +159,6 @@
     ALLOWED_TRIGGER_TYPES,
     ALLOWED_TIME_MODES,
     ALLOWED_MODE_LABELS,
-    ALLOWED_VOTE_STATUSES,
-    ALLOWED_RESULT_STATES,
     ALLOWED_GUIDE_SLUGS,
     ALLOWED_CTA_TYPES,
     isLocalEnvironment,

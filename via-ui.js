@@ -432,7 +432,7 @@
         spinner.className = "loading-spinner-inline";
         spinner.setAttribute("aria-hidden", "true");
         const msg = doc.createElement("span");
-        msg.textContent = "全国路線データを読み込み中...";
+        msg.textContent = "首都圏路線データを読み込み中...";
         dataLoadStatus.appendChild(spinner);
         dataLoadStatus.appendChild(msg);
       } else if (error) {

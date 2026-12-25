@@ -268,7 +268,7 @@ function testI18nPreservation() {
     }
   }
   const stBundle = JSON.parse(fs.readFileSync(apiStationsPath, "utf-8"));
-  assert(stBundle.count >= 8980, `Expected >= 8980 nationwide stations, got ${stBundle.count}`);
+  assert(stBundle.count >= 1900 && stBundle.count <= 2100, `Expected Kanto 1都6県 ~1960 stations, got ${stBundle.count}`);
   assert(stBundle.stations[0].names && stBundle.stations[0].names.en, "api/v1/stations.json must retain 5-language names");
   console.log(`✅ 5言語マップ (names / areas / barrierFrees / dirHints) 保持検証 PASS (${stBundle.count}駅)`);
 }
@@ -276,9 +276,9 @@ function testI18nPreservation() {
 function testKantoAndNationwideData() {
   const transitPath = path.join(rootDir, "transit-data.json");
   const bundle = JSON.parse(fs.readFileSync(transitPath, "utf-8"));
-  assert(bundle.stations.length >= 8980 && bundle.stations.length <= 9100, `Unexpected nationwide station count: ${bundle.stations.length}`);
-  assert(Object.keys(bundle.operators).length >= 165, `Expected >= 165 operators, got ${Object.keys(bundle.operators).length}`);
-  assert(Object.keys(bundle.lines).length >= 580, `Expected >= 580 lines, got ${Object.keys(bundle.lines).length}`);
+  assert(bundle.stations.length >= 1900 && bundle.stations.length <= 2100, `Unexpected Kanto station count: ${bundle.stations.length}`);
+  assert(Object.keys(bundle.operators).length >= 45, `Expected >= 45 Kanto operators, got ${Object.keys(bundle.operators).length}`);
+  assert(Object.keys(bundle.lines).length >= 145, `Expected >= 145 Kanto lines, got ${Object.keys(bundle.lines).length}`);
 
   const seenIds = new Set();
   const seenNames = new Set();
@@ -352,30 +352,31 @@ function testKantoAndNationwideData() {
   assert.strictEqual(connected.size, bundle.stations.length, "All stations must be connected (0 isolated)");
   assert.strictEqual(bundle.edges.filter((e) => e.line === "JR_YAMANOTE").length, 31, "JR_YAMANOTE should have 31 edges");
 
-  // 5. 全国代表経路・同名異駅・新幹線テスト
+  // 5. 首都圏（1都6県）代表経路・同名異駅・圏外除外テスト
   const byName = new Map(bundle.stations.map((s) => [s.name, s]));
   for (const [fromName, toName] of [
-    ["東京", "新大阪"],
-    ["東京", "博多"],
-    ["東京", "札幌"],
-    ["博多", "天神"],
-    ["高田（新潟）", "東京"],
-    ["市役所前（長野）", "長野"]
+    ["東京", "高崎"],
+    ["東京", "宇都宮"],
+    ["東京", "水戸"],
+    ["東京", "小田原"],
+    ["小川町（埼玉）", "東京"],
+    ["秩父", "新宿"]
   ]) {
     const f = byName.get(fromName);
     const t = byName.get(toName);
-    assert(f && t, `Nationwide station pair missing: ${fromName} -> ${toName}`);
+    assert(f && t, `Kanto station pair missing: ${fromName} -> ${toName}`);
     const routes = api.searchRoutes(f.id, t.id, { useToeiFreePass: true, includeToeiBus: true });
-    assert(routes.length > 0, `Nationwide route failed: ${fromName} -> ${toName}`);
+    assert(routes.length > 0, `Kanto route failed: ${fromName} -> ${toName}`);
   }
-  const nagasakiKanda = byName.get("神田（長崎）");
-  assert(nagasakiKanda && nagasakiKanda.area === "長崎県", "神田（長崎） must be disambiguated to 長崎県");
+  for (const excludedId of ["osaka", "hakata", "sapporo_2", "nagoya", "atami", "tsuki"]) {
+    assert(!bundle.stations.some((s) => s.id === excludedId), `Out-of-area station must be excluded: ${excludedId}`);
+  }
 
   // 6. 最安モード逆転防止 & 都電荒川線・舎人ライナー・都営地下鉄運賃テスト
   for (const [fromId, toId, pass] of [
-    ["tokyo", "hakata", false],
-    ["tokyo", "sapporo", true],
-    ["etchuunakajima", "kaizaki", false]
+    ["tokyo", "takasaki", false],
+    ["tokyo", "utsunomiya", true],
+    ["chichibu", "shinjuku", false]
   ]) {
     const r = api.searchRoutes(fromId, toId, { useToeiFreePass: pass });
     assert(r.length > 0, `Route required for ${fromId} -> ${toId}`);
@@ -396,7 +397,7 @@ function testKantoAndNationwideData() {
   assert.strictEqual(api.calculateOperatorFare("TOEI", 12.0, { useToeiFreePass: false, fareType: "ticket" }, "TOEI_OEDO"), 280);
   assert.strictEqual(api.calculateOperatorFare("TOEI", 30.0, { useToeiFreePass: false, fareType: "ic" }, "TOEI_OEDO"), 430);
 
-  console.log(`✅ 首都圏互換＆全国8,981駅経路探索テスト PASS (${bundle.stations.length}駅 / ${bundle.edges.length}区間)`);
+  console.log(`✅ 首都圏1都6県特化経路探索テスト PASS (${bundle.stations.length}駅 / ${bundle.edges.length}区間)`);
 }
 
 function testSubTenthKmAccumulationPrecision() {

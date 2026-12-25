@@ -1,13 +1,14 @@
 /**
- * 全国9,046駅統合ビルドスクリプト (build-nationwide-data.js)
+ * 首都圏（1都6県）統合データビルドスクリプト (build-nationwide-data.js)
  *
  * 使い方:
- *   node scripts/build-nationwide-data.js [--n02-dir <path>]
+ *   node scripts/build-nationwide-data.js [--n02-dir <path>] [--cache-dir <path>]
  */
 
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { execFileSync } = require("child_process");
 const {
   normName,
   haversineKm,
@@ -29,9 +30,36 @@ const {
 } = require("./kanto-transfers");
 
 const ROOT_DIR = path.join(__dirname, "..");
-const CACHE_DIR = path.join(ROOT_DIR, ".cache");
 const OVERRIDES_PATH = path.join(__dirname, "official-fare-overrides.json");
 const SUPPORTED_LOCALES = ["ja", "en", "zh-Hans", "zh-Hant", "ko"];
+const TARGET_KANTO_PREFECTURES = new Set([
+  "東京都",
+  "神奈川県",
+  "埼玉県",
+  "千葉県",
+  "茨城県",
+  "栃木県",
+  "群馬県"
+]);
+
+function resolveCacheDir(customCacheDir) {
+  if (customCacheDir && fs.existsSync(customCacheDir)) return customCacheDir;
+  const localCache = path.join(ROOT_DIR, ".cache");
+  if (fs.existsSync(localCache)) return localCache;
+  try {
+    const gitCommonDir = execFileSync("git", ["-C", ROOT_DIR, "rev-parse", "--git-common-dir"], {
+      encoding: "utf-8",
+      stdio: ["ignore", "pipe", "ignore"]
+    }).trim();
+    if (gitCommonDir) {
+      const commonCache = path.join(path.resolve(ROOT_DIR, gitCommonDir), "..", ".cache");
+      if (fs.existsSync(commonCache)) return commonCache;
+    }
+  } catch (_err) {
+    // ignore git lookup errors
+  }
+  return localCache;
+}
 
 function loadOfficialOverrides() {
   if (!fs.existsSync(OVERRIDES_PATH)) return {};
@@ -162,13 +190,15 @@ function main() {
   const args = process.argv.slice(2);
   const n02Idx = args.indexOf("--n02-dir");
   const customN02Dir = n02Idx >= 0 ? args[n02Idx + 1] : null;
+  const cacheIdx = args.indexOf("--cache-dir");
+  const cacheDir = resolveCacheDir(cacheIdx >= 0 ? args[cacheIdx + 1] : null);
 
   const pinsBundle = JSON.parse(fs.readFileSync(path.join(__dirname, "kanto-station-pins.json"), "utf-8"));
   const seedBundle = JSON.parse(fs.readFileSync(path.join(__dirname, "nationwide-i18n-seed.json"), "utf-8"));
   const linesMetaBundle = JSON.parse(fs.readFileSync(path.join(__dirname, "kanto-lines-meta.json"), "utf-8"));
-  const odpt6 = loadCachedOdpt6(CACHE_DIR);
+  const odpt6 = loadCachedOdpt6(cacheDir);
   const legacyEdges = loadLegacyEdges();
-  const n02Paths = findN02Files(CACHE_DIR, customN02Dir);
+  const n02Paths = findN02Files(cacheDir, customN02Dir);
 
   const operatorRegistry = makeOperatorRegistry(seedBundle.operators || {});
   const lineRegistry = makeLineRegistry(linesMetaBundle, operatorRegistry, seedBundle.lines || {});
@@ -212,20 +242,41 @@ function main() {
     stFeatsByLine.get(lineKey).push(f);
   }
 
-  // Count duplicate base names across all 9,043 groups + Kanto pinned names
+  const resolveGroupPref = (g, info) => {
+    const seed = seedBundle.stations[g];
+    if (seed?.pref) return seed.pref;
+    if (info && info.n > 0) {
+      return classifyPrefectureFallback(info.latSum / info.n, info.lngSum / info.n);
+    }
+    return null;
+  };
+
+  // Filter pinned stations and N02 groups strictly to 1都6県 (Tokyo, Kanagawa, Saitama, Chiba, Ibaraki, Tochigi, Gunma)
+  const targetPinnedGroups = new Set();
+  for (const [g] of Object.entries(pinsBundle.groupPins)) {
+    const pref = resolveGroupPref(g, groupMap.get(g));
+    if (pref && TARGET_KANTO_PREFECTURES.has(pref)) {
+      targetPinnedGroups.add(g);
+    }
+  }
+
+  // Count duplicate base names across 1都6県 groups + pinned names
   const baseNameGroupCount = new Map();
   const pinnedExactNames = new Set();
-  for (const st of Object.values(pinsBundle.groupPins)) {
+  for (const [g, st] of Object.entries(pinsBundle.groupPins)) {
+    if (!targetPinnedGroups.has(g)) continue;
     pinnedExactNames.add(st.name);
     const bn = normName(st.name);
     baseNameGroupCount.set(bn, (baseNameGroupCount.get(bn) || 0) + 1);
   }
   for (const [g, info] of groupMap) {
     if (pinsBundle.groupPins[g]) continue;
+    const pref = resolveGroupPref(g, info);
+    if (!pref || !TARGET_KANTO_PREFECTURES.has(pref)) continue;
     baseNameGroupCount.set(info.rawName, (baseNameGroupCount.get(info.rawName) || 0) + 1);
   }
 
-  // Count (baseName, pref) collisions among non-pinned stations
+  // Count (baseName, pref) collisions among non-pinned 1都6県 stations
   const namePrefGroups = new Map();
   for (const [g, info] of groupMap) {
     if (pinsBundle.groupPins[g]) continue;
@@ -233,6 +284,7 @@ function main() {
     const lng = info.lngSum / info.n;
     const seed = seedBundle.stations[g];
     const pref = seed?.pref || classifyPrefectureFallback(lat, lng);
+    if (!TARGET_KANTO_PREFECTURES.has(pref)) continue;
     info.lat = lat;
     info.lng = lng;
     info.pref = pref;
@@ -248,8 +300,9 @@ function main() {
   const usedExactNames = new Set();
   const coordsByStationId = new Map();
 
-  // Pass 1: Pin all 1,570 Kanto stations first for 100% compatibility
+  // Pass 1: Pin 1都6県 Kanto stations first for 100% compatibility
   for (const [g, st] of Object.entries(pinsBundle.groupPins)) {
+    if (!targetPinnedGroups.has(g)) continue;
     stationById.set(st.id, st);
     groupToStationId.set(g, st.id);
     usedIds.add(st.id);
@@ -267,10 +320,11 @@ function main() {
     }
   }
 
-  // Pass 2: Build remaining ~7,473 nationwide stations
+  // Pass 2: Build remaining 1都6県 stations
   let disambiguatedCount = 0;
   for (const [g, info] of groupMap) {
-    if (groupToStationId.has(g)) continue;
+    if (pinsBundle.groupPins[g] || groupToStationId.has(g)) continue;
+    if (!info.pref || !TARGET_KANTO_PREFECTURES.has(info.pref)) continue;
 
     const i18n = buildNationwideStationI18n(info.rawName, info.seed);
     const isDupName = (baseNameGroupCount.get(info.rawName) || 0) > 1 || pinnedExactNames.has(info.rawName);
@@ -555,8 +609,9 @@ function main() {
 
   verifyOdptRailwayFares(odpt6, finalOperators);
 
-  // Assertions: 1,570 Kanto pins intact, 5-lang complete, unique names
-  for (const st of Object.values(pinsBundle.groupPins)) {
+  // Assertions: 1都6県 Kanto pins intact, 5-lang complete, unique names
+  for (const [g, st] of Object.entries(pinsBundle.groupPins)) {
+    if (!targetPinnedGroups.has(g)) continue;
     if (!usedStationIds.has(st.id)) {
       throw new Error(`Pinned Kanto station missing or disconnected: ${st.id}`);
     }
@@ -591,7 +646,7 @@ function main() {
 
   const sizeMb = (fs.statSync(outPath).size / (1024 * 1024)).toFixed(2);
   console.log(
-    `✅ 全国データ生成完了: 事業者 ${Object.keys(finalOperators).length}社 / 路線 ${Object.keys(finalLines).length}路線 / 駅 ${finalStations.length}駅 / 区間 ${finalEdges.length}区間 (同名異駅補記 ${disambiguatedCount}件, 営業キロ補正 ${kmOverrideCount}件, 加算運賃 ${addOnOverrideCount}件, ${sizeMb} MB)`
+    `✅ 首都圏（1都6県）データ生成完了: 事業者 ${Object.keys(finalOperators).length}社 / 路線 ${Object.keys(finalLines).length}路線 / 駅 ${finalStations.length}駅 / 区間 ${finalEdges.length}区間 (同名異駅補記 ${disambiguatedCount}件, 営業キロ補正 ${kmOverrideCount}件, 加算運賃 ${addOnOverrideCount}件, ${sizeMb} MB)`
   );
 }
 

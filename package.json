@@ -4,7 +4,7 @@
   "description": "ToeiPassNavigation - 都営交通無料乗車証対応・他社線含めた最安乗換案内アプリ（PWA / Android対応）",
   "scripts": {
     "start": "npx --yes serve -l 3000 .",
-    "test": "node scripts/test-router.js && node scripts/test-route-list.js && node scripts/verify-fares.js && node scripts/test-delay-vote.js && node scripts/test-history.js && node scripts/test-analytics.js && node scripts/test-app-ui.js && node --test workers/delay-vote/test/index.test.js workers/delay-vote/test/rtdb-auth.test.js",
+    "test": "node scripts/test-router.js && node scripts/test-route-list.js && node scripts/verify-fares.js && node scripts/test-history.js && node scripts/test-analytics.js && node scripts/test-app-ui.js",
     "validate": "node scripts/update-data.js",
     "build:api": "node scripts/build-api.js",
     "fetch:odpt": "node scripts/fetch-odpt-status.js",

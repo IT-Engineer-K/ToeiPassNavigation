@@ -30,7 +30,6 @@ function testEnvironmentGuards() {
     assert.strictEqual(client.isEnabled(), false, `Must disable tracking for ${JSON.stringify(cfg.location)}`);
     assert.strictEqual(client.trackSearch({ trigger_type: "manual" }), false);
     assert.strictEqual(client.trackTabSelect({ route_index: 0, mode_label: "最安" }), false);
-    assert.strictEqual(client.trackDelayVote({ vote_status: "delay", result_state: "ok" }), false);
     assert.strictEqual(client.trackGuideCta({ guide_slug: "toei-free-pass", cta_type: "google_play" }), false);
   }
   assert.strictEqual(calls.length, 0, "Blocked environments must never invoke gtag");
@@ -123,30 +122,11 @@ function testWhitelistAndPiiBlocking() {
   assert.deepStrictEqual(Object.keys(p2).sort(), ["mode_label", "route_index"]);
   assert.deepStrictEqual(p2, { route_index: 1, mode_label: "標準" });
 
-  // 3) delay_vote_submit: reject invalid vote_status and strip lineId/ip
-  assert.strictEqual(
-    client.trackDelayVote({ vote_status: "TOEI_OEDO", result_state: "ok" }),
-    false
-  );
-  assert.strictEqual(
-    client.trackDelayVote({
-      vote_status: "delay",
-      result_state: "rate_limited",
-      lineId: "TOEI_OEDO",
-      ip: "203.0.113.10"
-    }),
-    true
-  );
-  const [, ev3, p3] = calls[2];
-  assert.strictEqual(ev3, "delay_vote_submit");
-  assert.deepStrictEqual(Object.keys(p3).sort(), ["result_state", "vote_status"]);
-  assert.deepStrictEqual(p3, { vote_status: "delay", result_state: "rate_limited" });
-
-  // 4) guide_cta_click: enforce guide_slug & cta_type whitelists and strip PII
+  // 3) guide_cta_click: enforce guide_slug & cta_type whitelists and strip PII
   assert.strictEqual(client.trackGuideCta({ guide_slug: "shinjuku", cta_type: "web_tool" }), false);
   assert.strictEqual(client.trackGuideCta({ guide_slug: "toei-free-pass", cta_type: "adsense" }), false);
   assert.strictEqual(client.trackGuideCta(null), false);
-  assert.strictEqual(calls.length, 3);
+  assert.strictEqual(calls.length, 2);
 
   assert.strictEqual(
     client.trackGuideCta({
@@ -161,8 +141,8 @@ function testWhitelistAndPiiBlocking() {
     }),
     true
   );
-  assert.strictEqual(calls.length, 4);
-  const [, ev4, p4] = calls[3];
+  assert.strictEqual(calls.length, 3);
+  const [, ev4, p4] = calls[2];
   assert.strictEqual(ev4, "guide_cta_click");
   assert.deepStrictEqual(Object.keys(p4).sort(), ["cta_type", "guide_slug"]);
   assert.deepStrictEqual(p4, { guide_slug: "toei-free-pass", cta_type: "google_play" });
@@ -366,21 +346,10 @@ async function testAppIntegrationAnalytics() {
 
   const transitJsonText = fs.readFileSync(path.join(rootDir, "transit-data.json"), "utf-8");
   const gtagCalls = [];
-  let voteStatusResponse = { ok: true, cooldownSeconds: 1800 };
 
   const fetchMock = async (url) => {
     if (String(url).startsWith("./transit-data.json")) {
       return { ok: true, status: 200, async json() { return JSON.parse(transitJsonText); } };
-    }
-    if (String(url).includes("/api/v1/delay-status")) {
-      return { ok: true, status: 200, async json() { return { lines: {} }; } };
-    }
-    if (String(url).includes("/api/v1/delay-vote")) {
-      return {
-        ok: voteStatusResponse.ok !== false,
-        status: voteStatusResponse.status || 200,
-        async json() { return voteStatusResponse; }
-      };
     }
     return { ok: false, status: 404, async json() { return {}; } };
   };
@@ -416,7 +385,6 @@ async function testAppIntegrationAnalytics() {
       querySelector: () => null
     },
     fetch: fetchMock,
-    TOEI_DELAY_VOTE_API_URL: "https://toei-navi-delay-vote.mind-map-worker.workers.dev",
     location: { protocol: "https:", hostname: "toei-pass-navi.web.app" },
     gtag: (...args) => gtagCalls.push(args)
   };
@@ -424,7 +392,7 @@ async function testAppIntegrationAnalytics() {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
 
-  for (const file of ["router.js", "router-via.js", "router-list.js", "delay-vote.js", "history.js", "via-ui.js", "route-list-ui.js", "analytics.js", "app.js"]) {
+  for (const file of ["router.js", "router-via.js", "router-list.js", "history.js", "via-ui.js", "route-list-ui.js", "analytics.js", "app.js"]) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
   }
 
@@ -477,7 +445,7 @@ async function testAppIntegrationAnalytics() {
   assert.strictEqual(gtagCalls.length, 3);
   assert.strictEqual(gtagCalls[2][2].trigger_type, "preset");
 
-  // 5) Route list card select -> route_tab_select
+  // 5) Route list card select -> route_tab_select (no delay-vote UI)
   const cards = routeListContainer.querySelectorAll(".route-list-card");
   assert(cards.length > 0, "Route list cards should be rendered");
   const targetCard = cards[cards.length > 1 ? 1 : 0];
@@ -486,17 +454,7 @@ async function testAppIntegrationAnalytics() {
   assert.strictEqual(gtagCalls[3][1], "route_tab_select");
   assert.strictEqual(gtagCalls[3][2].route_index, Number(targetCard.getAttribute("data-route-idx")));
   assert(analyticsApi.ALLOWED_MODE_LABELS.has(gtagCalls[3][2].mode_label));
-
-  // 6) Delay vote submit -> delay_vote_submit without lineId
-  const voteButtons = resultsContainer.querySelectorAll(".delay-vote-btn");
-  assert(voteButtons.length > 0, "Delay vote buttons should be rendered on Kanto route");
-  await voteButtons[0].dispatchEvent("click");
-  assert.strictEqual(gtagCalls.length, 5);
-  assert.strictEqual(gtagCalls[4][1], "delay_vote_submit");
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(gtagCalls[4][2])), {
-    vote_status: "delay",
-    result_state: "ok"
-  });
+  assert.strictEqual(resultsContainer.querySelectorAll(".delay-vote-btn").length, 0, "Delay vote UI must be removed");
 
   // Verify NO station names, station IDs, line IDs, or times leaked into any gtag call
   const payloadDump = JSON.stringify(gtagCalls);

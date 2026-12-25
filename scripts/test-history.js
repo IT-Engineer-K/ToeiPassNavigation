@@ -157,7 +157,7 @@ function runTests() {
   assert.deepStrictEqual(stateManager.loadState(), {});
   stateManager.clearState();
 
-  // 9) Station search ranking + Katakana normalization + Tokyo hub priority on full 8,981-station dataset
+  // 9) Station search ranking + Katakana normalization + Tokyo hub priority on 1都6県 dataset
   const transit = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "transit-data.json"), "utf-8"));
   const searchIndex = buildStationSearchIndex(transit.stations);
   assert.strictEqual(normalizeSearchText("トウキョウ"), "とうきょう");
@@ -180,7 +180,7 @@ function runTests() {
   assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "小川町")[0].id, "ogawamachi");
   assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "大久保")[0].id, "okubo");
   assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "おおてまち")[0].id, "otemachi");
-  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "高田（新潟）")[0].id, "takada_2");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "小川町（埼玉）")[0].id, "ogawamachi_2");
 
   const bigSightIdx = tokyoMatches.findIndex((s) => s.id === "tokyo_big_sight");
   const shibuyaIdx = tokyoMatches.findIndex((s) => s.id === "shibuya");

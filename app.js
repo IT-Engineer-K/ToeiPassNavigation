@@ -498,24 +498,6 @@
         includeToeiBus: currentOptions.includeToeiBus
       });
     }
-    if (hasSupportedDelayLine(currentRoutes)) {
-      refreshDelayStatusAsync();
-    }
-  }
-
-  function hasSupportedDelayLine(routes) {
-    const dvm = rootScope.DelayVoteManager;
-    if (!dvm || typeof dvm.isLineSupported !== "function") {
-      return true;
-    }
-    for (const route of routes || []) {
-      for (const seg of route.segments || []) {
-        if (dvm.isLineSupported(seg.lineId)) {
-          return true;
-        }
-      }
-    }
-    return false;
   }
 
   function getSegmentFareFlags(seg, options) {
@@ -544,46 +526,6 @@
     else if (hasApproxFare) headlineNote = "概算運賃を含む目安です";
     else if (hasShinkansen) headlineNote = "乗車券のみ（新幹線特急料金別）";
     return { hasApproxFare, hasShinkansen, headlineNote, notices };
-  }
-
-  function refreshDelayStatusAsync() {
-    const dvm = rootScope.DelayVoteManager;
-    if (!dvm || !dvm.isConfigured()) return;
-    dvm.fetchDelayStatus()
-      .then((res) => {
-        if (res && res.configured && !res.fromCache && currentRoutes.length > 0) {
-          if (routeListUi && routeListUi.getSubView() === "list") {
-            routeListUi.renderList(currentRoutes, currentOptions || buildSearchOptions(), activeSortBy);
-          } else {
-            renderActiveRoute(currentOptions || buildSearchOptions());
-          }
-        }
-      })
-      .catch(() => {});
-  }
-
-  function renderDelaySegmentHtml(seg) {
-    const dvm = rootScope.DelayVoteManager;
-    if (!dvm || !dvm.isConfigured()) return "";
-    if (!seg.lineId || seg.lineId === "TRANSFER_WALK_LINE") return "";
-    if (typeof dvm.isLineSupported === "function" && !dvm.isLineSupported(seg.lineId)) return "";
-    const delayInfo = dvm.getDelayInfo(seg.lineId);
-    const remainingMin = dvm.getCooldownRemainingMinutes(seg.lineId);
-    const alertHtml = delayInfo
-      ? `<div class="delay-alert-badge">${SVG_ICONS.alert}<span>遅延の報告あり（直近30分 ${Number(delayInfo.delay)}件・ユーザー投稿）</span></div>`
-      : "";
-    const controlsHtml = remainingMin > 0
-      ? `<span class="delay-vote-cooldown">投票済み（あと約${Number(remainingMin)}分で再投稿可）</span>`
-      : `<button type="button" class="delay-vote-btn delay-vote-btn-delay" data-line-id="${escapeHtml(seg.lineId)}" data-vote-status="delay">遅延を報告</button>` +
-        `<button type="button" class="delay-vote-btn delay-vote-btn-normal" data-line-id="${escapeHtml(seg.lineId)}" data-vote-status="normal">通常運行</button>`;
-    return `
-      <div class="segment-delay-panel">
-        ${alertHtml}
-        <div class="delay-vote-row">${controlsHtml}</div>
-        <div class="delay-vote-error" hidden></div>
-        <div class="delay-disclaimer">${escapeHtml(dvm.DISCLAIMER_JA)}</div>
-      </div>
-    `;
   }
 
   function renderActiveRoute(options) {
@@ -661,7 +603,6 @@
               </button>
               <div class="stops-detail-box">${stopsListHtml}</div>
             ` : `<span class="segment-sub">${escapeHtml(stopsCountText)}</span>`}
-            ${renderDelaySegmentHtml(seg)}
           </div>
           <div class="segment-fare">
             ${fareDisplay}
@@ -718,46 +659,6 @@
         const isOpen = detailBox.classList.toggle("open");
         btn.setAttribute("aria-expanded", String(isOpen));
         btn.textContent = `${isOpen ? "▲" : "▼"} ${btn.getAttribute("data-label")}`;
-      });
-    });
-
-    resultsContainer.querySelectorAll(".delay-vote-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const dvm = rootScope.DelayVoteManager;
-        if (!dvm || !dvm.isConfigured()) return;
-        const lineId = btn.getAttribute("data-line-id");
-        const status = btn.getAttribute("data-vote-status");
-        const panel = btn.closest(".segment-delay-panel");
-        const row = btn.closest(".delay-vote-row");
-        const errorBox = panel ? panel.querySelector(".delay-vote-error") : null;
-        if (errorBox) {
-          errorBox.hidden = true;
-          errorBox.textContent = "";
-        }
-        if (row) {
-          row.querySelectorAll(".delay-vote-btn").forEach((b) => { b.disabled = true; });
-        }
-        const result = await dvm.submitVote(lineId, status);
-        if (rootScope.ToeiAnalytics && typeof rootScope.ToeiAnalytics.trackDelayVote === "function") {
-          const resultState = result && result.ok
-            ? "ok"
-            : (result && result.rateLimited ? "rate_limited" : "error");
-          rootScope.ToeiAnalytics.trackDelayVote({
-            vote_status: status,
-            result_state: resultState
-          });
-        }
-        if (result && (result.ok || result.rateLimited)) {
-          renderActiveRoute(currentOptions || buildSearchOptions());
-        } else {
-          if (row) {
-            row.querySelectorAll(".delay-vote-btn").forEach((b) => { b.disabled = false; });
-          }
-          if (errorBox) {
-            errorBox.textContent = "投票の送信に失敗しました。時間をおいて再度お試しください。";
-            errorBox.hidden = false;
-          }
-        }
       });
     });
   }
