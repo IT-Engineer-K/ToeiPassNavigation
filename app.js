@@ -50,6 +50,7 @@
   let currentRoutes = [];
   let currentOptions = null;
   let activeRouteIndex = 0;
+  let activeSortBy = "cheapest";
   let isDataReady = rootScope.STATIONS.length > 0 && rootScope.EDGES.length > 0;
   let isDataLoading = false;
   let queryStationsApplied = false;
@@ -265,6 +266,37 @@
       })
     : null;
 
+  const routeListUiApi = rootScope.RouteListUiFactory || null;
+  const routeListUi = routeListUiApi
+    ? routeListUiApi.createRouteListUiController({
+        document: rootScope.document,
+        window: rootScope,
+        getStationName,
+        getRouteFareNotes,
+        onSelectSort: (sortKey) => {
+          activeSortBy = sortKey;
+          if (typeof rootScope.sortRoutesList === "function") {
+            currentRoutes = rootScope.sortRoutesList(currentRoutes, activeSortBy);
+          }
+          activeRouteIndex = 0;
+          routeListUi.renderList(currentRoutes, currentOptions || buildSearchOptions(), activeSortBy);
+        },
+        onOpenDetail: (idx) => {
+          activeRouteIndex = idx >= 0 && idx < currentRoutes.length ? idx : 0;
+          if (rootScope.ToeiAnalytics && typeof rootScope.ToeiAnalytics.trackTabSelect === "function" && currentRoutes[activeRouteIndex]) {
+            rootScope.ToeiAnalytics.trackTabSelect({
+              route_index: activeRouteIndex,
+              mode_label: resolveRouteModeLabel(currentRoutes[activeRouteIndex])
+            });
+          }
+          renderActiveRoute(currentOptions || buildSearchOptions());
+        },
+        onReturnToList: () => {
+          routeListUi.renderList(currentRoutes, currentOptions || buildSearchOptions(), activeSortBy);
+        }
+      })
+    : null;
+
   function resolveTypedStation(inputEl, currentId) {
     if (viaUi) return viaUi.resolveTypedStation(inputEl, currentId);
     const typed = inputEl.value.trim();
@@ -420,7 +452,13 @@
     if (viaUi) viaUi.clearValidationMessage();
 
     currentOptions = buildSearchOptions();
-    if (activeViaIds.length > 0 && typeof rootScope.searchRoutesThrough === "function") {
+    activeSortBy = "cheapest";
+    if (typeof rootScope.searchRoutesList === "function") {
+      currentRoutes = rootScope.searchRoutesList(selectedFromId, selectedToId, activeViaIds, {
+        ...currentOptions,
+        sortBy: activeSortBy
+      });
+    } else if (activeViaIds.length > 0 && typeof rootScope.searchRoutesThrough === "function") {
       currentRoutes = rootScope.searchRoutesThrough(selectedFromId, selectedToId, activeViaIds, currentOptions);
     } else if (typeof rootScope.searchRoutes === "function") {
       currentRoutes = rootScope.searchRoutes(selectedFromId, selectedToId, currentOptions);
@@ -446,8 +484,13 @@
       renderPresets();
     }
 
-    renderRouteTabs();
-    renderActiveRoute(currentOptions);
+    if (routeListUi) {
+      routeListUi.showListView({ fromPopstate: true });
+      routeListUi.renderList(currentRoutes, currentOptions, activeSortBy);
+      resultsContainer.textContent = "";
+    } else {
+      renderActiveRoute(currentOptions);
+    }
     if (viaUi) {
       viaUi.showResultsView({
         fromId: selectedFromId,
@@ -514,7 +557,11 @@
     dvm.fetchDelayStatus()
       .then((res) => {
         if (res && res.configured && !res.fromCache && currentRoutes.length > 0) {
-          renderActiveRoute(currentOptions || buildSearchOptions());
+          if (routeListUi && routeListUi.getSubView() === "list") {
+            routeListUi.renderList(currentRoutes, currentOptions || buildSearchOptions(), activeSortBy);
+          } else {
+            renderActiveRoute(currentOptions || buildSearchOptions());
+          }
         }
       })
       .catch(() => {});
@@ -542,50 +589,6 @@
         <div class="delay-disclaimer">${escapeHtml(dvm.DISCLAIMER_JA)}</div>
       </div>
     `;
-  }
-
-  function renderRouteTabs() {
-    if (!currentRoutes || currentRoutes.length === 0) {
-      routeTabsContainer.textContent = "";
-      return;
-    }
-
-    routeTabsContainer.innerHTML = currentRoutes
-      .map((route, idx) => {
-        const badgesHtml = route.badges
-          .map((b) => `<span class="badge" style="background:${escapeHtml(b.color)}">${escapeHtml(b.text)}</span>`)
-          .join("");
-        const isActive = idx === activeRouteIndex;
-        const notes = getRouteFareNotes(route, currentOptions || {});
-        const approxTag = notes.hasApproxFare ? '<span class="tab-approx-tag">概算</span>' : "";
-        const surchargeTag = notes.hasShinkansen ? " ・ 特急別" : "";
-
-        return `
-          <button type="button" class="route-tab ${isActive ? "active" : ""}" data-idx="${idx}" aria-pressed="${isActive}">
-            <div class="tab-top">
-              <span class="tab-num">ルート${idx + 1}</span>
-              <span class="tab-badges">${badgesHtml}</span>
-            </div>
-            <div class="tab-fare">${route.totalFare}円${approxTag}</div>
-            <div class="tab-sub">${route.totalMinutes}分 ・ 乗換${route.transferCount}回${surchargeTag}</div>
-          </button>
-        `;
-      })
-      .join("");
-
-    routeTabsContainer.querySelectorAll(".route-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeRouteIndex = Number(btn.getAttribute("data-idx"));
-        if (rootScope.ToeiAnalytics && typeof rootScope.ToeiAnalytics.trackTabSelect === "function") {
-          rootScope.ToeiAnalytics.trackTabSelect({
-            route_index: activeRouteIndex,
-            mode_label: resolveRouteModeLabel(currentRoutes[activeRouteIndex])
-          });
-        }
-        renderRouteTabs();
-        renderActiveRoute(currentOptions || buildSearchOptions());
-      });
-    });
   }
 
   function renderActiveRoute(options) {
@@ -785,6 +788,9 @@
       }
     });
     viaUi.bindNavigation();
+  }
+  if (routeListUi) {
+    routeListUi.bindNavigation();
   }
 
   homeQuickBtn.addEventListener("mousedown", (e) => {

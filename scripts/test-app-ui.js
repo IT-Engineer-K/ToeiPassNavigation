@@ -10,8 +10,9 @@ const vm = require("vm");
 const rootDir = path.join(__dirname, "..");
 
 const UI_ELEMENT_IDS = [
-  "searchInputView", "searchResultsView", "backToInputBtn",
+  "searchInputView", "searchResultsView", "backToInputBtn", "backToListBtn",
   "resultsConditionSummary", "resultsConditionMeta",
+  "routeListSection", "routeListCount", "routeSortTabs", "routeListContainer",
   "fromInput", "toInput", "fromSuggest", "toSuggest",
   "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
   "viaRowsContainer", "addViaBtn", "favoriteViaSection", "favoriteViaContainer",
@@ -88,6 +89,8 @@ function createFakeElement(tagName, id = "") {
           if (selector === ".via-remove-btn" && ch.classList && ch.classList.contains("via-remove-btn")) found.push(ch);
           if (selector === ".fav-via-chip" && ch.classList && ch.classList.contains("fav-via-chip")) found.push(ch);
           if (selector === ".fav-via-remove-btn" && ch.classList && ch.classList.contains("fav-via-remove-btn")) found.push(ch);
+          if (selector === ".rl-sort-tab" && ch.classList && ch.classList.contains("rl-sort-tab")) found.push(ch);
+          if (selector === ".route-list-card" && ch.classList && ch.classList.contains("route-list-card")) found.push(ch);
           walk(ch);
         }
       };
@@ -159,7 +162,7 @@ function runUiIntegrationTest() {
   const historyMock = createWindowHistoryMock(winListeners);
 
   const sandbox = {
-    console, Map, Set, Uint8Array, Array, Object, Math, Infinity,
+    console, Map, Set, Uint8Array, Int32Array, WeakMap, Array, Object, Math, Infinity,
     Number, String, Boolean, Date, JSON, isNaN, setTimeout, clearTimeout,
     localStorage,
     history: historyMock,
@@ -179,7 +182,7 @@ function runUiIntegrationTest() {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
 
-  const files = ["data.js", "router.js", "router-via.js", "delay-vote.js", "history.js", "via-ui.js", "analytics.js", "app.js"];
+  const files = ["data.js", "router.js", "router-via.js", "router-list.js", "delay-vote.js", "history.js", "via-ui.js", "route-list-ui.js", "analytics.js", "app.js"];
   for (const file of files) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
   }
@@ -187,6 +190,11 @@ function runUiIntegrationTest() {
   const searchInputView = elements.get("searchInputView");
   const searchResultsView = elements.get("searchResultsView");
   const backToInputBtn = elements.get("backToInputBtn");
+  const backToListBtn = elements.get("backToListBtn");
+  const routeListSection = elements.get("routeListSection");
+  const routeListCount = elements.get("routeListCount");
+  const routeSortTabs = elements.get("routeSortTabs");
+  const routeListContainer = elements.get("routeListContainer");
   const resultsConditionSummary = elements.get("resultsConditionSummary");
   const presetContainer = elements.get("presetContainer");
   const clearHistoryBtn = elements.get("clearHistoryBtn");
@@ -221,19 +229,46 @@ function runUiIntegrationTest() {
   assert.strictEqual(searchResultsView.hidden, true);
   assert.strictEqual(clearHistoryBtn.hidden, true);
 
-  // 3) User searches Shinjuku -> Kanda via Search button -> transitions to View 2 & updates history
+  // 3) User searches Shinjuku -> Kanda via Search button -> transitions to View 2 (LIST mode) & updates history
   fromInput.value = "新宿";
   toInput.value = "神田";
   searchBtn.dispatchEvent("click");
 
   assert.strictEqual(searchInputView.hidden, true, "View 1 must hide on Search");
   assert.strictEqual(searchResultsView.hidden, false, "View 2 must show on Search");
-  assert(resultsContainer.innerHTML.includes("route-card"));
+  assert.strictEqual(routeListSection.hidden, false, "Route list section must be visible initially");
+  assert.strictEqual(resultsContainer.hidden, true, "Route detail container must be hidden in LIST mode");
+  assert.strictEqual(backToInputBtn.hidden, false);
+  assert.strictEqual(backToListBtn.hidden, true);
+  assert(routeListCount.textContent.includes("候補"));
+  const listCards = routeListContainer.querySelectorAll(".route-list-card");
+  assert(listCards.length >= 1, "Route list cards must be rendered");
   assert(resultsConditionSummary.textContent.includes("新宿 → 神田"));
   assert.strictEqual(historyMock.state && historyMock.state.view, "results");
   assert.strictEqual(clearHistoryBtn.hidden, false);
   assert.strictEqual(presetContainer.children.length, 7);
   assert(presetContainer.children[0].textContent.includes("新宿 → 神田"));
+
+  // Sort tab switch re-renders list
+  const sortTabs = routeSortTabs.querySelectorAll(".rl-sort-tab");
+  assert.strictEqual(sortTabs.length, 3, "Three sort tabs must be rendered");
+  assert.strictEqual(sortTabs[0].getAttribute("aria-selected"), "true");
+  sortTabs[1].dispatchEvent("click");
+  assert.strictEqual(routeSortTabs.querySelectorAll(".rl-sort-tab")[1].getAttribute("aria-selected"), "true");
+
+  // Clicking a route list card transitions to DETAIL mode, and Back returns DETAIL -> LIST -> INPUT
+  routeListContainer.querySelectorAll(".route-list-card")[0].dispatchEvent("click");
+  assert.strictEqual(routeListSection.hidden, true);
+  assert.strictEqual(resultsContainer.hidden, false);
+  assert.strictEqual(backToInputBtn.hidden, true);
+  assert.strictEqual(backToListBtn.hidden, false);
+  assert(resultsContainer.innerHTML.includes("route-card"));
+  assert.strictEqual(historyMock.state && historyMock.state.subView, "detail");
+
+  backToListBtn.dispatchEvent("click");
+  assert.strictEqual(routeListSection.hidden, false, "Back from detail returns to LIST");
+  assert.strictEqual(resultsContainer.hidden, true);
+  assert.strictEqual(backToInputBtn.hidden, false);
 
   // 4) Back bar button returns to View 1 and pops browser history state
   backToInputBtn.dispatchEvent("click");
@@ -340,7 +375,7 @@ async function runAsyncNationwideUiTest() {
   };
 
   const sandbox = {
-    console, Map, Set, Uint8Array, Array, Object, Math, Infinity,
+    console, Map, Set, Uint8Array, Int32Array, WeakMap, Array, Object, Math, Infinity,
     Number, String, Boolean, Date, JSON, Promise, Error, isNaN,
     setTimeout, clearTimeout, localStorage,
     history: createWindowHistoryMock(winListeners),
@@ -362,7 +397,7 @@ async function runAsyncNationwideUiTest() {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
 
-  const files = ["router.js", "router-via.js", "delay-vote.js", "history.js", "via-ui.js", "analytics.js", "app.js"];
+  const files = ["router.js", "router-via.js", "router-list.js", "delay-vote.js", "history.js", "via-ui.js", "route-list-ui.js", "analytics.js", "app.js"];
   for (const file of files) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
   }
@@ -388,29 +423,36 @@ async function runAsyncNationwideUiTest() {
   assert(sandbox.STATIONS.length >= 9000, `Expected >= 9000 stations, got ${sandbox.STATIONS.length}`);
   assert.strictEqual(elements.get("searchResultsView").hidden, true, "Must remain on View 1 after load");
 
-  // Explicit search renders Kanto route in View 2
+  // Explicit search renders Kanto route list in View 2, then open card 0 to verify detail
   searchBtn.dispatchEvent("click");
   assert.strictEqual(elements.get("searchResultsView").hidden, false);
+  const kantoCards = elements.get("routeListContainer").querySelectorAll(".route-list-card");
+  assert(kantoCards.length >= 1, "Kanto route list cards must render");
+  kantoCards[0].dispatchEvent("click");
   assert(resultsContainer.innerHTML.includes("route-card"));
   assert(resultsContainer.innerHTML.includes("発着時刻・所要時間は標準目安であり実ダイヤとは異なります"));
   assert(!resultsContainer.innerHTML.includes("概算運賃"));
   assert(resultsContainer.innerHTML.includes("delay-vote-btn"));
 
   // 3) Nationwide route with estimated local private rail + Shinkansen (高田（新潟） -> 東京)
+  elements.get("backToListBtn").dispatchEvent("click");
   elements.get("backToInputBtn").dispatchEvent("click");
   fromInput.value = "高田（新潟）";
   toInput.value = "東京";
   searchBtn.dispatchEvent("click");
+  elements.get("routeListContainer").querySelectorAll(".route-list-card")[0].dispatchEvent("click");
   assert(resultsContainer.innerHTML.includes("概算運賃"));
   assert(resultsContainer.innerHTML.includes("新幹線・特急料金別"));
   assert(resultsContainer.innerHTML.includes("新幹線区間の表示金額は乗車券（運賃）のみです"));
   assert(!resultsContainer.innerHTML.includes('data-line-id="JR_HOKURIKUSHINKANSEN"'));
 
   // 4) Non-Kanto route (那覇空港 -> 首里) hides all delay vote UI
+  elements.get("backToListBtn").dispatchEvent("click");
   elements.get("backToInputBtn").dispatchEvent("click");
   fromInput.value = "那覇空港";
   toInput.value = "首里";
   searchBtn.dispatchEvent("click");
+  elements.get("routeListContainer").querySelectorAll(".route-list-card")[0].dispatchEvent("click");
   assert(resultsContainer.innerHTML.includes("ゆいレール"));
   assert(!resultsContainer.innerHTML.includes("delay-vote-btn"));
 
@@ -449,7 +491,7 @@ async function runAsyncNationwideUiTest() {
 
 async function runQueryParamsInitialStateTest() {
   const transitJsonText = fs.readFileSync(path.join(rootDir, "transit-data.json"), "utf-8");
-  const files = ["router.js", "router-via.js", "delay-vote.js", "history.js", "via-ui.js", "analytics.js", "app.js"];
+  const files = ["router.js", "router-via.js", "router-list.js", "delay-vote.js", "history.js", "via-ui.js", "route-list-ui.js", "analytics.js", "app.js"];
 
   const bootWithSearch = async (search, initialStorageEntries = null) => {
     const elements = new Map(UI_ELEMENT_IDS.map((id) => [id, createFakeElement("div", id)]));
@@ -459,7 +501,7 @@ async function runQueryParamsInitialStateTest() {
     const gtagCalls = [];
     const winListeners = new Map();
     const sandbox = {
-      console, Map, Set, Uint8Array, Array, Object, Math, Infinity,
+      console, Map, Set, Uint8Array, Int32Array, WeakMap, Array, Object, Math, Infinity,
       Number, String, Boolean, Date, JSON, Promise, Error, URLSearchParams,
       isNaN, setTimeout, clearTimeout,
       localStorage: {

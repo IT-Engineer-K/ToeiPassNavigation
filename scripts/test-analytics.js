@@ -278,7 +278,16 @@ function createInteractiveFakeElement(tagName, id = "") {
     },
     focus: () => {},
     scrollIntoView: () => {},
-    querySelectorAll: (selector) => el._subElements.get(selector) || [],
+    querySelectorAll: (selector) => {
+      const sub = el._subElements.get(selector);
+      if (sub) return sub;
+      const found = [];
+      for (const ch of el.children || []) {
+        if (selector === ".route-list-card" && ch.classList && ch.classList.contains("route-list-card")) found.push(ch);
+        if (selector === ".rl-sort-tab" && ch.classList && ch.classList.contains("rl-sort-tab")) found.push(ch);
+      }
+      return found;
+    },
     querySelector: () => null,
     closest: () => null,
     get nextElementSibling() { return createInteractiveFakeElement("div"); }
@@ -332,8 +341,9 @@ function createInteractiveFakeElement(tagName, id = "") {
 
 async function testAppIntegrationAnalytics() {
   const ids = [
-    "searchInputView", "searchResultsView", "backToInputBtn",
+    "searchInputView", "searchResultsView", "backToInputBtn", "backToListBtn",
     "resultsConditionSummary", "resultsConditionMeta",
+    "routeListSection", "routeListCount", "routeSortTabs", "routeListContainer",
     "fromInput", "toInput", "fromSuggest", "toSuggest",
     "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
     "viaRowsContainer", "addViaBtn", "favoriteViaSection", "favoriteViaContainer",
@@ -380,6 +390,8 @@ async function testAppIntegrationAnalytics() {
     Map,
     Set,
     Uint8Array,
+    Int32Array,
+    WeakMap,
     Array,
     Object,
     Math,
@@ -412,7 +424,7 @@ async function testAppIntegrationAnalytics() {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
 
-  for (const file of ["router.js", "router-via.js", "delay-vote.js", "history.js", "via-ui.js", "analytics.js", "app.js"]) {
+  for (const file of ["router.js", "router-via.js", "router-list.js", "delay-vote.js", "history.js", "via-ui.js", "route-list-ui.js", "analytics.js", "app.js"]) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, file), "utf-8"), sandbox);
   }
 
@@ -429,7 +441,7 @@ async function testAppIntegrationAnalytics() {
   const presetContainer = elements.get("presetContainer");
   const useToeiFreePass = elements.get("useToeiFreePass");
   const arrModeBtn = elements.get("arrModeBtn");
-  const routeTabsContainer = elements.get("routeTabsContainer");
+  const routeListContainer = elements.get("routeListContainer");
   const resultsContainer = elements.get("resultsContainer");
 
   // 1) Swap / Home / Option changes on View 1 must NOT auto-search or fire GA4
@@ -467,14 +479,14 @@ async function testAppIntegrationAnalytics() {
   assert.strictEqual(gtagCalls.length, 3);
   assert.strictEqual(gtagCalls[2][2].trigger_type, "preset");
 
-  // 5) Route tab select -> route_tab_select
-  const tabs = routeTabsContainer.querySelectorAll(".route-tab");
-  assert(tabs.length > 0, "Route tabs should be rendered");
-  const targetTab = tabs[tabs.length > 1 ? 1 : 0];
-  await targetTab.dispatchEvent("click");
+  // 5) Route list card select -> route_tab_select
+  const cards = routeListContainer.querySelectorAll(".route-list-card");
+  assert(cards.length > 0, "Route list cards should be rendered");
+  const targetCard = cards[cards.length > 1 ? 1 : 0];
+  await targetCard.dispatchEvent("click");
   assert.strictEqual(gtagCalls.length, 4);
   assert.strictEqual(gtagCalls[3][1], "route_tab_select");
-  assert.strictEqual(gtagCalls[3][2].route_index, Number(targetTab.getAttribute("data-idx")));
+  assert.strictEqual(gtagCalls[3][2].route_index, Number(targetCard.getAttribute("data-route-idx")));
   assert(analyticsApi.ALLOWED_MODE_LABELS.has(gtagCalls[3][2].mode_label));
 
   // 6) Delay vote submit -> delay_vote_submit without lineId
@@ -508,7 +520,7 @@ function testHtmlMarkupAndNoApiKey() {
   }
   const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf-8");
   const analyticsPos = indexHtml.indexOf('./analytics.js?v=20261221-step1');
-  const appPos = indexHtml.indexOf('./app.js?v=20261224');
+  const appPos = indexHtml.indexOf('./app.js?v=20261225');
   assert(analyticsPos !== -1 && appPos !== -1 && analyticsPos < appPos, "index.html must load analytics.js before app.js");
   assert(indexHtml.includes('data-guide-slug="top"') && indexHtml.includes('data-cta-type="guide_link"'), "index.html must include guide CTA");
   assert(indexHtml.includes('data-cta-type="google_play"') && indexHtml.includes("com.konju.toeipassnavi"), "index.html must include Google Play CTA");

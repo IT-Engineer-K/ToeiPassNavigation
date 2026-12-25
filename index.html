@@ -11,6 +11,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./styles.css?v=20261221-step1" />
   <link rel="stylesheet" href="./via-ui.css?v=20261224" />
+  <link rel="stylesheet" href="./route-list.css?v=20261225" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8CSWRM9EYG"></script>
   <script>
@@ -188,13 +189,29 @@
           </svg>
           <span>条件に戻る</span>
         </button>
+        <button type="button" id="backToListBtn" class="back-to-input-btn" hidden>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>候補一覧に戻る</span>
+        </button>
         <div class="results-condition-info">
           <div id="resultsConditionSummary" class="results-condition-summary"></div>
           <div id="resultsConditionMeta" class="results-condition-meta"></div>
         </div>
       </div>
 
-      <nav class="route-tabs" id="routeTabsContainer" aria-label="経路候補一覧"></nav>
+      <section id="routeListSection" class="route-list-section" aria-label="経路候補一覧">
+        <div class="route-list-header">
+          <span id="routeListCount" class="route-list-count"></span>
+          <span class="route-list-estimate">標準目安時刻</span>
+        </div>
+        <div id="routeSortTabs" class="rl-sort-tabs" role="tablist" aria-label="並び替え"></div>
+        <div id="routeListContainer" class="route-list-container"></div>
+      </section>
+
+      <nav class="route-tabs" id="routeTabsContainer" aria-label="経路候補一覧" hidden></nav>
 
       <main class="results-section" id="resultsContainer"></main>
     </div>
@@ -213,10 +230,12 @@
 
   <script src="./router.js?v=20261224"></script>
   <script src="./router-via.js?v=20261224"></script>
+  <script src="./router-list.js?v=20261225"></script>
   <script src="./delay-vote.js?v=20261221-step1"></script>
   <script src="./history.js?v=20261224"></script>
   <script src="./via-ui.js?v=20261224"></script>
+  <script src="./route-list-ui.js?v=20261225"></script>
   <script src="./analytics.js?v=20261221-step1"></script>
-  <script src="./app.js?v=20261224"></script>
+  <script src="./app.js?v=20261225"></script>
 </body>
 </html>

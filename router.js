@@ -984,6 +984,7 @@ function searchRoutes(fromId, toId, options = {}) {
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
+    round1, lookupFareTable, calculateOperatorFareFromRoundedKm, MinHeap,
     calculateOperatorFare, resolveLineFareAccuracy, formatMinutesToTime,
     evaluatePath, buildAdjacencyList, buildCompiledGraph,
     findBestRouteByMode, pickBestRouteForMode, searchRoutes
