@@ -102,7 +102,12 @@
         evaluatePath: globalScope.evaluatePath,
         round1: globalScope.round1,
         lookupFareTable: globalScope.lookupFareTable,
-        calculateOperatorFareFromRoundedKm: globalScope.calculateOperatorFareFromRoundedKm
+        calculateOperatorFareFromRoundedKm: globalScope.calculateOperatorFareFromRoundedKm,
+        isShortUrbanExpressRoute: globalScope.isShortUrbanExpressRoute,
+        TRANSFER_WALK_LINE_ID: globalScope.TRANSFER_WALK_LINE_ID || "TRANSFER_WALK_LINE",
+        SHINKANSEN_PENALTY_YEN: globalScope.SHINKANSEN_PENALTY_YEN || 870,
+        SHINKANSEN_PENALTY_MINUTES: globalScope.SHINKANSEN_PENALTY_MINUTES || 10,
+        SHINKANSEN_PENALTY_TRANSFERS: globalScope.SHINKANSEN_PENALTY_TRANSFERS || 1
       };
     }
     if (typeof require === "function") {
@@ -215,7 +220,7 @@
     return steps;
   }
 
-  function findWeightedSteps(fromId, toId, options, profile, linePenalties, graph, deadlineMs) {
+  function findWeightedSteps(fromId, toId, options, profile, linePenalties, graph, deadlineMs, legContext = null) {
     const fromIdx = graph.stationIdToIdx.get(fromId);
     const toIdx = graph.stationIdToIdx.get(toId);
     if (fromIdx === undefined || toIdx === undefined) return null;
@@ -227,12 +232,31 @@
     const useToeiFreePass = Boolean(options && options.useToeiFreePass);
     const isTicket = Boolean(options && options.fareType === "ticket");
     const lineCount = graph.lineCount || 1;
+    const walkLineId = deps.TRANSFER_WALK_LINE_ID || "TRANSFER_WALK_LINE";
+    const expressEntryPenalty =
+      (deps.SHINKANSEN_PENALTY_YEN || 870) * profile.fareW +
+      (deps.SHINKANSEN_PENALTY_MINUTES || 10) * profile.timeW +
+      (deps.SHINKANSEN_PENALTY_TRANSFERS || 1) * profile.transferW;
+    const lineIdToIdx = getLineIdToIdx(graph);
+    const initialLineIdx =
+      legContext && legContext.lastLineId && lineIdToIdx.has(legContext.lastLineId)
+        ? lineIdToIdx.get(legContext.lastLineId)
+        : -1;
+    const initialPrevStationIdx =
+      legContext && legContext.prevStationId && graph.stationIdToIdx.has(legContext.prevStationId)
+        ? graph.stationIdToIdx.get(legContext.prevStationId)
+        : -1;
+    const initialIsWalk = Boolean(legContext && legContext.lastLineId === walkLineId);
+    const initialHasUsedTransit = Boolean(legContext && legContext.hasUsedTransit);
+
     const heap = new ListMinHeap();
     heap.push({
       parent: null,
       step: null,
       stationIdx: fromIdx,
-      lastLineIdx: -1,
+      lastLineIdx: initialLineIdx,
+      lastIsWalk: initialIsWalk,
+      hasUsedTransit: initialHasUsedTransit,
       currentFareGroupIdx: -1,
       committedFare: 0,
       currentOpFare: 0,
@@ -249,6 +273,7 @@
       addOnTableFare: 0,
       rideMinutes: 0,
       transferCount: 0,
+      marginWaitCount: 0,
       cumPenalty: 0,
       score: 0
     });
@@ -263,8 +288,8 @@
       const current = heap.pop();
       if (current.score >= bestFinalScore) break;
 
-      if (current.lastLineIdx !== -1) {
-        const currentKey = current.stationIdx * lineCount + current.lastLineIdx;
+      if (current.parent !== null && current.lastLineIdx !== -1) {
+        const currentKey = (current.stationIdx * lineCount + current.lastLineIdx) * 2 + (current.hasUsedTransit ? 1 : 0);
         const recorded = bestScoreAtState.get(currentKey);
         if (recorded !== undefined && current.score > recorded) continue;
       }
@@ -285,14 +310,32 @@
       for (let i = 0; i < neighbors.length; i++) {
         const edge = neighbors[i];
         if (edge.toIdx === parentStationIdx) continue;
+        if (current.lastIsWalk && edge.isWalk) continue;
 
-        const sameLine = current.lastLineIdx === edge.lineIdx;
-        const nextTransferCount =
-          current.lastLineIdx !== -1 && !sameLine
-            ? current.transferCount + 1
-            : current.transferCount;
+        const isInitialUTurn =
+          current.parent === null &&
+          initialPrevStationIdx >= 0 &&
+          edge.toIdx === initialPrevStationIdx &&
+          current.lastLineIdx === edge.lineIdx;
+        const sameLine =
+          current.lastLineIdx === edge.lineIdx &&
+          !edge.isNonMergeable &&
+          !isInitialUTurn;
+
+        let nextTransferCount = current.transferCount;
+        let nextMarginWaitCount = current.marginWaitCount;
+        let nextHasUsedTransit = current.hasUsedTransit;
+        if (!edge.isWalk) {
+          if (current.hasUsedTransit && !sameLine) {
+            nextTransferCount += 1;
+            if (!current.lastIsWalk) {
+              nextMarginWaitCount += 1;
+            }
+          }
+          nextHasUsedTransit = true;
+        }
         const nextRideMinutes = current.rideMinutes + edge.minutes;
-        const nextTotalMinutes = nextRideMinutes + nextTransferCount * transferMargin;
+        const nextTotalMinutes = nextRideMinutes + nextMarginWaitCount * transferMargin;
 
         let nextCommittedFare = current.committedFare;
         let nextCurrentOpFare = 0;
@@ -432,8 +475,9 @@
         }
 
         const nextTotalFare = nextCommittedFare + nextCurrentOpFare;
-        const stepPenalty = !sameLine && linePenalties ? linePenalties[edge.lineIdx] || 0 : 0;
-        const nextCumPenalty = current.cumPenalty + stepPenalty;
+        const routeLinePenalty = !sameLine && linePenalties ? linePenalties[edge.lineIdx] || 0 : 0;
+        const expressPenalty = !edge.isWalk && !sameLine && edge.isExpressSurcharge ? expressEntryPenalty : 0;
+        const nextCumPenalty = current.cumPenalty + routeLinePenalty + expressPenalty;
         const score =
           nextTotalFare * profile.fareW +
           nextTotalMinutes * profile.timeW +
@@ -442,7 +486,7 @@
 
         if (score >= bestFinalScore) continue;
 
-        const stateKey = edge.toIdx * lineCount + edge.lineIdx;
+        const stateKey = (edge.toIdx * lineCount + edge.lineIdx) * 2 + (nextHasUsedTransit ? 1 : 0);
         const prevBest = bestScoreAtState.get(stateKey);
         if (prevBest !== undefined && prevBest <= score) continue;
 
@@ -470,6 +514,8 @@
           },
           stationIdx: edge.toIdx,
           lastLineIdx: edge.lineIdx,
+          lastIsWalk: edge.isWalk,
+          hasUsedTransit: nextHasUsedTransit,
           currentFareGroupIdx: edge.fareGroupIdx,
           committedFare: nextCommittedFare,
           currentOpFare: nextCurrentOpFare,
@@ -486,6 +532,7 @@
           addOnTableFare: nextAddOnTableFare,
           rideMinutes: nextRideMinutes,
           transferCount: nextTransferCount,
+          marginWaitCount: nextMarginWaitCount,
           cumPenalty: nextCumPenalty,
           score
         });
@@ -497,23 +544,36 @@
 
   function evaluateWaypointsRoute(waypoints, options, stepFinder, graph, deps, cleanVias) {
     const combinedSteps = [];
+    let legContext = null;
+    const walkLineId = deps.TRANSFER_WALK_LINE_ID || "TRANSFER_WALK_LINE";
     for (let wi = 0; wi < waypoints.length - 1; wi++) {
-      const legSteps = stepFinder(waypoints[wi], waypoints[wi + 1]);
+      const legSteps = stepFinder(waypoints[wi], waypoints[wi + 1], legContext);
       if (!legSteps || legSteps.length === 0) return null;
       for (let si = 0; si < legSteps.length; si++) {
         combinedSteps.push(legSteps[si]);
       }
+      const lastStep = combinedSteps[combinedSteps.length - 1];
+      legContext = {
+        lastLineId: lastStep.line,
+        prevStationId: lastStep.from,
+        hasUsedTransit: combinedSteps.some((s) => s.line !== walkLineId)
+      };
     }
     if (combinedSteps.length === 0) return null;
     const evaluated = deps.evaluatePath(combinedSteps, options);
     if (!evaluated) return null;
     const signature = buildSignature(evaluated.segments);
     const collapsedSignature = buildCollapsedSignature(evaluated.segments);
+    const hasExpressSurcharge = routeHasExpressSurcharge(evaluated, graph);
+    const isShortExpress = typeof deps.isShortUrbanExpressRoute === "function"
+      ? deps.isShortUrbanExpressRoute(evaluated)
+      : false;
     const tagged = {
       ...evaluated,
       signature,
       collapsedSignature,
-      hasExpressSurcharge: routeHasExpressSurcharge(evaluated, graph)
+      hasExpressSurcharge,
+      isShortExpress
     };
     if (cleanVias.length > 0) {
       tagged.viaStationIds = cleanVias.slice();
@@ -548,12 +608,16 @@
     let minFare = Infinity;
     let fastestMinutes = Infinity;
     let nonExpressFastestMinutes = Infinity;
+    let hasNonShortExpress = false;
     for (let i = 0; i < pool.length; i++) {
       const r = pool[i];
       if (r.totalFare < minFare) minFare = r.totalFare;
       if (r.totalMinutes < fastestMinutes) fastestMinutes = r.totalMinutes;
       if (!r.hasExpressSurcharge && r.totalMinutes < nonExpressFastestMinutes) {
         nonExpressFastestMinutes = r.totalMinutes;
+      }
+      if (!r.isShortExpress) {
+        hasNonShortExpress = true;
       }
     }
 
@@ -575,6 +639,7 @@
       const r = pool[i];
       if (r.isAnchor) continue;
       if (seenSig.has(r.signature) || seenCollapsed.has(r.collapsedSignature)) continue;
+      if (r.isShortExpress && hasNonShortExpress) continue;
       if (r.hasExpressSurcharge && r.totalMinutes >= nonExpressFastestMinutes) continue;
       if (r.totalFare > minFare * 2.2 + 200 && r.totalMinutes > fastestMinutes * 1.5 + 10) continue;
       if (r.totalMinutes > fastestMinutes * 1.9 + 20 && r.totalFare >= minFare) continue;
@@ -640,8 +705,6 @@
       Math.max(4, Number.isFinite(requestedMax) && requestedMax > 0 ? Math.floor(requestedMax) : DEFAULT_MAX_RESULTS)
     );
     const sortBy = options.sortBy || DEFAULT_SORT_BY;
-    const startTime = nowMs();
-    const deadlineMs = startTime + TIME_BUDGET_MS;
 
     const pool = [];
     const poolSignatures = new Set();
@@ -679,8 +742,8 @@
       const evaluated = evaluateWaypointsRoute(
         waypoints,
         options,
-        (a, b) => {
-          const route = deps.findBestRouteByMode(a, b, options, m.key, graph);
+        (a, b, legCtx) => {
+          const route = deps.findBestRouteByMode(a, b, options, m.key, graph, legCtx);
           return route ? extractSteps(route) : null;
         },
         graph,
@@ -706,14 +769,16 @@
 
     if (pool.length === 0) return [];
 
+    // Start diversification budget after Phase A so cold startup in Phase A never skips Phase B/C.
+    const deadlineMs = nowMs() + TIME_BUDGET_MS;
+
     // Phase B: Pareto trade-off weight sweep
     for (let pi = 0; pi < PARETO_PROFILES.length; pi++) {
-      if (nowMs() >= deadlineMs) break;
       const profile = PARETO_PROFILES[pi];
       const candidate = evaluateWaypointsRoute(
         waypoints,
         options,
-        (a, b) => findWeightedSteps(a, b, options, profile, null, graph, deadlineMs),
+        (a, b, legCtx) => findWeightedSteps(a, b, options, profile, null, graph, 0, legCtx),
         graph,
         deps,
         cleanVias
@@ -733,7 +798,7 @@
       const candidate = evaluateWaypointsRoute(
         waypoints,
         options,
-        (a, b) => findWeightedSteps(a, b, options, profile, penalties, graph, deadlineMs),
+        (a, b, legCtx) => findWeightedSteps(a, b, options, profile, penalties, graph, deadlineMs, legCtx),
         graph,
         deps,
         cleanVias
@@ -747,6 +812,7 @@
       const cleaned = { ...r };
       delete cleaned.isAnchor;
       delete cleaned.collapsedSignature;
+      delete cleaned.isShortExpress;
       return cleaned;
     });
 

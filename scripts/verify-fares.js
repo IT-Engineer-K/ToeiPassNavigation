@@ -21,10 +21,16 @@ const ROOT_DIR = path.join(__dirname, "..");
 function loadTransitRouter() {
   const transitPath = path.join(ROOT_DIR, "transit-data.json");
   const routerPath = path.join(ROOT_DIR, "router.js");
+  const routerListPath = path.join(ROOT_DIR, "router-list.js");
   const data = JSON.parse(fs.readFileSync(transitPath, "utf-8"));
   const routerCode = fs.readFileSync(routerPath, "utf-8");
+  const routerListCode = fs.readFileSync(routerListPath, "utf-8");
 
-  const sandbox = { console, Map, Set, Uint8Array, Array, Object, Math, Infinity };
+  const sandbox = {
+    console, Map, Set, Uint8Array, Int32Array, WeakMap, Array, Object, Math, Infinity, Number, Date
+  };
+  sandbox.globalThis = sandbox;
+  sandbox.window = sandbox;
   vm.createContext(sandbox);
   vm.runInContext(
     `const OPERATORS = ${JSON.stringify(data.operators)};\n` +
@@ -32,7 +38,8 @@ function loadTransitRouter() {
       `const STATIONS = ${JSON.stringify(data.stations)};\n` +
       `const EDGES = ${JSON.stringify(data.edges)};\n` +
       `${routerCode}\n` +
-      `this.__API = { searchRoutes, evaluatePath, calculateOperatorFare };`,
+      `${routerListCode}\n` +
+      `this.__API = { searchRoutes, searchRoutesList, evaluatePath, calculateOperatorFare };`,
     sandbox
   );
 
@@ -149,7 +156,6 @@ function verifyOperatorTableBoundaries(api) {
     ["HANKYU", 4.0, "ic", 170],
     ["HANSHIN", 4.0, "ic", 160],
     ["OSAKA_METRO", 3.0, "ic", 190],
-    ["OKINAWA_MONORAIL", 3.0, "ic", 250],
     ["HIROSHIMA_TRAM", 10.0, "ic", 240]
   ];
 
@@ -231,15 +237,15 @@ function verifyMusashiKoganeiToKitaSenjuFiveRoutes(data, api) {
   assert.strictEqual(r2Ic.totalFare, 848, `Route2 IC expected 848, got ${r2Ic.totalFare}`);
   assert.strictEqual(r2Ticket.totalFare, 850, `Route2 Ticket expected 850, got ${r2Ticket.totalFare}`);
 
-  // searchRoutes でも [早] 経路として 848円 / 850円 が返ることを検証
-  const searchedIc = api.searchRoutes("musashi_koganei", "kita_senju", {
+  // searchRoutesList でも TX 経路として 848円 が返ることを検証
+  const searchedIc = api.searchRoutesList("musashi_koganei", "kita_senju", [], {
     useToeiFreePass: true,
     fareType: "ic",
     includeToeiBus: true,
     accessibleTransfer: true
   });
   const txSearchRoute = searchedIc.find((r) => r.segments.some((s) => s.lineId === "MIR_TX"));
-  assert(txSearchRoute, "searchRoutes(musashi_koganei -> kita_senju) must include TX route");
+  assert(txSearchRoute, "searchRoutesList(musashi_koganei -> kita_senju) must include TX route");
   assert.strictEqual(txSearchRoute.totalFare, 848, `TX search route IC expected 848, got ${txSearchRoute.totalFare}`);
 
   // 経路3: 武蔵小金井 ->(JR中央)-> 新宿 ->(JR山手)-> 日暮里 ->(JR常磐)-> 北千住 (JRのみ)
@@ -716,7 +722,7 @@ function verifyFareAccuracyAndMetadata(data, api) {
     "MINATOMIRAI", "YOKOHAMA_SUBWAY", "ENODEN", "SHONAN_MONORAIL", "TOKYO_MONORAIL",
     "CHIBA_MONORAIL", "SHIBAYAMA", "RYUTETSU", "DISNEY_RESORT", "YAMAMAN",
     "OSAKA_METRO", "KYOTO_SUBWAY", "NAGOYA_SUBWAY", "FUKUOKA_SUBWAY", "SAPPORO_SUBWAY",
-    "SENDAI_SUBWAY", "NANKAI", "NISHITETSU", "OKINAWA_MONORAIL", "HIROSHIMA_TRAM"
+    "SENDAI_SUBWAY", "NANKAI", "NISHITETSU", "HIROSHIMA_TRAM"
   ];
   const expectedEstimatedOps = [
     "KEIO", "SOTETSU", "HAKONE_TOZAN",

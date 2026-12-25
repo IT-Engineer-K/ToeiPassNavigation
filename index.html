@@ -37,7 +37,7 @@
         </div>
       </div>
       <p class="app-subtitle">
-        都営交通無料乗車券（都営0円）＋全国9,043駅（JR・メトロ・私鉄・新幹線）乗換案内
+        都営交通無料乗車券（都営0円）＋全国8,981駅（JR・メトロ・私鉄・新幹線）乗換案内
       </p>
     </header>
 
@@ -50,20 +50,12 @@
               type="text"
               id="fromInput"
               class="station-input"
-              placeholder="駅名を入力（例: 武蔵小金井、新宿）"
+              placeholder="駅名を入力（例: 新宿、東京）"
               autocomplete="off"
             />
             <button type="button" id="clearFromBtn" class="clear-input-btn" aria-label="出発駅をクリア">×</button>
             <div id="fromSuggest" class="suggest-list" role="listbox"></div>
           </div>
-          <button type="button" id="homeQuickBtn" class="action-btn home-btn" title="出発を自宅（武蔵小金井）にセット">
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 10.5L12 3l9 7.5"></path>
-              <path d="M5 9.5V20h14V9.5"></path>
-              <path d="M9.5 20v-6h5v6"></path>
-            </svg>
-            <span>自宅</span>
-          </button>
         </div>
 
         <div id="viaSection" class="via-section" aria-label="途中駅設定">
@@ -76,10 +68,6 @@
               </svg>
               <span>途中駅を追加</span>
             </button>
-          </div>
-          <div id="favoriteViaSection" class="favorite-via-section" hidden>
-            <div class="favorite-via-label">よく使う途中駅</div>
-            <div id="favoriteViaContainer" class="favorite-via-chips"></div>
           </div>
         </div>
 
@@ -174,7 +162,7 @@
               <rect x="6" y="2" width="12" height="20" rx="2"></rect>
               <line x1="12" y1="18" x2="12.01" y2="18"></line>
             </svg>
-            <span>Android版アプリ（オフライン・定期券3駅対応）を Google Play で見る</span>
+            <span>Android版アプリ（オフライン・定期券登録対応）を Google Play で見る</span>
           </a>
         </div>
       </section>

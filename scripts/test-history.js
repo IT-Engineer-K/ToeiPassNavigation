@@ -8,9 +8,7 @@ const path = require("path");
 const {
   ROUTE_HISTORY_STORAGE_KEY,
   SEARCH_STATE_STORAGE_KEY,
-  FAVORITE_VIA_STORAGE_KEY,
   createRouteHistoryManager,
-  createFavoriteViaManager,
   createSearchStateManager,
   normalizeSearchText,
   buildStationSearchIndex,
@@ -159,33 +157,7 @@ function runTests() {
   assert.deepStrictEqual(stateManager.loadState(), {});
   stateManager.clearState();
 
-  // 8b) FavoriteViaManager: max 5 cap, toggle, remove, invalid ID guard, corrupted JSON tolerance
-  const favManager = createFavoriteViaManager({
-    storage,
-    isValidStationId: (id) => validStations.has(id)
-  });
-  assert.deepStrictEqual(favManager.loadFavorites(), []);
-  favManager.addFavorite("unknown_station");
-  assert.deepStrictEqual(favManager.loadFavorites(), []);
-  favManager.addFavorite("shinjuku");
-  favManager.addFavorite("kanda");
-  favManager.addFavorite("asakusa");
-  favManager.addFavorite("otemachi");
-  favManager.addFavorite("roppongi");
-  favManager.addFavorite("musashi_koganei"); // 6th pushes oldest out, keeping max 5
-  assert.strictEqual(favManager.loadFavorites().length, 5);
-  assert.deepStrictEqual(favManager.loadFavorites(), ["kanda", "asakusa", "otemachi", "roppongi", "musashi_koganei"]);
-  favManager.toggleFavorite("kanda");
-  assert.deepStrictEqual(favManager.loadFavorites(), ["asakusa", "otemachi", "roppongi", "musashi_koganei"]);
-  favManager.toggleFavorite("shinjuku");
-  assert.deepStrictEqual(favManager.loadFavorites(), ["asakusa", "otemachi", "roppongi", "musashi_koganei", "shinjuku"]);
-  favManager.removeFavorite("otemachi");
-  assert.deepStrictEqual(favManager.loadFavorites(), ["asakusa", "roppongi", "musashi_koganei", "shinjuku"]);
-  storage.setItem(FAVORITE_VIA_STORAGE_KEY, "{broken");
-  assert.deepStrictEqual(favManager.loadFavorites(), []);
-  favManager.clearFavorites();
-
-  // 9) Station search ranking + Katakana normalization on full 9,043-station dataset
+  // 9) Station search ranking + Katakana normalization + Tokyo hub priority on full 8,981-station dataset
   const transit = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "transit-data.json"), "utf-8"));
   const searchIndex = buildStationSearchIndex(transit.stations);
   assert.strictEqual(normalizeSearchText("トウキョウ"), "とうきょう");
@@ -200,6 +172,15 @@ function runTests() {
   assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "池袋")[0].id, "ikebukuro");
   assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "新宿")[0].id, "shinjuku");
   assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "品川")[0].id, "shinagawa");
+
+  // Bug 5 regression: Tokyo/Toei parenthesized hubs must outrank regional disambiguated stations
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "大手町")[0].id, "otemachi");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "大門")[0].id, "daimon");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "春日")[0].id, "kasuga");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "小川町")[0].id, "ogawamachi");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "大久保")[0].id, "okubo");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "おおてまち")[0].id, "otemachi");
+  assert.strictEqual(filterAndRankStations(searchIndex, transit.stations, "高田（新潟）")[0].id, "takada_2");
 
   const bigSightIdx = tokyoMatches.findIndex((s) => s.id === "tokyo_big_sight");
   const shibuyaIdx = tokyoMatches.findIndex((s) => s.id === "shibuya");

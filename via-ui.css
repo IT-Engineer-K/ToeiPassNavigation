@@ -79,98 +79,9 @@
   flex-shrink: 0;
 }
 
-.via-fav-btn.is-favorite {
-  background: #fefce8;
-  border-color: #facc15;
-  color: #ca8a04;
-}
-
-.via-fav-btn:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
 .via-remove-btn:hover {
   background: #fee2e2;
   border-color: #fca5a5;
-  color: #991b1b;
-}
-
-/* よく使う途中駅チップ */
-.favorite-via-section {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid #e2e8f0;
-}
-
-.favorite-via-label {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.favorite-via-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.fav-via-chip-group {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: #ffffff;
-  overflow: hidden;
-}
-
-.fav-via-chip-group.is-selected {
-  border-color: var(--primary);
-  background: var(--primary-light);
-}
-
-.fav-via-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 36px;
-  padding: 5px 8px 5px 10px;
-  border: none;
-  background: transparent;
-  color: var(--text);
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.fav-via-chip .ui-icon {
-  color: #eab308;
-  width: 13px;
-  height: 13px;
-}
-
-.fav-via-chip-group.is-selected .fav-via-chip {
-  color: #14532d;
-  font-weight: 800;
-}
-
-.fav-via-remove-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 30px;
-  min-height: 36px;
-  padding: 0 6px;
-  border: none;
-  border-left: 1px solid #e2e8f0;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.fav-via-remove-btn:hover {
-  background: #fee2e2;
   color: #991b1b;
 }
 

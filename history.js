@@ -3,10 +3,8 @@
 
   const ROUTE_HISTORY_STORAGE_KEY = "toei_route_history_v1";
   const SEARCH_STATE_STORAGE_KEY = "toei_search_state_v1";
-  const FAVORITE_VIA_STORAGE_KEY = "toei_favorite_via_stations_v1";
   const MAX_ROUTE_HISTORY_ITEMS = 8;
   const MAX_VIA_STATIONS = 3;
-  const MAX_FAVORITE_VIA_STATIONS = 5;
 
   function getDefaultStorage() {
     try {
@@ -202,77 +200,30 @@
     };
   }
 
-  function createFavoriteViaManager(options = {}) {
-    const storage = options.storage !== undefined ? options.storage : getDefaultStorage();
-    const maxItems = Number.isFinite(options.maxItems) && options.maxItems > 0
-      ? Math.floor(options.maxItems)
-      : MAX_FAVORITE_VIA_STATIONS;
-    const isValidStationId = typeof options.isValidStationId === "function"
-      ? options.isValidStationId
-      : () => true;
+  const TOEI_CORE_AREAS = new Set([
+    "東京・銀座・新橋",
+    "港・六本木・赤坂",
+    "千代田・文京・飯田橋",
+    "新宿・中野・杉並",
+    "世田谷・渋谷・目黒",
+    "品川・五反田・目黒",
+    "上野・浅草・押上・江東",
+    "湾岸・豊洲・お台場",
+    "池袋・板橋・練馬・北",
+    "多摩・中央線・京王線"
+  ]);
+  const TOKYO_AREAS = new Set(["東京23区", "東京都", "東京・多摩"]);
+  const KANTO_AREAS = new Set([
+    "埼玉", "埼玉県", "神奈川", "神奈川県", "千葉", "千葉県",
+    "首都圏近郊", "神奈川・埼玉・千葉", "茨城県", "栃木県", "群馬県"
+  ]);
 
-    function normalizeFavorites(rawList) {
-      return normalizeViaList(rawList, "", "", isValidStationId, maxItems);
-    }
-
-    function loadFavorites() {
-      const raw = safeReadJson(storage, FAVORITE_VIA_STORAGE_KEY);
-      return normalizeFavorites(raw);
-    }
-
-    function saveFavorites(list) {
-      const cleaned = normalizeFavorites(list);
-      safeWriteJson(storage, FAVORITE_VIA_STORAGE_KEY, cleaned);
-      return cleaned;
-    }
-
-    function addFavorite(stationId) {
-      const id = typeof stationId === "string" ? stationId.trim() : "";
-      const current = loadFavorites();
-      if (!id || !isValidStationId(id)) {
-        return current;
-      }
-      if (current.includes(id)) {
-        return current;
-      }
-      const next = current.length >= maxItems
-        ? [...current.slice(current.length - maxItems + 1), id]
-        : [...current, id];
-      return saveFavorites(next);
-    }
-
-    function removeFavorite(stationId) {
-      const id = typeof stationId === "string" ? stationId.trim() : "";
-      const current = loadFavorites();
-      if (!id) return current;
-      const next = current.filter((item) => item !== id);
-      return saveFavorites(next);
-    }
-
-    function toggleFavorite(stationId) {
-      const id = typeof stationId === "string" ? stationId.trim() : "";
-      const current = loadFavorites();
-      if (!id || !isValidStationId(id)) {
-        return current;
-      }
-      if (current.includes(id)) {
-        return removeFavorite(id);
-      }
-      return addFavorite(id);
-    }
-
-    function clearFavorites() {
-      safeRemoveKey(storage, FAVORITE_VIA_STORAGE_KEY);
-      return [];
-    }
-
-    return {
-      loadFavorites,
-      addFavorite,
-      removeFavorite,
-      toggleFavorite,
-      clearFavorites
-    };
+  function getStationRegionTier(area) {
+    const raw = String(area || "").trim();
+    if (TOEI_CORE_AREAS.has(raw)) return 0;
+    if (TOKYO_AREAS.has(raw)) return 1;
+    if (KANTO_AREAS.has(raw)) return 2;
+    return 3;
   }
 
   function normalizeSearchText(text) {
@@ -318,6 +269,7 @@
       index[i] = {
         st,
         idx: i,
+        regionTier: getStationRegionTier(st.area),
         len: nameStr.length,
         normName,
         baseName,
@@ -364,7 +316,12 @@
         hits.push({ entry, score });
       }
     }
-    hits.sort((a, b) => a.score - b.score || a.entry.len - b.entry.len || a.entry.idx - b.entry.idx);
+    hits.sort((a, b) =>
+      a.score - b.score ||
+      a.entry.regionTier - b.entry.regionTier ||
+      a.entry.len - b.entry.len ||
+      a.entry.idx - b.entry.idx
+    );
     return hits.map((h) => h.entry.st);
   }
 
@@ -438,14 +395,11 @@
   const exported = {
     ROUTE_HISTORY_STORAGE_KEY,
     SEARCH_STATE_STORAGE_KEY,
-    FAVORITE_VIA_STORAGE_KEY,
     MAX_ROUTE_HISTORY_ITEMS,
     MAX_VIA_STATIONS,
-    MAX_FAVORITE_VIA_STATIONS,
     normalizeViaList,
     formatRouteLabel,
     createRouteHistoryManager,
-    createFavoriteViaManager,
     createSearchStateManager,
     normalizeSearchText,
     buildStationSearchIndex,

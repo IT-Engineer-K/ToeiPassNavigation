@@ -6,8 +6,6 @@
   const SVG_ICONS = {
     back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>',
     plus: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
-    starOutline: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
-    starFilled: '<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
     close: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
   };
 
@@ -29,7 +27,6 @@
     const getStationName = deps.getStationName;
     const getSelectedFromId = deps.getSelectedFromId;
     const getSelectedToId = deps.getSelectedToId;
-    const favoriteViaManager = deps.favoriteViaManager;
     const onStateChanged = deps.onStateChanged;
 
     const searchInputView = doc.getElementById("searchInputView");
@@ -39,8 +36,6 @@
     const resultsConditionMeta = doc.getElementById("resultsConditionMeta");
     const viaRowsContainer = doc.getElementById("viaRowsContainer");
     const addViaBtn = doc.getElementById("addViaBtn");
-    const favoriteViaSection = doc.getElementById("favoriteViaSection");
-    const favoriteViaContainer = doc.getElementById("favoriteViaContainer");
     const formValidationBox = doc.getElementById("formValidationBox");
     const dataLoadStatus = doc.getElementById("dataLoadStatus");
 
@@ -254,7 +249,6 @@
       }
       viaSlots = next;
       renderViaRows();
-      renderFavoriteViaChips();
     }
 
     function addViaSlot(stationId = "") {
@@ -269,7 +263,6 @@
         query: cleanId ? getStationName(cleanId) : ""
       });
       renderViaRows();
-      renderFavoriteViaChips();
       onStateChanged();
       return true;
     }
@@ -279,7 +272,6 @@
       viaSlots.splice(index, 1);
       clearValidationMessage();
       renderViaRows();
-      renderFavoriteViaChips();
       onStateChanged();
     }
 
@@ -287,7 +279,6 @@
       if (viaSlots.length > 1) {
         viaSlots.reverse();
         renderViaRows();
-        renderFavoriteViaChips();
       }
     }
 
@@ -298,7 +289,6 @@
         }
       }
       renderViaRows();
-      renderFavoriteViaChips();
     }
 
     function resolveViaSlots() {
@@ -330,19 +320,12 @@
 
       viaSlots = resolvedIds.map((id) => ({ id, query: getStationName(id) }));
       renderViaRows();
-      renderFavoriteViaChips();
       return { ok: true, ids: resolvedIds };
-    }
-
-    function getFavoriteSet() {
-      if (!favoriteViaManager) return new Set();
-      return new Set(favoriteViaManager.loadFavorites());
     }
 
     function renderViaRows() {
       if (!viaRowsContainer) return;
       viaRowsContainer.textContent = "";
-      const favSet = getFavoriteSet();
 
       viaSlots.forEach((slot, idx) => {
         const row = doc.createElement("div");
@@ -379,24 +362,6 @@
         wrapper.appendChild(clearBtn);
         wrapper.appendChild(suggestEl);
 
-        const isFav = Boolean(slot.id && favSet.has(slot.id));
-        const favBtn = doc.createElement("button");
-        favBtn.type = "button";
-        favBtn.className = isFav ? "via-icon-btn via-fav-btn is-favorite" : "via-icon-btn via-fav-btn";
-        const favAria = isFav ? "よく使う途中駅から解除" : "よく使う途中駅に登録";
-        favBtn.setAttribute("aria-label", favAria);
-        favBtn.setAttribute("aria-pressed", String(isFav));
-        favBtn.title = favAria;
-        favBtn.disabled = !slot.id;
-        favBtn.insertAdjacentHTML("beforeend", isFav ? SVG_ICONS.starFilled : SVG_ICONS.starOutline);
-
-        favBtn.addEventListener("click", () => {
-          if (!favoriteViaManager || !slot.id) return;
-          favoriteViaManager.toggleFavorite(slot.id);
-          renderViaRows();
-          renderFavoriteViaChips();
-        });
-
         const removeBtn = doc.createElement("button");
         removeBtn.type = "button";
         removeBtn.className = "via-icon-btn via-remove-btn";
@@ -409,7 +374,6 @@
 
         row.appendChild(label);
         row.appendChild(wrapper);
-        row.appendChild(favBtn);
         row.appendChild(removeBtn);
         viaRowsContainer.appendChild(row);
 
@@ -417,34 +381,18 @@
           onSelect: (stationId) => {
             slot.id = stationId;
             slot.query = getStationName(stationId);
-            const nowFav = getFavoriteSet().has(stationId);
-            favBtn.disabled = false;
-            favBtn.classList.toggle("is-favorite", nowFav);
-            favBtn.setAttribute("aria-pressed", String(nowFav));
-            favBtn.setAttribute("aria-label", nowFav ? "よく使う途中駅から解除" : "よく使う途中駅に登録");
-            favBtn.innerHTML = nowFav ? SVG_ICONS.starFilled : SVG_ICONS.starOutline;
             clearValidationMessage();
-            renderFavoriteViaChips();
           },
           onTypedChange: (text) => {
             slot.query = text;
             if (!text.trim() || text.trim() !== getStationName(slot.id)) {
               slot.id = "";
-              favBtn.disabled = true;
-              favBtn.classList.remove("is-favorite");
-              favBtn.setAttribute("aria-pressed", "false");
-              favBtn.innerHTML = SVG_ICONS.starOutline;
             }
           },
           onClear: () => {
             slot.id = "";
             slot.query = "";
-            favBtn.disabled = true;
-            favBtn.classList.remove("is-favorite");
-            favBtn.setAttribute("aria-pressed", "false");
-            favBtn.innerHTML = SVG_ICONS.starOutline;
             clearValidationMessage();
-            renderFavoriteViaChips();
             onStateChanged();
           }
         });
@@ -459,79 +407,6 @@
         const labelSpan = doc.createElement("span");
         labelSpan.textContent = atLimit ? `途中駅を追加（上限${MAX_VIA_STATIONS}駅）` : "途中駅を追加";
         addViaBtn.appendChild(labelSpan);
-      }
-    }
-
-    function applyFavoriteViaStation(stationId) {
-      clearValidationMessage();
-      const existingIdx = viaSlots.findIndex((s) => s.id === stationId);
-      if (existingIdx >= 0) {
-        removeViaSlot(existingIdx);
-        return;
-      }
-      if (stationId === getSelectedFromId() || stationId === getSelectedToId()) {
-        showValidationMessage("出発駅または到着駅と同じ駅は途中駅に追加できません。");
-        return;
-      }
-      const emptyIdx = viaSlots.findIndex((s) => !s.id && !(s.query || "").trim());
-      if (emptyIdx >= 0) {
-        viaSlots[emptyIdx] = { id: stationId, query: getStationName(stationId) };
-        renderViaRows();
-        renderFavoriteViaChips();
-        onStateChanged();
-        return;
-      }
-      if (viaSlots.length >= MAX_VIA_STATIONS) {
-        showValidationMessage(`途中駅は最大${MAX_VIA_STATIONS}駅まで指定できます。`);
-        return;
-      }
-      addViaSlot(stationId);
-    }
-
-    function renderFavoriteViaChips() {
-      if (!favoriteViaContainer || !favoriteViaSection) return;
-      const favorites = favoriteViaManager ? favoriteViaManager.loadFavorites() : [];
-      favoriteViaContainer.textContent = "";
-      favoriteViaSection.hidden = favorites.length === 0;
-      if (favorites.length === 0) return;
-
-      const activeViaSet = new Set(getViaIds());
-      for (const stationId of favorites) {
-        const stName = getStationName(stationId);
-        const isActive = activeViaSet.has(stationId);
-        const group = doc.createElement("div");
-        group.className = isActive ? "fav-via-chip-group is-selected" : "fav-via-chip-group";
-
-        const chipBtn = doc.createElement("button");
-        chipBtn.type = "button";
-        chipBtn.className = isActive ? "fav-via-chip is-selected" : "fav-via-chip";
-        chipBtn.setAttribute("aria-pressed", String(isActive));
-        chipBtn.setAttribute("aria-label", `${stName}を途中駅に${isActive ? "解除" : "追加"}`);
-        chipBtn.insertAdjacentHTML("beforeend", SVG_ICONS.starFilled);
-        const textSpan = doc.createElement("span");
-        textSpan.textContent = stName;
-        chipBtn.appendChild(textSpan);
-        chipBtn.addEventListener("click", () => {
-          applyFavoriteViaStation(stationId);
-        });
-
-        const delBtn = doc.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "fav-via-remove-btn";
-        delBtn.setAttribute("aria-label", `${stName}をよく使う途中駅から登録解除`);
-        delBtn.title = "登録解除";
-        delBtn.insertAdjacentHTML("beforeend", SVG_ICONS.close);
-        delBtn.addEventListener("click", () => {
-          if (favoriteViaManager) {
-            favoriteViaManager.removeFavorite(stationId);
-            renderViaRows();
-            renderFavoriteViaChips();
-          }
-        });
-
-        group.appendChild(chipBtn);
-        group.appendChild(delBtn);
-        favoriteViaContainer.appendChild(group);
       }
     }
 
@@ -675,7 +550,6 @@
       syncViaInputNames,
       resolveViaSlots,
       renderViaRows,
-      renderFavoriteViaChips,
       showValidationMessage,
       clearValidationMessage,
       setDataLoadStatus,

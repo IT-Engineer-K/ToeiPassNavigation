@@ -14,8 +14,8 @@ const UI_ELEMENT_IDS = [
   "resultsConditionSummary", "resultsConditionMeta",
   "routeListSection", "routeListCount", "routeSortTabs", "routeListContainer",
   "fromInput", "toInput", "fromSuggest", "toSuggest",
-  "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
-  "viaRowsContainer", "addViaBtn", "favoriteViaSection", "favoriteViaContainer",
+  "clearFromBtn", "clearToBtn", "swapBtn",
+  "viaRowsContainer", "addViaBtn",
   "formValidationBox", "dataLoadStatus",
   "timeInput", "depModeBtn", "arrModeBtn", "nowTimeBtn",
   "searchBtn", "routeTabsContainer", "resultsContainer",
@@ -85,10 +85,7 @@ function createFakeElement(tagName, id = "") {
         for (const ch of node.children || []) {
           if (selector === ".via-row" && ch.classList && ch.classList.contains("via-row")) found.push(ch);
           if (selector === ".via-input" && ch.classList && ch.classList.contains("via-input")) found.push(ch);
-          if (selector === ".via-fav-btn" && ch.classList && ch.classList.contains("via-fav-btn")) found.push(ch);
           if (selector === ".via-remove-btn" && ch.classList && ch.classList.contains("via-remove-btn")) found.push(ch);
-          if (selector === ".fav-via-chip" && ch.classList && ch.classList.contains("fav-via-chip")) found.push(ch);
-          if (selector === ".fav-via-remove-btn" && ch.classList && ch.classList.contains("fav-via-remove-btn")) found.push(ch);
           if (selector === ".rl-sort-tab" && ch.classList && ch.classList.contains("rl-sort-tab")) found.push(ch);
           if (selector === ".route-list-card" && ch.classList && ch.classList.contains("route-list-card")) found.push(ch);
           walk(ch);
@@ -202,12 +199,10 @@ function runUiIntegrationTest() {
   const toInput = elements.get("toInput");
   const searchBtn = elements.get("searchBtn");
   const swapBtn = elements.get("swapBtn");
-  const homeQuickBtn = elements.get("homeQuickBtn");
   const resultsContainer = elements.get("resultsContainer");
   const formValidationBox = elements.get("formValidationBox");
   const addViaBtn = elements.get("addViaBtn");
   const viaRowsContainer = elements.get("viaRowsContainer");
-  const favoriteViaContainer = elements.get("favoriteViaContainer");
 
   // 1) Initial load shows View 1 only (View 2 hidden), does NOT auto-search or pollute history
   assert.strictEqual(searchInputView.hidden, false, "View 1 must be visible on initial load");
@@ -217,15 +212,11 @@ function runUiIntegrationTest() {
   assert.strictEqual(clearHistoryBtn.hidden, true);
   assert(presetContainer.children.every((c) => !c.classList.contains("is-history")));
 
-  // 2) Home / Swap / Options do NOT transition to View 2 and do NOT record history
+  // 2) Swap / Options do NOT transition to View 2 and do NOT record history
   fromInput.value = "新宿";
   toInput.value = "神田";
   swapBtn.dispatchEvent("click");
   assert.strictEqual(searchInputView.hidden, false);
-  assert.strictEqual(searchResultsView.hidden, true);
-  assert.strictEqual(clearHistoryBtn.hidden, true);
-  homeQuickBtn.dispatchEvent("click");
-  assert.strictEqual(fromInput.value, "武蔵小金井");
   assert.strictEqual(searchResultsView.hidden, true);
   assert.strictEqual(clearHistoryBtn.hidden, true);
 
@@ -276,7 +267,7 @@ function runUiIntegrationTest() {
   assert.strictEqual(searchResultsView.hidden, true);
   assert.strictEqual(historyMock.state, null);
 
-  // 5) Add via stations (max 3), star favorite via, insert from favorite chip, swap reverses vias, search with via
+  // 5) Add via stations (max 3), remove row, swap reverses vias, search with via
   addViaBtn.dispatchEvent("click");
   addViaBtn.dispatchEvent("click");
   addViaBtn.dispatchEvent("click");
@@ -290,12 +281,6 @@ function runUiIntegrationTest() {
   viaInputs[1].value = "上野";
   viaInputs[1].dispatchEvent("input");
   viaInputs[1].dispatchEvent("keydown", { key: "Enter" });
-
-  // Star first via station (東京) to save as favorite via
-  const favBtns = viaRowsContainer.querySelectorAll(".via-fav-btn");
-  favBtns[0].dispatchEvent("click");
-  assert.strictEqual(elements.get("favoriteViaSection").hidden, false);
-  assert.strictEqual(favoriteViaContainer.querySelectorAll(".fav-via-chip").length, 1);
 
   // Remove empty 3rd row, then swap (reverses via list: 東京, 上野 -> 上野, 東京)
   viaRowsContainer.querySelectorAll(".via-remove-btn")[2].dispatchEvent("click");
@@ -316,13 +301,6 @@ function runUiIntegrationTest() {
   historyMock.back();
   assert.strictEqual(searchInputView.hidden, false);
   assert.strictEqual(searchResultsView.hidden, true);
-
-  // Tapping favorite chip toggles off/on
-  const favChip = favoriteViaContainer.querySelectorAll(".fav-via-chip")[0];
-  favChip.dispatchEvent("click"); // 東京 is already in via -> removes 東京
-  assert.strictEqual(viaRowsContainer.querySelectorAll(".via-input").length, 1);
-  favChip.dispatchEvent("click"); // re-inserts 東京
-  assert.strictEqual(viaRowsContainer.querySelectorAll(".via-input").length, 2);
 
   // 6) Invalid station input stays on View 1 and shows validation box
   fromInput.value = "存在しないテスト駅";
@@ -345,7 +323,7 @@ function runUiIntegrationTest() {
   assert.strictEqual(presetContainer.children.length, 6);
   assert(presetContainer.children.every((c) => !c.classList.contains("is-history")));
 
-  console.log("✅ app.js 2ビュー遷移・途中駅・お気に入り途中駅・履歴更新・バリデーション統合テスト PASS");
+  console.log("✅ app.js 2ビュー遷移・途中駅・履歴更新・バリデーション統合テスト PASS");
 }
 
 async function runAsyncNationwideUiTest() {
@@ -420,7 +398,7 @@ async function runAsyncNationwideUiTest() {
   assert(fetchCalls.some((u) => String(u).startsWith("./transit-data.json")), "Must fetch ./transit-data.json");
   assert.strictEqual(searchBtn.disabled, false, "Search button re-enabled after load");
   assert.strictEqual(dataLoadStatus.hidden, true, "Loading status hidden after load");
-  assert(sandbox.STATIONS.length >= 9000, `Expected >= 9000 stations, got ${sandbox.STATIONS.length}`);
+  assert(sandbox.STATIONS.length >= 8980, `Expected >= 8980 stations, got ${sandbox.STATIONS.length}`);
   assert.strictEqual(elements.get("searchResultsView").hidden, true, "Must remain on View 1 after load");
 
   // Explicit search renders Kanto route list in View 2, then open card 0 to verify detail
@@ -440,20 +418,21 @@ async function runAsyncNationwideUiTest() {
   fromInput.value = "高田（新潟）";
   toInput.value = "東京";
   searchBtn.dispatchEvent("click");
+  elements.get("routeSortTabs").querySelectorAll(".rl-sort-tab")[1].dispatchEvent("click");
   elements.get("routeListContainer").querySelectorAll(".route-list-card")[0].dispatchEvent("click");
   assert(resultsContainer.innerHTML.includes("概算運賃"));
   assert(resultsContainer.innerHTML.includes("新幹線・特急料金別"));
   assert(resultsContainer.innerHTML.includes("新幹線区間の表示金額は乗車券（運賃）のみです"));
   assert(!resultsContainer.innerHTML.includes('data-line-id="JR_HOKURIKUSHINKANSEN"'));
 
-  // 4) Non-Kanto route (那覇空港 -> 首里) hides all delay vote UI
+  // 4) Non-Kanto route (博多 -> 天神) hides all delay vote UI
   elements.get("backToListBtn").dispatchEvent("click");
   elements.get("backToInputBtn").dispatchEvent("click");
-  fromInput.value = "那覇空港";
-  toInput.value = "首里";
+  fromInput.value = "博多";
+  toInput.value = "天神";
   searchBtn.dispatchEvent("click");
   elements.get("routeListContainer").querySelectorAll(".route-list-card")[0].dispatchEvent("click");
-  assert(resultsContainer.innerHTML.includes("ゆいレール"));
+  assert(resultsContainer.innerHTML.includes("福岡市地下鉄"));
   assert(!resultsContainer.innerHTML.includes("delay-vote-btn"));
 
   // 5) Failed fetch shows error banner with retry button on View 1
@@ -486,7 +465,7 @@ async function runAsyncNationwideUiTest() {
   assert.strictEqual(failElements.get("dataLoadStatus").hidden, false);
   assert(failElements.get("dataLoadStatus").textContent.includes("再読み込み"), "Failed fetch must show retry button");
 
-  console.log("✅ app.js 非同期JSON読込・2ビュー遷移・全国9,043駅UI・遅延投票122路線制限テスト PASS");
+  console.log("✅ app.js 非同期JSON読込・2ビュー遷移・全国8,981駅UI・遅延投票122路線制限テスト PASS");
 }
 
 async function runQueryParamsInitialStateTest() {
@@ -553,7 +532,7 @@ async function runQueryParamsInitialStateTest() {
 
   // 2) Unknown station ID safely falls back to default while applying valid toId
   const res2 = await bootWithSearch("?from=invalid_station_id&to=asakusa");
-  assert.strictEqual(res2.elements.get("fromInput").value, "武蔵小金井");
+  assert.strictEqual(res2.elements.get("fromInput").value, "新宿");
   assert.strictEqual(res2.elements.get("toInput").value, "浅草");
   assert.strictEqual(res2.gtagCalls.length, 0);
 

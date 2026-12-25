@@ -7,7 +7,6 @@
   const toSuggest = document.getElementById("toSuggest");
   const clearFromBtn = document.getElementById("clearFromBtn");
   const clearToBtn = document.getElementById("clearToBtn");
-  const homeQuickBtn = document.getElementById("homeQuickBtn");
   const swapBtn = document.getElementById("swapBtn");
   const timeInput = document.getElementById("timeInput");
   const depModeBtn = document.getElementById("depModeBtn");
@@ -30,20 +29,20 @@
   if (!Array.isArray(rootScope.EDGES)) rootScope.EDGES = [];
 
   const DEFAULT_PRESET_QUERIES = [
-    { from: "musashi_koganei", to: "roppongi", via: [], label: "武蔵小金井 → 六本木" },
-    { from: "musashi_koganei", to: "higashi_ginza", via: [], label: "武蔵小金井 → 東銀座" },
-    { from: "musashi_koganei", to: "asakusa", via: [], label: "武蔵小金井 → 浅草" },
-    { from: "musashi_koganei", to: "otemachi", via: [], label: "武蔵小金井 → 大手町" },
-    { from: "musashi_koganei", to: "daiba", via: [], label: "武蔵小金井 → お台場" },
-    { from: "musashi_koganei", to: "haneda_airport", via: [], label: "武蔵小金井 → 羽田空港" }
+    { from: "shinjuku", to: "asakusa", via: [], label: "新宿 → 浅草" },
+    { from: "tokyo", to: "roppongi", via: [], label: "東京 → 六本木" },
+    { from: "shibuya", to: "higashi_ginza", via: [], label: "渋谷 → 東銀座" },
+    { from: "asakusa", to: "daiba", via: [], label: "浅草 → お台場" },
+    { from: "shinjuku", to: "haneda_airport", via: [], label: "新宿 → 羽田空港" },
+    { from: "ikebukuro", to: "otemachi", via: [], label: "池袋 → 大手町" }
   ];
 
   const INITIAL_STATION_LABELS = {
-    musashi_koganei: "武蔵小金井",
+    shinjuku: "新宿",
     roppongi: "六本木"
   };
 
-  let selectedFromId = "musashi_koganei";
+  let selectedFromId = "shinjuku";
   let selectedToId = "roppongi";
   let selectedViaIds = [];
   let timeMode = "departure";
@@ -101,7 +100,7 @@
   function applyInitialStationQuery(params) {
     if (queryStationsApplied) return;
     queryStationsApplied = true;
-    if (!getStationById(selectedFromId)) selectedFromId = "musashi_koganei";
+    if (!getStationById(selectedFromId)) selectedFromId = "shinjuku";
     if (!getStationById(selectedToId)) selectedToId = "roppongi";
     selectedViaIds = selectedViaIds.filter((id) => Boolean(getStationById(id)) && id !== selectedFromId && id !== selectedToId);
     if (params) {
@@ -122,7 +121,7 @@
       }
     }
     if (selectedFromId === selectedToId) {
-      selectedFromId = "musashi_koganei";
+      selectedFromId = "shinjuku";
       selectedToId = selectedFromId === "roppongi" ? "asakusa" : "roppongi";
     }
     selectedViaIds = selectedViaIds.filter((id) => id !== selectedFromId && id !== selectedToId);
@@ -148,9 +147,6 @@
   const historyApi = rootScope.RouteHistoryManagerFactory || null;
   const historyManager = historyApi
     ? historyApi.createRouteHistoryManager({ isValidStationId: (id) => Boolean(getStationById(id)) })
-    : null;
-  const favoriteViaManager = historyApi && typeof historyApi.createFavoriteViaManager === "function"
-    ? historyApi.createFavoriteViaManager({ isValidStationId: (id) => Boolean(getStationById(id)) })
     : null;
   const searchStateManager = historyApi && typeof historyApi.createSearchStateManager === "function"
     ? historyApi.createSearchStateManager()
@@ -261,7 +257,6 @@
         getStationName,
         getSelectedFromId: () => selectedFromId,
         getSelectedToId: () => selectedToId,
-        favoriteViaManager,
         onStateChanged: () => persistCurrentSearchState()
       })
     : null;
@@ -792,17 +787,6 @@
   if (routeListUi) {
     routeListUi.bindNavigation();
   }
-
-  homeQuickBtn.addEventListener("mousedown", (e) => {
-    e.preventDefault();
-  });
-
-  homeQuickBtn.addEventListener("click", () => {
-    selectedFromId = "musashi_koganei";
-    syncInputsFromState();
-    if (viaUi) viaUi.clearValidationMessage();
-    persistCurrentSearchState();
-  });
 
   swapBtn.addEventListener("mousedown", (e) => {
     e.preventDefault();

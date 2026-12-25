@@ -452,8 +452,37 @@ function main() {
   }
   buildProximityWalkEdges(coordsByStationId, railPairExists, addUndirectedEdge, 0.35);
 
-  // 5. Assemble active lines, stations, operators & validate invariants
-  const finalEdges = [...edgeMap.values()];
+  // 5. Assemble active lines, stations, operators & prune disconnected islands
+  const rawEdges = [...edgeMap.values()];
+  const adjCheck = new Map();
+  for (const e of rawEdges) {
+    if (!adjCheck.has(e.from)) adjCheck.set(e.from, []);
+    if (!adjCheck.has(e.to)) adjCheck.set(e.to, []);
+    adjCheck.get(e.from).push(e.to);
+    adjCheck.get(e.to).push(e.from);
+  }
+  const visitedComp = new Set();
+  let mainComponent = new Set();
+  for (const sid of adjCheck.keys()) {
+    if (visitedComp.has(sid)) continue;
+    const comp = new Set([sid]);
+    const queue = [sid];
+    visitedComp.add(sid);
+    while (queue.length > 0) {
+      const u = queue.shift();
+      for (const v of adjCheck.get(u) || []) {
+        if (!visitedComp.has(v)) {
+          visitedComp.add(v);
+          comp.add(v);
+          queue.push(v);
+        }
+      }
+    }
+    if (comp.size > mainComponent.size) {
+      mainComponent = comp;
+    }
+  }
+  const finalEdges = rawEdges.filter((e) => mainComponent.has(e.from) && mainComponent.has(e.to));
   const usedLineIds = new Set(finalEdges.map((e) => e.line));
   const usedStationIds = new Set();
   for (const e of finalEdges) {

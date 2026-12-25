@@ -345,8 +345,8 @@ async function testAppIntegrationAnalytics() {
     "resultsConditionSummary", "resultsConditionMeta",
     "routeListSection", "routeListCount", "routeSortTabs", "routeListContainer",
     "fromInput", "toInput", "fromSuggest", "toSuggest",
-    "clearFromBtn", "clearToBtn", "homeQuickBtn", "swapBtn",
-    "viaRowsContainer", "addViaBtn", "favoriteViaSection", "favoriteViaContainer",
+    "clearFromBtn", "clearToBtn", "swapBtn",
+    "viaRowsContainer", "addViaBtn",
     "formValidationBox", "dataLoadStatus",
     "timeInput", "depModeBtn", "arrModeBtn", "nowTimeBtn",
     "searchBtn", "routeTabsContainer", "resultsContainer",
@@ -436,7 +436,6 @@ async function testAppIntegrationAnalytics() {
   const toInput = elements.get("toInput");
   const searchBtn = elements.get("searchBtn");
   const swapBtn = elements.get("swapBtn");
-  const homeQuickBtn = elements.get("homeQuickBtn");
   const backToInputBtn = elements.get("backToInputBtn");
   const presetContainer = elements.get("presetContainer");
   const useToeiFreePass = elements.get("useToeiFreePass");
@@ -444,9 +443,8 @@ async function testAppIntegrationAnalytics() {
   const routeListContainer = elements.get("routeListContainer");
   const resultsContainer = elements.get("resultsContainer");
 
-  // 1) Swap / Home / Option changes on View 1 must NOT auto-search or fire GA4
+  // 1) Swap / Option changes on View 1 must NOT auto-search or fire GA4
   await swapBtn.dispatchEvent("click");
-  await homeQuickBtn.dispatchEvent("click");
   useToeiFreePass.checked = false;
   await useToeiFreePass.dispatchEvent("change");
   await arrModeBtn.dispatchEvent("click");

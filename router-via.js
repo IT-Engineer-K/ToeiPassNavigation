@@ -110,9 +110,10 @@
     for (let mi = 0; mi < ROUTE_MODES.length; mi++) {
       const m = ROUTE_MODES[mi];
       const combinedSteps = [];
+      let legContext = null;
       let failed = false;
       for (let wi = 0; wi < waypoints.length - 1; wi++) {
-        const legRoute = deps.findBestRouteByMode(waypoints[wi], waypoints[wi + 1], options, m.key, graph);
+        const legRoute = deps.findBestRouteByMode(waypoints[wi], waypoints[wi + 1], options, m.key, graph, legContext);
         if (!legRoute) {
           failed = true;
           break;
@@ -125,6 +126,12 @@
         for (let si = 0; si < legSteps.length; si++) {
           combinedSteps.push(legSteps[si]);
         }
+        const lastStep = combinedSteps[combinedSteps.length - 1];
+        legContext = {
+          lastLineId: lastStep.line,
+          prevStationId: lastStep.from,
+          hasUsedTransit: combinedSteps.some((s) => s.line !== "TRANSFER_WALK_LINE")
+        };
       }
       if (failed || combinedSteps.length === 0) continue;
 

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T21:38:57.273Z",
-  "count": 595,
+  "updatedAt": "2026-12-25T13:27:37.808Z",
+  "count": 581,
   "lines": {
     "TOEI_BUS_MAIN": {
       "id": "TOEI_BUS_MAIN",
@@ -80,20 +80,6 @@
         "zh-Hans": "JR九州 指宿枕崎线",
         "zh-Hant": "JR九州 指宿枕崎線",
         "ko": "JR 규슈 이부스키마쿠라자키센"
-      }
-    },
-    "OKINAWA_MONORAIL_OKINAWATOSHIMONORERUSEN": {
-      "id": "OKINAWA_MONORAIL_OKINAWATOSHIMONORERUSEN",
-      "name": "ゆいレール 沖縄都市モノレール線",
-      "operator": "OKINAWA_MONORAIL",
-      "color": "#e11d48",
-      "code": "YR",
-      "names": {
-        "ja": "ゆいレール 沖縄都市モノレール線",
-        "en": "Yui Rail (Okinawa Monorail) Okinawatoshimonoreru Line",
-        "zh-Hans": "ゆいレール 沖绳都市モ之レール线",
-        "zh-Hant": "ゆいレール 沖縄都市モ之レール線",
-        "ko": "유이 레일 오키나와토시모노레루센"
       }
     },
     "YURIKAMOME_LINE": {
@@ -400,20 +386,6 @@
         "zh-Hans": "伊豆急行线",
         "zh-Hant": "伊豆急行線",
         "ko": "이즈큐우코우센"
-      }
-    },
-    "OP_JUKKOKUTOUGE_JUUKOKUKOUSAKUSEN": {
-      "id": "OP_JUKKOKUTOUGE_JUUKOKUKOUSAKUSEN",
-      "name": "十国峠 十国鋼索線",
-      "operator": "OP_JUKKOKUTOUGE",
-      "color": "#7c3aed",
-      "code": "十国鋼",
-      "names": {
-        "ja": "十国峠 十国鋼索線",
-        "en": "Jukkokutouge Juukokukousaku Line",
-        "zh-Hans": "十国峠 十国鋼索线",
-        "zh-Hant": "十國峠 十國鋼索線",
-        "ko": "줏코쿠토우게 주우코쿠코우사쿠센"
       }
     },
     "OP_IZUHAKONETETSUDOU_SUNZUSEN": {
@@ -2062,20 +2034,6 @@
         "ko": "쿠마모토덴키테쓰도우 후지사키센"
       }
     },
-    "OP_ONTAKETOZANTETSUDOU_KEBURUKA": {
-      "id": "OP_ONTAKETOZANTETSUDOU_KEBURUKA",
-      "name": "御岳登山鉄道 ケーブルカー",
-      "operator": "OP_ONTAKETOZANTETSUDOU",
-      "color": "#7c3aed",
-      "code": "ケーブ",
-      "names": {
-        "ja": "御岳登山鉄道 ケーブルカー",
-        "en": "Ontaketozantetsudou Keburuka Line",
-        "zh-Hans": "御岳登山铁道 ケーブルカー",
-        "zh-Hant": "御岳登山鐵道 ケーブルカー",
-        "ko": "온타케토잔테쓰도우 케부루카"
-      }
-    },
     "OP_HIROSHIMAKOUSOKUKOUTSUU_HIROSHIMASHINKOUTSUU1": {
       "id": "OP_HIROSHIMAKOUSOKUKOUTSUU_HIROSHIMASHINKOUTSUU1",
       "name": "広島高速交通 広島新交通1号線",
@@ -2636,20 +2594,6 @@
         "ko": "삿포로 시영 지하철 난보쿠센"
       }
     },
-    "OP_SAN_SANGISEN": {
-      "id": "OP_SAN_SANGISEN",
-      "name": "三岐鉄道 三岐線",
-      "operator": "OP_SAN",
-      "color": "#475569",
-      "code": "三岐",
-      "names": {
-        "ja": "三岐鉄道 三岐線",
-        "en": "San Sangi Line",
-        "zh-Hans": "三岐铁道 三岐线",
-        "zh-Hant": "三岐鐵道 三岐線",
-        "ko": "산 산기센"
-      }
-    },
     "OP_SAN_HOKUSEISEN": {
       "id": "OP_SAN_HOKUSEISEN",
       "name": "三岐鉄道 北勢線",
@@ -2760,20 +2704,6 @@
         "zh-Hans": "山阳电气铁道 网干线",
         "zh-Hant": "山陽電氣鐵道 網干線",
         "ko": "산요우덴키테쓰도우 아보시센"
-      }
-    },
-    "OP_SHIKOKUKEBURU_YAKURIKEBURU": {
-      "id": "OP_SHIKOKUKEBURU_YAKURIKEBURU",
-      "name": "四国ケーブル 八栗ケーブル",
-      "operator": "OP_SHIKOKUKEBURU",
-      "color": "#7c3aed",
-      "code": "八栗ケ",
-      "names": {
-        "ja": "四国ケーブル 八栗ケーブル",
-        "en": "Shikokukeburu Yakurikeburu Line",
-        "zh-Hans": "四国ケーブル 八栗ケーブル",
-        "zh-Hant": "四國ケーブル 八栗ケーブル",
-        "ko": "시코쿠케부루 야쿠리케부루"
       }
     },
     "JR_SHIKOKU_KOUTOKUSEN": {
@@ -3298,20 +3228,6 @@
         "zh-Hans": "神戸市営地下铁 西神线",
         "zh-Hant": "神戸市営地下鐵 西神線",
         "ko": "고베 시영 지하철 세이신센"
-      }
-    },
-    "OP_KOUBEMIRAITOSHIKIKOU_MAYAKEBURUSEN": {
-      "id": "OP_KOUBEMIRAITOSHIKIKOU_MAYAKEBURUSEN",
-      "name": "こうべ未来都市機構 摩耶ケーブル線",
-      "operator": "OP_KOUBEMIRAITOSHIKIKOU",
-      "color": "#7c3aed",
-      "code": "摩耶ケ",
-      "names": {
-        "ja": "こうべ未来都市機構 摩耶ケーブル線",
-        "en": "Koubemiraitoshikikou Mayakeburu Line",
-        "zh-Hans": "こうべ未来都市機構 摩耶ケーブル线",
-        "zh-Hant": "こうべ未来都市機構 摩耶ケーブル線",
-        "ko": "코우베미라이토시키코우 마야케부루센"
       }
     },
     "OP_KOUBESHINKOUTSUU_ROKKOUAIRANDOSEN": {
@@ -4730,20 +4646,6 @@
       },
       "fareAccuracy": "estimated"
     },
-    "OP_OOYAMAKANKOUDENTETSU_OOYAMAKOUSAKUSEN": {
-      "id": "OP_OOYAMAKANKOUDENTETSU_OOYAMAKOUSAKUSEN",
-      "name": "大山観光電鉄 大山鋼索線",
-      "operator": "OP_OOYAMAKANKOUDENTETSU",
-      "color": "#7c3aed",
-      "code": "大山鋼",
-      "names": {
-        "ja": "大山観光電鉄 大山鋼索線",
-        "en": "Ooyamakankoudentetsu Ooyamakousaku Line",
-        "zh-Hans": "大山观光电铁 大山鋼索线",
-        "zh-Hant": "大山觀光電鐵 大山鋼索線",
-        "ko": "오오야마칸코우덴테쓰 오오야마코우사쿠센"
-      }
-    },
     "OP_TARUMITETSUDOU_TARUMISEN": {
       "id": "OP_TARUMITETSUDOU_TARUMISEN",
       "name": "樽見鉄道 樽見線",
@@ -4758,20 +4660,6 @@
         "ko": "타루미테쓰도우 타루미센"
       }
     },
-    "OP_TANGOKAIRIKUKOUTSUU_AMANOHASHIDATEKOUSAKUTETS": {
-      "id": "OP_TANGOKAIRIKUKOUTSUU_AMANOHASHIDATEKOUSAKUTETS",
-      "name": "丹後海陸交通 天橋立鋼索鉄道",
-      "operator": "OP_TANGOKAIRIKUKOUTSUU",
-      "color": "#7c3aed",
-      "code": "天橋立",
-      "names": {
-        "ja": "丹後海陸交通 天橋立鋼索鉄道",
-        "en": "Tangokairikukoutsuu Amanohashidatekousakutetsudou Line",
-        "zh-Hans": "丹後海陆交通 天桥立鋼索铁道",
-        "zh-Hant": "丹後海陸交通 天橋立鋼索鐵道",
-        "ko": "탄고카이리쿠코우쓰우 아마노하시다테코우사쿠테쓰도우"
-      }
-    },
     "OP_CHIZUKYUUKOU_CHIZUSEN": {
       "id": "OP_CHIZUKYUUKOU_CHIZUSEN",
       "name": "智頭急行 智頭線",
@@ -4784,20 +4672,6 @@
         "zh-Hans": "智头急行 智头线",
         "zh-Hant": "智頭急行 智頭線",
         "ko": "치즈큐우코우 치즈센"
-      }
-    },
-    "OP_TSUKUBAKANKOUTETSUDOU_TSUKUBASANKOUSAKUTETSUD": {
-      "id": "OP_TSUKUBAKANKOUTETSUDOU_TSUKUBASANKOUSAKUTETSUD",
-      "name": "筑波観光鉄道 筑波山鋼索鉄道線",
-      "operator": "OP_TSUKUBAKANKOUTETSUDOU",
-      "color": "#7c3aed",
-      "code": "筑波山",
-      "names": {
-        "ja": "筑波観光鉄道 筑波山鋼索鉄道線",
-        "en": "Tsukubakankoutetsudou Tsukubasankousakutetsudou Line",
-        "zh-Hans": "筑波观光铁道 筑波山鋼索铁道线",
-        "zh-Hant": "筑波觀光鐵道 筑波山鋼索鐵道線",
-        "ko": "쓰쿠바칸코우테쓰도우 쓰쿠바산코우사쿠테쓰도우센"
       }
     },
     "OP_CHIKUHOUDENKITETSUDOU_CHIKUHOUDENKITETSUDOUSE": {
@@ -7222,34 +7096,6 @@
         "ko": "하코네 등산전차"
       }
     },
-    "OP_SARAKURATOZANTETSUDOU_HOBASHIRAKEBURUSEN": {
-      "id": "OP_SARAKURATOZANTETSUDOU_HOBASHIRAKEBURUSEN",
-      "name": "皿倉登山鉄道 帆柱ケーブル線",
-      "operator": "OP_SARAKURATOZANTETSUDOU",
-      "color": "#7c3aed",
-      "code": "帆柱ケ",
-      "names": {
-        "ja": "皿倉登山鉄道 帆柱ケーブル線",
-        "en": "Sarakuratozantetsudou Hobashirakeburu Line",
-        "zh-Hans": "皿倉登山铁道 帆柱ケーブル线",
-        "zh-Hant": "皿倉登山鐵道 帆柱ケーブル線",
-        "ko": "사라쿠라토잔테쓰도우 호바시라케부루센"
-      }
-    },
-    "OP_HIEIZANTETSUDOU_HIEIZANTETSUDOUSEN": {
-      "id": "OP_HIEIZANTETSUDOU_HIEIZANTETSUDOUSEN",
-      "name": "比叡山鉄道線",
-      "operator": "OP_HIEIZANTETSUDOU",
-      "color": "#7c3aed",
-      "code": "比叡山",
-      "names": {
-        "ja": "比叡山鉄道線",
-        "en": "Hieizantetsudou Line",
-        "zh-Hans": "比叡山铁道线",
-        "zh-Hant": "比叡山鐵道線",
-        "ko": "히에이잔테쓰도우센"
-      }
-    },
     "OP_KOEORENJITETSUDOU_KOEORENJITETSUDOUSEN": {
       "id": "OP_KOEORENJITETSUDOU_KOEORENJITETSUDOUSEN",
       "name": "肥薩おれんじ鉄道線",
@@ -8356,20 +8202,6 @@
         "ko": "타테야마쿠로베칸코우 코우사쿠센"
       }
     },
-    "OP_KOUBEROKKOUTETSUDOU_ROKKOUKEBURUSEN": {
-      "id": "OP_KOUBEROKKOUTETSUDOU_ROKKOUKEBURUSEN",
-      "name": "神戸六甲鉄道 六甲ケーブル線",
-      "operator": "OP_KOUBEROKKOUTETSUDOU",
-      "color": "#7c3aed",
-      "code": "六甲ケ",
-      "names": {
-        "ja": "神戸六甲鉄道 六甲ケーブル線",
-        "en": "Kouberokkoutetsudou Rokkoukeburu Line",
-        "zh-Hans": "神戸六甲铁道 六甲ケーブル线",
-        "zh-Hant": "神戸六甲鐵道 六甲ケーブル線",
-        "ko": "코우베롯코우테쓰도우 롯코우케부루센"
-      }
-    },
     "OP_WAKAYAMADENTETSU_KISHIGAWASEN": {
       "id": "OP_WAKAYAMADENTETSU_KISHIGAWASEN",
       "name": "和歌山電鐵 貴志川線",
@@ -8635,20 +8467,6 @@
         "ko": "요우로우테쓰도우 요우로우센"
       }
     },
-    "OP_RAKUTENCHI_BEPPURAKUTENCHIKEBURUSEN": {
-      "id": "OP_RAKUTENCHI_BEPPURAKUTENCHIKEBURUSEN",
-      "name": "ラクテンチ 別府ラクテンチケーブル線",
-      "operator": "OP_RAKUTENCHI",
-      "color": "#7c3aed",
-      "code": "別府ラ",
-      "names": {
-        "ja": "ラクテンチ 別府ラクテンチケーブル線",
-        "en": "Rakutenchi Beppurakutenchikeburu Line",
-        "zh-Hans": "ラクテンチ 別府ラクテンチケーブル线",
-        "zh-Hant": "ラクテンチ 別府ラクテンチケーブル線",
-        "ko": "라쿠텐치 벳푸라쿠텐치케부루센"
-      }
-    },
     "OP_IGATETSUDOU_IGASEN": {
       "id": "OP_IGATETSUDOU_IGASEN",
       "name": "伊賀鉄道 伊賀線",
@@ -8661,20 +8479,6 @@
         "zh-Hans": "伊贺铁道 伊贺线",
         "zh-Hant": "伊賀鐵道 伊賀線",
         "ko": "이가테쓰도우 이가센"
-      }
-    },
-    "OP_IPPANZAIDANHOUJINSEIKANTONNERUKINENK_SEIKANTO": {
-      "id": "OP_IPPANZAIDANHOUJINSEIKANTONNERUKINENK_SEIKANTO",
-      "name": "青函トンネル記念館 青函トンネル竜飛斜坑線",
-      "operator": "OP_IPPANZAIDANHOUJINSEIKANTONNERUKINENK",
-      "color": "#7c3aed",
-      "code": "青函ト",
-      "names": {
-        "ja": "青函トンネル記念館 青函トンネル竜飛斜坑線",
-        "en": "Ippanzaidanhoujinseikantonnerukinenkan Seikantonneruryuuhishakou Line",
-        "zh-Hans": "青函トンネル記念馆 青函トンネル龙飞斜坑线",
-        "zh-Hant": "青函トンネル記念館 青函トンネル龍飛斜坑線",
-        "ko": "잇판자이단호우진세이칸톤네루키넨칸 세이칸톤네루류우히샤코우센"
       }
     },
     "JR_WEST_HOKURIKUSHINKANSEN": {

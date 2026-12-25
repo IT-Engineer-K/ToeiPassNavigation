@@ -268,7 +268,7 @@ function testI18nPreservation() {
     }
   }
   const stBundle = JSON.parse(fs.readFileSync(apiStationsPath, "utf-8"));
-  assert(stBundle.count >= 9000, `Expected >= 9000 nationwide stations, got ${stBundle.count}`);
+  assert(stBundle.count >= 8980, `Expected >= 8980 nationwide stations, got ${stBundle.count}`);
   assert(stBundle.stations[0].names && stBundle.stations[0].names.en, "api/v1/stations.json must retain 5-language names");
   console.log(`✅ 5言語マップ (names / areas / barrierFrees / dirHints) 保持検証 PASS (${stBundle.count}駅)`);
 }
@@ -276,9 +276,9 @@ function testI18nPreservation() {
 function testKantoAndNationwideData() {
   const transitPath = path.join(rootDir, "transit-data.json");
   const bundle = JSON.parse(fs.readFileSync(transitPath, "utf-8"));
-  assert(bundle.stations.length >= 9000 && bundle.stations.length <= 9200, `Unexpected nationwide station count: ${bundle.stations.length}`);
-  assert(Object.keys(bundle.operators).length >= 175, `Expected >= 175 operators, got ${Object.keys(bundle.operators).length}`);
-  assert(Object.keys(bundle.lines).length >= 590, `Expected >= 590 lines, got ${Object.keys(bundle.lines).length}`);
+  assert(bundle.stations.length >= 8980 && bundle.stations.length <= 9100, `Unexpected nationwide station count: ${bundle.stations.length}`);
+  assert(Object.keys(bundle.operators).length >= 165, `Expected >= 165 operators, got ${Object.keys(bundle.operators).length}`);
+  assert(Object.keys(bundle.lines).length >= 580, `Expected >= 580 lines, got ${Object.keys(bundle.lines).length}`);
 
   const seenIds = new Set();
   const seenNames = new Set();
@@ -358,7 +358,7 @@ function testKantoAndNationwideData() {
     ["東京", "新大阪"],
     ["東京", "博多"],
     ["東京", "札幌"],
-    ["那覇空港", "首里"],
+    ["博多", "天神"],
     ["高田（新潟）", "東京"],
     ["市役所前（長野）", "長野"]
   ]) {
@@ -396,7 +396,7 @@ function testKantoAndNationwideData() {
   assert.strictEqual(api.calculateOperatorFare("TOEI", 12.0, { useToeiFreePass: false, fareType: "ticket" }, "TOEI_OEDO"), 280);
   assert.strictEqual(api.calculateOperatorFare("TOEI", 30.0, { useToeiFreePass: false, fareType: "ic" }, "TOEI_OEDO"), 430);
 
-  console.log(`✅ 首都圏互換＆全国9,043駅経路探索テスト PASS (${bundle.stations.length}駅 / ${bundle.edges.length}区間)`);
+  console.log(`✅ 首都圏互換＆全国8,981駅経路探索テスト PASS (${bundle.stations.length}駅 / ${bundle.edges.length}区間)`);
 }
 
 function testSubTenthKmAccumulationPrecision() {
@@ -479,7 +479,13 @@ function testSearchRoutesThrough() {
     const allStops = r.segments.flatMap((s) => s.stops.map((st) => st.id));
     assert(allStops.includes("tokyo"), "Route must pass through tokyo");
     assert.deepStrictEqual(Array.from(r.viaStationIds), ["tokyo"]);
-    assert.strictEqual(r.totalMinutes, r.rideMinutes + r.transferCount * r.transferMargin);
+    let marginWaits = 0;
+    for (let si = 0; si < r.segments.length - 1; si++) {
+      if (r.segments[si].lineId !== "TRANSFER_WALK_LINE" && r.segments[si + 1].lineId !== "TRANSFER_WALK_LINE") {
+        marginWaits++;
+      }
+    }
+    assert.strictEqual(r.totalMinutes, r.rideMinutes + marginWaits * r.transferMargin);
   }
 
   // 3) Multiple via stations (up to 3, 4th capped) visited in order
@@ -507,6 +513,109 @@ function testSearchRoutesThrough() {
   console.log("✅ searchRoutesThrough (途中駅経由・重複/無効ガード・最大3駅・運賃通算) テスト PASS");
 }
 
+function testRouteAuditBugFixes() {
+  const transitPath = path.join(rootDir, "transit-data.json");
+  const bundle = JSON.parse(fs.readFileSync(transitPath, "utf-8"));
+  const dataCode = `
+    const OPERATORS = ${JSON.stringify(bundle.operators)};
+    const LINES = ${JSON.stringify(bundle.lines)};
+    const STATIONS = ${JSON.stringify(bundle.stations)};
+    const EDGES = ${JSON.stringify(bundle.edges)};
+  `;
+  const api = createRouterContext(dataCode);
+
+  // Bug 1: No fictional Tama Toei Bus edges, and consecutive TOEI_BUS_MAIN hops never merge
+  const busEdges = bundle.edges.filter((e) => e.line === "TOEI_BUS_MAIN");
+  assert(
+    !busEdges.some((e) => e.from === "hanakoganei" || e.to === "hanakoganei" || e.from === "musashi_koganei" || e.to === "musashi_koganei" || e.from === "kodaira" || e.to === "kodaira"),
+    "TOEI_BUS_MAIN must not contain fictional Tama edges"
+  );
+  const musashiKitSenju = api.searchRoutes("musashi_koganei", "kita_senju", { useToeiFreePass: true, includeToeiBus: true });
+  assert(musashiKitSenju.length > 0);
+  assert(!musashiKitSenju[0].segments.some((s) => s.lineId === "TOEI_BUS_MAIN" && (s.from === "musashi_koganei" || s.to === "hanakoganei")), "Cheapest musashi_koganei->kita_senju must not start with fictional Toei bus");
+
+  const multiBusEval = api.evaluatePath([
+    { from: "shinjuku_sanchome", to: "harajuku", line: "TOEI_BUS_MAIN", minutes: 14, km: 2.5 },
+    { from: "harajuku", to: "shibuya", line: "TOEI_BUS_MAIN", minutes: 8, km: 1.4 },
+    { from: "shibuya", to: "roppongi", line: "TOEI_BUS_MAIN", minutes: 15, km: 3.2 }
+  ], { useToeiFreePass: false, accessibleTransfer: false });
+  assert.strictEqual(multiBusEval.segments.length, 3, "Consecutive TOEI_BUS_MAIN hops must stay separate segments");
+  assert.strictEqual(multiBusEval.transferCount, 2);
+
+  // Bug 2: Via U-turns must not collapse into self-loops (jimbocho->jimbocho) or hide turnaround
+  const shinjukuOtemachiAsakusa = api.searchRoutesThrough("shinjuku", "asakusa", ["otemachi"], { useToeiFreePass: true, includeToeiBus: true });
+  assert(shinjukuOtemachiAsakusa.length > 0);
+  for (const r of shinjukuOtemachiAsakusa) {
+    for (const seg of r.segments) {
+      assert.notStrictEqual(seg.from, seg.to, `Self-loop segment detected: ${seg.lineId}:${seg.from}->${seg.to}`);
+    }
+  }
+  const shibuyaEbisuRoppongi = api.searchRoutesThrough("shibuya", "roppongi", ["ebisu"], { useToeiFreePass: true, includeToeiBus: true });
+  assert(shibuyaEbisuRoppongi.length > 0);
+  for (const r of shibuyaEbisuRoppongi) {
+    for (const seg of r.segments) {
+      assert.notStrictEqual(seg.from, seg.to, `Self-loop segment detected: ${seg.lineId}:${seg.from}->${seg.to}`);
+    }
+  }
+
+  // Bug 3: TRANSFER_WALK_LINE must not double-count transfers/margins or chain 2+ walk hops
+  const ojiToWaseda = api.searchRoutes("oji_ekimae", "waseda", { useToeiFreePass: true, accessibleTransfer: true, includeToeiBus: false });
+  assert(ojiToWaseda.length > 0);
+  const walkAndMetro = ojiToWaseda.find((r) =>
+    r.segments.some((s) => s.lineId === "METRO_NAMBOKU") && r.segments.some((s) => s.lineId === "METRO_TOZAI")
+  );
+  if (walkAndMetro) {
+    assert.strictEqual(walkAndMetro.transferCount, 1, `Expected 1 transit transfer for oji_ekimae->waseda, got ${walkAndMetro.transferCount}`);
+  }
+  const otemachiTakara = api.searchRoutes("otemachi", "takara_cho", { useToeiFreePass: true, includeToeiBus: false });
+  assert(otemachiTakara.length > 0);
+  for (const r of otemachiTakara) {
+    for (let i = 0; i < r.segments.length - 1; i++) {
+      assert(
+        !(r.segments[i].lineId === "TRANSFER_WALK_LINE" && r.segments[i + 1].lineId === "TRANSFER_WALK_LINE"),
+        "Consecutive TRANSFER_WALK_LINE segments must not occur"
+      );
+    }
+  }
+
+  // Bug 4: Short urban Shinkansen must not hijack [早] or [楽]
+  for (const [fromId, toId, vias] of [
+    ["shibuya", "tokyo", []],
+    ["musashi_koganei", "haneda_airport", []],
+    ["shinjuku", "asakusa", ["tokyo"]]
+  ]) {
+    const routes = vias.length > 0
+      ? api.searchRoutesThrough(fromId, toId, vias, { useToeiFreePass: true, includeToeiBus: true })
+      : api.searchRoutes(fromId, toId, { useToeiFreePass: true, includeToeiBus: true });
+    assert(routes.length > 0);
+    for (const r of routes) {
+      const badgeTexts = (r.badges || []).map((b) => b.text);
+      if (badgeTexts.includes("早") || badgeTexts.includes("楽")) {
+        assert(
+          !r.segments.some((s) => bundle.lines[s.lineId] && bundle.lines[s.lineId].isShinkansen),
+          `Short urban Shinkansen hijacked [早]/[楽] for ${fromId}->${toId}`
+        );
+      }
+    }
+  }
+
+  // Pruning 3: Single connected component (0 isolated islands)
+  const adj = new Map(bundle.stations.map((s) => [s.id, []]));
+  for (const e of bundle.edges) {
+    adj.get(e.from).push(e.to);
+    adj.get(e.to).push(e.from);
+  }
+  const seen = new Set([bundle.stations[0].id]);
+  const q = [bundle.stations[0].id];
+  while (q.length) {
+    const u = q.shift();
+    for (const v of adj.get(u)) if (!seen.has(v)) { seen.add(v); q.push(v); }
+  }
+  assert.strictEqual(seen.size, bundle.stations.length, "Graph must be a single connected component");
+
+  console.log("✅ 交通ルートバグ修正・単一連結成分回帰テスト PASS");
+}
+
 testExistingDatasetAndParity();
 testOver42StepsRoute();
 testSubTenthKmAccumulationPrecision();
@@ -516,4 +625,5 @@ benchmarkRealisticRailNetwork(100, 90);
 testI18nPreservation();
 testKantoAndNationwideData();
 testSearchRoutesThrough();
+testRouteAuditBugFixes();
 console.log("🎉 全 JS ルーター＆データパイプラインテスト PASS");

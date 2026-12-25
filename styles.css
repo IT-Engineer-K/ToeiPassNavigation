@@ -210,12 +210,6 @@ body {
   gap: 5px;
 }
 
-.action-btn.home-btn {
-  background: var(--primary-light);
-  border-color: #86efac;
-  color: #14532d;
-}
-
 .action-btn:hover {
   background: #e2e8f0;
 }

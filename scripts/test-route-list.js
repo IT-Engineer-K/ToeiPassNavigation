@@ -111,6 +111,32 @@ function runTests() {
   assert(!filteredSigs.includes("detour_expensive"), "Extreme expensive & slow detour must be filtered");
   assert(!filteredSigs.includes("detour_slow"), "Extreme slow non-cheaper detour must be filtered");
 
+  assert(!filteredSigs.includes("detour_slow"), "Extreme slow non-cheaper detour must be filtered");
+
+  // 6) Regression: Via U-turn & short urban Shinkansen hijack guards in route list
+  for (const [fromId, toId, vias] of [
+    ["shinjuku", "asakusa", ["otemachi"]],
+    ["shibuya", "roppongi", ["ebisu"]],
+    ["shibuya", "tokyo", []],
+    ["musashi_koganei", "haneda_airport", []],
+    ["shinjuku", "asakusa", ["tokyo"]]
+  ]) {
+    const list = api.searchRoutesList(fromId, toId, vias, { useToeiFreePass: true, includeToeiBus: true });
+    assert(list.length > 0, `Expected routes for ${fromId}->${toId}`);
+    for (const r of list) {
+      for (const seg of r.segments) {
+        assert.notStrictEqual(seg.from, seg.to, `Self-loop in ${fromId}->${toId}: ${seg.lineId}:${seg.from}->${seg.to}`);
+      }
+      const badgeTexts = (r.badges || []).map((b) => b.text);
+      if (badgeTexts.includes("早") || badgeTexts.includes("楽")) {
+        assert(
+          !r.segments.some((s) => bundle.lines[s.lineId] && bundle.lines[s.lineId].isShinkansen),
+          `Short urban Shinkansen hijacked [早]/[楽] in route list for ${fromId}->${toId}`
+        );
+      }
+    }
+  }
+
   console.log(`✅ router-list 多様複数ルート探索(${routes.length}件, ${elapsedMs.toFixed(1)}ms)・ソート・途中駅・サニティフィルタテスト PASS`);
 }
 
